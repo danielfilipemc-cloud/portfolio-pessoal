@@ -125,3 +125,22 @@ if (filters) {
   try { if (localStorage.getItem('dc-view') === 'list') mode = 'list'; } catch {}
   setView(mode);
 }
+
+/* Local-only exhibits: no storage, external calls or personal data. */
+const demoMoney = new Intl.NumberFormat('pt-PT',{style:'currency',currency:'EUR'});
+const demoNum = input => Math.max(0,Math.min(Number(input.max)||100000,Number(input.value)||0));
+for(const panel of document.querySelectorAll('[data-demo]')){
+ const form=panel.querySelector('form'); const result=panel.querySelector('[data-result]'); let privateMode=false;
+ function render(){
+  if(panel.dataset.demo==='basket'){
+   let a=0,b=0;for(const input of panel.querySelectorAll('[data-price-a]')){a+=demoNum(input)*Math.round(Number(input.dataset.priceA)*100);b+=demoNum(input)*Math.round(Number(input.dataset.priceB)*100)}
+   panel.querySelector('[data-total-a]').textContent=demoMoney.format(a/100);panel.querySelector('[data-total-b]').textContent=demoMoney.format(b/100);panel.querySelector('[data-difference]').textContent=demoMoney.format(Math.abs(a-b)/100);result.textContent=a===b?'As duas lojas têm o mesmo total neste exemplo.':(a<b?'Loja A':'Loja B')+' é a mais económica neste exemplo.';
+  }else if(panel.dataset.demo==='budget'){
+   const income=demoNum(panel.querySelector('[data-income]')),spent=Array.from(panel.querySelectorAll('[data-expense]')).reduce((n,i)=>n+demoNum(i),0),balance=income-spent,ratio=income?spent/income*100:0;
+   panel.querySelector('[data-spent]').textContent=privateMode?'••••':demoMoney.format(spent);panel.querySelector('[data-balance]').textContent=privateMode?'••••':demoMoney.format(balance);panel.querySelector('[data-rate]').textContent=privateMode?'••••':income?Math.round(balance/income*100)+'%':'—';panel.querySelector('[data-meter]').style.width=privateMode?'0%':Math.min(100,ratio)+'%';result.textContent=privateMode?'Resumo oculto. Os campos são dados fictícios.':income?Math.round(ratio)+'% do rendimento destinado a despesas.':'Sem rendimento: taxa de poupança indisponível.';
+  }else{
+   const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();const term=normalize(panel.querySelector('[data-library-search]').value.trim());let count=0;for(const item of panel.querySelectorAll('[data-library-item]')){item.hidden=!normalize(item.textContent).includes(term);if(!item.hidden)count++}result.textContent=count?count+' ideias de exemplo.':'Nenhuma ideia encontrada.';
+  }
+ }
+ panel.addEventListener('input',render);if(form){form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('reset',()=>requestAnimationFrame(render))}const toggle=panel.querySelector('[data-privacy]');if(toggle)toggle.addEventListener('click',()=>{privateMode=!privateMode;toggle.setAttribute('aria-pressed',String(privateMode));toggle.textContent=privateMode?'Mostrar montantes':'Ocultar montantes';render()});render();
+}

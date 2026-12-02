@@ -1,0 +1,252 @@
+import { access as accessLabels, featured, projects } from '../projects.mjs';
+import { access, readFile, writeFile } from 'node:fs/promises';
+import { strict as assert } from 'node:assert';
+
+const publicDir = new URL('../public/', import.meta.url);
+const origin = 'https://danielcoelho.danielfilipemc.workers.dev';
+const projectBySlug = new Map(projects.map(project => [project.slug, project]));
+const check = process.argv.includes('--check');
+
+const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[character]);
+const asset = (file) => '/assets/' + escape(file);
+const route = (slug) => '/' + escape(slug);
+const title = (name) => name + ' · Daniel Coelho';
+const selected = featured.map((slug) => projectBySlug.get(slug));
+const areas = [...new Set(projects.map((project) => project.area))]
+  .sort((left, right) => left.localeCompare(right, 'pt'));
+const about = 'Portefólio pessoal de Daniel Coelho. Aplicações, painéis e automações construídos para explorar problemas concretos.';
+
+async function write(name, markup) {
+  const file = new URL(name, publicDir);
+  const text = markup.replace(/[ \t]+$/gm, '');
+  if (check) {
+    const previous = await readFile(file, 'utf8');
+    assert.equal(previous.replace(/\r\n/g, '\n'), text, `Atualizar public/${name} com node scripts/build.mjs`);
+  } else {
+    await writeFile(file, text, 'utf8');
+  }
+}
+
+function frame({ heading, description, canonical, body, noindex = false, image }) {
+  return `<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escape(heading)}</title>
+  <meta name="description" content="${escape(description)}">
+  <meta name="theme-color" content="#111f24">
+  ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${origin}${canonical}">
+  <meta property="og:url" content="${origin}${canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${escape(heading)}">
+  <meta property="og:description" content="${escape(description)}">${image ? `
+  <meta property="og:image" content="${origin}${asset(image.file)}">
+  <meta property="og:image:alt" content="${escape(image.alt)}">` : ''}`}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/catalogo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="masthead">
+    <div class="topbar wrap">
+      <a class="brand" href="/" aria-label="Daniel Coelho, início">dc<span>.</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="/#catalogo">Projetos</a>
+        <a href="/#sobre">Sobre mim</a>
+        <button id="theme" type="button" aria-label="Tema escuro" aria-pressed="false" title="Tema escuro" hidden><span aria-hidden="true">◐</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1">${body}</main>
+  <footer class="footer">
+    <div class="wrap">
+      <span>Daniel Coelho · Portefólio pessoal</span>
+      <a href="https://github.com/danielfilipemc-cloud/portfolio-pessoal">Código do portefólio</a>
+      <a href="#conteudo">Voltar ao topo</a>
+    </div>
+  </footer>
+</body>
+</html>
+`;
+}
+
+function imageTag(image, className = '', alt = image.alt) {
+  const dimensions = image.width ? ` width="${image.width}" height="${image.height}"` : '';
+  return `<img${className ? ` class="${className}"` : ''} src="${asset(image.file)}" alt="${escape(alt)}"${dimensions} loading="lazy" decoding="async">`;
+}
+
+function feature(project) {
+  const { name, summary, image, logo, area, color } = project;
+  const visual = image ? imageTag(image, 'cover-image', '') : logo
+    ? imageTag({ file: logo }, 'cover-logo', '')
+    : `<span class="cover-name" aria-hidden="true">${escape(name)}</span>`;
+  return `<a class="feature" href="${route(project.slug)}">
+          <div class="feature-visual" style="--cover:${color || '#dce8df'}">${visual}</div>
+          <div class="feature-copy">
+            <p class="meta">${escape(area)}</p>
+            <h3>${escape(name)}</h3>
+            <p>${escape(summary)}</p>
+          </div>
+        </a>`;
+}
+
+function entry(project) {
+  return `<li data-project data-area="${escape(project.area)}" data-access="${project.access}">
+          <a class="entry" href="${route(project.slug)}">
+            <span class="entry-title"><strong>${escape(project.name)}</strong><small>${escape(project.summary)}</small></span>
+            <span class="entry-area">${escape(project.area)}</span>
+            <span class="entry-state">${accessLabels[project.access]}</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li>`;
+}
+
+function options(values) {
+  return values.map(([value, name]) => `<option value="${escape(value)}">${escape(name)}</option>`).join('');
+}
+
+function home() {
+  return frame({
+    heading: 'Daniel Coelho · Portefólio pessoal',
+    description: about,
+    canonical: '/',
+    body: `
+    <section class="hero">
+      <div class="hero-inner wrap">
+        <h1>Daniel<br>Coelho<span>.</span></h1>
+        <div class="hero-copy">
+          <p><strong>Portefólio pessoal de projetos digitais.</strong> Aplicações, painéis e automações que construí para resolver problemas do dia a dia e explorar ideias na prática.</p>
+          <a class="button button-light" href="#catalogo">Explorar projetos</a>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" aria-labelledby="destaques">
+      <div class="section-head">
+        <h2 id="destaques">Em destaque</h2>
+        <p>Três projetos sobre decisões do quotidiano, da lista de compras à leitura de dados financeiros.</p>
+      </div>
+      <div class="features">
+        ${selected.map(feature).join('\n        ')}
+      </div>
+    </section>
+    <section class="section catalogue" id="catalogo" aria-labelledby="catalogo-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="catalogo-titulo">Todos os projetos</h2>
+          <p>Abre cada ficha para conhecer a aplicação, as funcionalidades e o acesso disponível.</p>
+        </div>
+        <form class="filters" role="search" aria-label="Filtrar projetos" hidden>
+          <div class="filter-field"><label for="search">Pesquisar projeto</label><input id="search" type="search" placeholder="Nome ou tema" autocomplete="off"></div>
+          <div class="filter-field"><label for="area">Área</label><select id="area"><option value="">Todas</option>${options(areas.map((area) => [area, area]))}</select></div>
+          <div class="filter-field"><label for="availability">Acesso</label><select id="availability"><option value="">Todos</option>${options(Object.entries(accessLabels))}</select></div>
+          <button type="reset">Limpar filtros</button>
+        </form>
+        <p class="filter-status" id="results" role="status" hidden></p>
+        <ul class="list">
+          ${projects.map(entry).join('\n          ')}
+        </ul>
+      </div>
+    </section>
+    <section class="section about" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="wrap about-grid">
+        <h2 id="sobre-titulo">Sobre mim</h2>
+        <div>
+          <p>Sou Daniel Coelho. Gosto de perceber como as coisas funcionam e de construir ferramentas a partir dessa curiosidade.</p>
+          <p>Este portefólio é um registo pessoal desse trabalho. Reúne projetos que nasceram de perguntas diferentes, da organização de uma biblioteca à exploração de informação sobre Portugal.</p>
+        </div>
+      </div>
+    </section>`,
+  });
+}
+
+function detail(project) {
+  const { name, area, summary, body, features, evidence, link, related, image, logo } = project;
+  const heroMedia = image ? `
+      <figure class="case-media">
+        <a href="${asset(image.file)}" aria-label="Abrir a captura de ${escape(name)} em tamanho maior">${imageTag(image)}</a>
+        <figcaption>${escape(image.caption)}</figcaption>
+      </figure>` : '';
+  const links = related?.map(({ slug, label }) => `<a href="${route(slug)}">${escape(label)}</a>`).join(' ') || '';
+  return frame({
+    heading: title(name),
+    description: summary,
+    canonical: route(project.slug),
+    image,
+    body: `
+    <section class="section case-top">
+      <div class="wrap">
+        <a class="breadcrumb" href="/#catalogo">Voltar aos projetos</a>
+        <div class="case-heading">
+          <div>
+            ${logo ? imageTag({ file: logo }, 'case-logo', '') : ''}
+            <h1>${escape(name)}</h1>
+            <p>${escape(summary)}</p>
+          </div>
+          <dl class="case-aside">
+            <div><dt>Área</dt><dd>${escape(area)}</dd></div>
+            <div><dt>Acesso</dt><dd>${accessLabels[project.access]}</dd></div>
+            ${link ? `<div><dt>Ligação</dt><dd><a class="button button-outline" href="${escape(link.url)}">${escape(link.label)}</a></dd></div>` : ''}
+          </dl>
+        </div>${heroMedia}
+      </div>
+    </section>
+    <div class="section wrap case-content">
+      <section>
+        <h2>Sobre o projeto</h2>
+        <p>${escape(body)}</p>
+      </section>
+      <section>
+        <h2>Funcionalidades</h2>
+        <ul>${features.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
+      </section>
+      <section class="case-proof">
+        <h2>O que foi recuperado</h2>
+        <p>${escape(evidence)}</p>
+      </section>
+      ${links ? `<section class="case-proof"><h2>Projetos relacionados</h2><p>${links}</p></section>` : ''}
+    </div>`,
+  });
+}
+
+assert.equal(projectBySlug.size, projects.length, 'Os identificadores devem ser únicos.');
+assert(selected.every(Boolean), 'Os destaques devem existir no catálogo.');
+for (const project of projects) {
+  assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug));
+  assert(project.name && project.area && project.summary && project.body && project.evidence);
+  assert(project.features.length > 0 && Object.hasOwn(accessLabels, project.access));
+  assert.equal(Boolean(project.link), ['public', 'source', 'site'].includes(project.access));
+  if (project.link) assert.equal(new URL(project.link.url).protocol, 'https:');
+  if (project.image) {
+    assert(project.image.width > 0 && project.image.height > 0 && project.image.alt && project.image.caption);
+  }
+  assert((project.related ?? []).every(({ slug }) => projectBySlug.has(slug) && slug !== project.slug));
+  for (const file of [project.image?.file, project.logo].filter(Boolean)) {
+    assert(/^[a-z0-9-]+\.(?:webp|svg|png)$/.test(file));
+    await access(new URL('assets/' + file, publicDir));
+  }
+  await write(project.slug + '.html', detail(project));
+}
+await write('index.html', home());
+await write('404.html', frame({
+  heading: title('Página não encontrada'),
+  description: 'Página não encontrada no portefólio de Daniel Coelho.',
+  noindex: true,
+  body: `
+    <section class="section wrap error">
+      <h1>Página não encontrada</h1>
+      <p>Usa o catálogo para encontrar o projeto que procuravas.</p>
+      <a class="button button-outline" href="/#catalogo">Ver todos os projetos</a>
+    </section>`,
+}));
+await write('sitemap.xml', [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...['/', ...projects.map(({ slug }) => route(slug))].map((page) => `  <url><loc>${origin}${page}</loc></url>`),
+  '</urlset>',
+  '',
+].join('\n'));
+console.log(`${projects.length} fichas ${check ? 'verificadas' : 'geradas'}.`);

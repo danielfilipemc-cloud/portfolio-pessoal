@@ -7,6 +7,17 @@
   },
   "entries": [
     {
+      "identifier": "urn:air:danielcoelho.danielfilipemc.workers.dev:mcp:catalogo-de-projetos",
+      "displayName": "Portefólio de Daniel Coelho · MCP",
+      "type": "application/mcp-server-card+json",
+      "url": "https://danielcoelho.danielfilipemc.workers.dev/mcp/server-card",
+      "representativeQueries": [
+        "Pesquisa projetos públicos de finanças.",
+        "Que projetos usam Python?",
+        "Onde encontro a ficha do CryptoLab?"
+      ]
+    },
+    {
       "identifier": "urn:air:danielcoelho.danielfilipemc.workers.dev:api:catalogo-de-projetos",
       "displayName": "API do catálogo de projetos",
       "type": "application/vnd.oai.openapi+json",

@@ -103,10 +103,11 @@ test('API returns public fields and filters with the same project data', async (
   assert.ok(detail.features.length);
   assert.equal(detail.access, 'local');
   assert.equal(detail.link, undefined);
+  assert.deepEqual(detail.technologies.items, ['HTML']);
   assert.match(detail.demonstration.url, /#demo-title$/);
   assert.deepEqual(Object.keys(detail), [
     'slug', 'name', 'area', 'access', 'accessLabel', 'summary', 'url',
-    'description', 'features', 'evidence', 'image', 'demonstration',
+    'description', 'features', 'evidence', 'image', 'demonstration', 'technologies',
   ]);
 });
 
@@ -174,13 +175,13 @@ test('OpenAPI and discovery resources link to real responses and verify skill di
   assert.equal(await compatible.text(), manifestText);
   const { entries, specVersion } = JSON.parse(manifestText);
   assert.equal(specVersion, '0.9');
-  assert.equal(entries.length, 3);
+  assert.equal(entries.length, 4);
   for (const entry of entries) {
     assert.match(entry.identifier, /^urn:air:[^:]+:[^:]+:[^:]+$/);
     assert.equal(entry.data, undefined);
     assert.equal((await request(new URL(entry.url).pathname)).status, 200);
   }
-  assert.equal((await request('/.well-known/mcp/server-card.json')).status, 404);
+  assert.equal((await request('/.well-known/mcp/server-card.json')).status, 200);
 });
 
 test('robots publishes the policy and discovery pointers without changing crawl access', async () => {

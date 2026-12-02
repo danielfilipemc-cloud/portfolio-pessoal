@@ -43,6 +43,7 @@ export const projects = [
     body: 'Painel de finanças pessoais que reúne o acompanhamento mensal, a visão anual e o planeamento de poupança. A aplicação funciona no navegador e trabalha com ficheiros e dados guardados localmente.',
     features: ['Importação de folhas Excel e cópias de segurança em JSON.', 'Visões mensal e anual, despesas por categoria e acompanhamento do orçamento.', 'Fundo de emergência, objetivos de poupança e controlo para ocultar montantes.'],
     evidence: 'Ficheiro HTML recuperado. A importação de Excel e a ocultação de montantes foram verificadas com dados de demonstração.',
+    technologies: { items: ['HTML'], source: '/dashboard-financas' },
     image: { file: 'dashboard-financas.webp', width: 1078, height: 452, alt: 'Resumo mensal do Dashboard Finanças com montantes ocultos e gráfico de despesa por categoria', caption: 'Captura do resumo mensal após importar dados fictícios, com o modo de privacidade ativo.' },
     color: '#dedccd',
   },
@@ -79,6 +80,7 @@ export const projects = [
     body: 'Uma aplicação de conhecimento pessoal que organiza materiais em coleções e ajuda a relacionar temas. Os dados ficam no navegador e podem ser transportados entre dispositivos através de cópias.',
     features: ['Organização de recursos, coleções, reflexões e percursos.', 'Mapa de conceitos e pesquisa da biblioteca.', 'Importação e exportação de cópias da biblioteca.'],
     evidence: 'Aplicação HTML local e capturas de versões anteriores recuperadas.',
+    technologies: { items: ['HTML'], source: '/essencia' },
     image: { file: 'essencia-mapa.webp', width: 1260, height: 788, alt: 'Mapa mental da Essência, com um conceito central ligado a recursos de leitura', caption: 'Mapa mental da Essência numa captura da versão 1.7.' },
   },
   {
@@ -132,6 +134,7 @@ export const projects = [
     body: 'Ferramenta de processamento local para percorrer gravações, transcrever o áudio e criar versões editáveis de momentos para vídeo vertical.',
     features: ['Transcrição local com Whisper e seleção de momentos.', 'Edição de legendas e exportação em vários enquadramentos.', 'Reexportação de clips sem repetir a transcrição.'],
     evidence: 'Instalação local recuperada com código de transcrição, seleção, legendas e renderização.',
+    technologies: { items: ['Whisper'], source: '/clip-farm' },
   },
   {
     slug: 'quantfolio',
@@ -164,6 +167,7 @@ export const projects = [
     features: ['Comandos para gerir listas e tarefas.', 'Conversa com contexto quando o fornecedor de IA está configurado.', 'Comandos de ajuda e limpeza de histórico.'],
     evidence: 'Código e configuração de instalação consultados. A execução depende de um servidor Discord configurado.',
     link: { url: 'https://github.com/danielfilipemc-cloud/discord-bot', label: 'Ver código no GitHub' },
+    technologies: { items: ['Python', 'discord.py'], source: 'https://github.com/danielfilipemc-cloud/discord-bot/blob/main/requirements.txt' },
   },
   {
     slug: 'resumo-matinal-cloud',
@@ -175,6 +179,7 @@ export const projects = [
     features: ['Recolha de manchetes por tema e de preços de criptoativos.', 'Geração do resumo com opção de funcionamento sem um serviço de IA.', 'Agendamento no GitHub Actions, com validação da hora local de Lisboa.'],
     evidence: 'Script e workflow agendado consultados. O envio depende de configuração do Telegram.',
     link: { url: 'https://github.com/danielfilipemc-cloud/resumo-matinal-cloud', label: 'Ver código no GitHub' },
+    technologies: { items: ['JavaScript', 'Node.js', 'GitHub Actions', 'Telegram Bot API'], source: 'https://github.com/danielfilipemc-cloud/resumo-matinal-cloud/blob/main/README.md' },
   },
   {
     slug: 'nutritrack',
@@ -187,5 +192,6 @@ export const projects = [
     evidence: 'Aplicação recuperada localmente e acessível através do GitHub Pages.',
     link: { url: 'https://danielfilipemc-cloud.github.io/nutritrack/', label: 'Abrir NutriTrack Pro' },
     logo: 'nutritrack-icon.png',
+    technologies: { items: ['HTML', 'CSS', 'JavaScript'], source: 'https://github.com/danielfilipemc-cloud/nutritrack/blob/main/README.md' },
   },
 ];

@@ -18,13 +18,37 @@ const searchIndex = projects.map((project) => ({
   text: normalize([project.name, project.summary, project.area, accessLabels[project.access]].join(' ')),
 }));
 
-export function listProjects(query, area, access) {
-  const items = searchIndex.filter(projectFilter(query, area, access)).map(({ text, ...item }) => item);
+export function listProjects(query, area, access, technology) {
+  const matches = projectFilter(query, area, access);
+  const technologyKey = technology && normalize(technology);
+  const items = searchIndex.filter((item) => matches(item) && (!technologyKey
+    || bySlug.get(item.slug).technologies?.items.some((name) => normalize(name) === technologyKey)))
+    .map(({ text, ...item }) => item);
   return { count: items.length, items, filters: { areas, accesses: accessLabels } };
 }
 
+export function listTechnologies(query) {
+  const matches = projectFilter(query);
+  const indexed = new Map();
+  for (const project of projects) {
+    if (!project.technologies) continue;
+    for (const name of project.technologies.items) {
+      if (!matches({ text: normalize(name) })) continue;
+      if (!indexed.has(name)) indexed.set(name, { name, projects: [] });
+      indexed.get(name).projects.push({
+        slug: project.slug,
+        name: project.name,
+        url: `${origin}/${project.slug}`,
+        source: new URL(project.technologies.source, origin).href,
+      });
+    }
+  }
+  const items = [...indexed.values()].sort((left, right) => left.name.localeCompare(right.name, 'pt'));
+  return { count: items.length, items };
+}
+
 export function projectDetail(project) {
-  const { body, features, evidence, link, related, image, slug } = project;
+  const { body, features, evidence, link, related, image, slug, technologies } = project;
   const demo = demonstrations[slug];
   return {
     ...summary(project), description: body, features, evidence,
@@ -32,5 +56,6 @@ export function projectDetail(project) {
     ...(related && { related: related.map(({ slug, label }) => ({ slug, label, url: `${origin}/${slug}` })) }),
     ...(image && { image: { url: `${origin}/assets/${image.file}`, alt: image.alt, caption: image.caption } }),
     ...(demo && { demonstration: { title: demo.title, description: demo.description, url: `${origin}/${slug}#demo-title` } }),
+    ...(technologies && { technologies: { items: technologies.items, source: new URL(technologies.source, origin).href } }),
   };
 }

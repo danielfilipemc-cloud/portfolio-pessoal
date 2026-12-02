@@ -84,6 +84,10 @@ export const openApi = {
           demonstration: {
             type: 'object', required: ['title', 'description', 'url'], properties: { title: text, description: text, url },
           },
+          technologies: {
+            type: 'object', required: ['items', 'source'],
+            properties: { items: { type: 'array', items: text }, source: url },
+          },
         },
       },
       Error: {

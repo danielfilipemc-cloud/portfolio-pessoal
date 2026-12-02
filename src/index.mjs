@@ -2,6 +2,8 @@ import { ardPath, ardType, legacyArdPath, origin } from '../site-content.mjs';
 import { accesses, areas, bySlug, listProjects, maxQueryLength, projectDetail } from './catalogue.mjs';
 import { homeMarkdown, projectMarkdown } from './markdown.mjs';
 import { openApi, openapiType } from './openapi.mjs';
+import { mcpCard, mcpCardPath, mcpCardType, mcpPath, wellKnownMcpCard, wellKnownMcpCardPath } from './mcp-card.mjs';
+import { serveMcp } from './mcp.mjs';
 
 const cache = 'public, max-age=0, must-revalidate';
 const allowedMethods = 'GET, HEAD, OPTIONS';
@@ -128,6 +130,14 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === mcpPath) return serveMcp(request, env);
+    if (path === mcpCardPath || path === wellKnownMcpCardPath) {
+      if (request.method === 'OPTIONS') return options();
+      if (!['GET', 'HEAD'].includes(request.method)) return apiError(request, 405, 'Método não permitido.');
+      const compatibility = path === wellKnownMcpCardPath;
+      const headers = publicHeaders(compatibility ? 'application/json' : mcpCardType);
+      return representation(request, JSON.stringify(compatibility ? wellKnownMcpCard : mcpCard), headers);
+    }
     if (path.startsWith('/api/') && path !== '/api/') return api(request, url);
 
     const discoveryType = discoveryTypes.get(path) ?? (

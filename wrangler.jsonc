@@ -2,6 +2,9 @@
   "name": "danielcoelho",
   "compatibility_date": "2026-12-01",
   "main": "src/index.mjs",
+  "ratelimits": [
+    { "name": "MCP_RATE_LIMITER", "namespace_id": "1520261202", "simple": { "limit": 30, "period": 60 } }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

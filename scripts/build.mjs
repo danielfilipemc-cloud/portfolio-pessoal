@@ -281,6 +281,11 @@ await write('api.html', frame({
         <p>A API é de leitura e dispensa autenticação. Um filtro inválido devolve 400 e um projeto desconhecido devolve 404.</p>
         <p><a href="/api/openapi.json">Especificação OpenAPI</a> <a href="/.well-known/api-catalog">Catálogo de APIs</a></p>
       </section>
+      <section class="case-proof" id="mcp">
+        <h2>MCP remoto</h2>
+        <p>Usa o endpoint <code>${origin}/mcp</code> num cliente com transporte Streamable HTTP. As ferramentas consultam o catálogo público e indicam as fontes das tecnologias documentadas.</p>
+        <p><a href="/mcp/server-card">Server Card</a> <a href="/.well-known/mcp/server-card.json">Server Card de compatibilidade</a></p>
+      </section>
     </div>`,
 }));
 for (const [name, content] of await generatedDiscovery()) {

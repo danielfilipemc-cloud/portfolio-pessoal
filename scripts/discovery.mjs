@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { ardPath, legacyArdPath, origin } from '../site-content.mjs';
 import { openapiType } from '../src/openapi.mjs';
+import { mcpCardPath, mcpCardType, mcpServerInfo } from '../src/mcp-card.mjs';
 
 const skillNames = ['pesquisar-projetos-do-portfolio', 'referenciar-projetos-do-portfolio'];
 const skillsPath = '.well-known/agent-skills/';
@@ -44,6 +45,13 @@ export async function generatedDiscovery() {
       specVersion: '0.9',
       host: { displayName: 'Portefólio pessoal de Daniel Coelho', identifier: host, documentationUrl: origin + '/api' },
       entries: [
+        {
+          identifier: publisher + 'mcp:catalogo-de-projetos',
+          displayName: mcpServerInfo.title + ' · MCP',
+          type: mcpCardType,
+          url: origin + mcpCardPath,
+          representativeQueries: ['Pesquisa projetos públicos de finanças.', 'Que projetos usam Python?', 'Onde encontro a ficha do CryptoLab?'],
+        },
         {
           identifier: publisher + 'api:catalogo-de-projetos',
           displayName: 'API do catálogo de projetos',

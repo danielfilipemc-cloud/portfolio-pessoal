@@ -1,5 +1,8 @@
 export const origin = 'https://danielcoelho.danielfilipemc.workers.dev';
 export const repository = 'https://github.com/danielfilipemc-cloud/portfolio-pessoal';
+export const ardPath = '/.well-known/ard.json';
+export const legacyArdPath = '/.well-known/ai-catalog.json';
+export const ardType = 'application/ai-catalog+json';
 
 export const homeCopy = {
   title: 'Daniel Coelho · Portefólio pessoal',

@@ -163,10 +163,16 @@ test('OpenAPI and discovery resources link to real responses and verify skill di
     assert.equal(skill.digest, 'sha256:' + createHash('sha256').update(bytes).digest('hex'));
     assert.ok(bytes.toString('utf8').startsWith('---\nname: ' + skill.name));
   }
-  const manifest = await request('/.well-known/ai-catalog.json');
+  const manifest = await request('/.well-known/ard.json');
   assert.equal(manifest.status, 200);
+  assert.equal(manifest.headers.get('Content-Type'), 'application/ai-catalog+json');
   assert.equal(manifest.headers.get('Access-Control-Allow-Origin'), '*');
-  const { entries, specVersion } = await manifest.json();
+  const manifestText = await manifest.text();
+  const compatible = await request('/.well-known/ai-catalog.json');
+  assert.equal(compatible.status, 200);
+  assert.equal(compatible.headers.get('Content-Type'), 'application/ai-catalog+json');
+  assert.equal(await compatible.text(), manifestText);
+  const { entries, specVersion } = JSON.parse(manifestText);
   assert.equal(specVersion, '0.9');
   assert.equal(entries.length, 3);
   for (const entry of entries) {
@@ -181,7 +187,7 @@ test('robots publishes the policy and discovery pointers without changing crawl 
   const robots = await (await request('/robots.txt')).text();
   assert.match(robots, /^User-agent: \*\r?\nAllow: \/\r?\nContent-Signal: ai-train=no, search=yes, ai-input=yes/m);
   assert.match(robots, /^Sitemap: https:\/\/[^/]+\/sitemap\.xml/m);
-  assert.match(robots, /^Agentmap: https:\/\/[^/]+\/\.well-known\/ai-catalog\.json/m);
+  assert.match(robots, /^Agentmap: https:\/\/[^/]+\/\.well-known\/ard\.json/m);
   const sitemap = await (await request('/sitemap.xml')).text();
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, projects.length + 1);
 });

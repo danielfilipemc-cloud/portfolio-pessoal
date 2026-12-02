@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { origin } from '../site-content.mjs';
+import { ardPath, legacyArdPath, origin } from '../site-content.mjs';
 import { openapiType } from '../src/openapi.mjs';
 
 const skillNames = ['pesquisar-projetos-do-portfolio', 'referenciar-projetos-do-portfolio'];
@@ -27,7 +27,7 @@ export async function generatedDiscovery() {
       'Content-Signal: ai-train=no, search=yes, ai-input=yes',
       '',
       'Sitemap: ' + origin + '/sitemap.xml',
-      'Agentmap: ' + origin + '/.well-known/ai-catalog.json',
+      'Agentmap: ' + origin + ardPath,
       '',
     ].join('\n')],
     ['.well-known/api-catalog', json({
@@ -40,7 +40,7 @@ export async function generatedDiscovery() {
     [skillsPath + 'index.json', json({
       $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json', skills,
     })],
-    ['.well-known/ai-catalog.json', json({
+    [legacyArdPath.slice(1), json({
       specVersion: '0.9',
       host: { displayName: 'Portefólio pessoal de Daniel Coelho', identifier: host, documentationUrl: origin + '/api' },
       entries: [

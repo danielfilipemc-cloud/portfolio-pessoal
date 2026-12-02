@@ -1,4 +1,4 @@
-import { origin } from '../site-content.mjs';
+import { ardPath, ardType, legacyArdPath, origin } from '../site-content.mjs';
 import { accesses, areas, bySlug, listProjects, maxQueryLength, projectDetail } from './catalogue.mjs';
 import { homeMarkdown, projectMarkdown } from './markdown.mjs';
 import { openApi, openapiType } from './openapi.mjs';
@@ -13,7 +13,8 @@ const catalogueLinks = [
 const discoveryTypes = new Map([
   ['/.well-known/api-catalog', 'application/linkset+json'],
   ['/.well-known/agent-skills/index.json', 'application/json'],
-  ['/.well-known/ai-catalog.json', 'application/json'],
+  [ardPath, ardType],
+  [legacyArdPath, ardType],
 ]);
 
 export function prefersMarkdown(accept) {
@@ -135,7 +136,8 @@ export default {
     if (discoveryType) {
       if (request.method === 'OPTIONS') return options();
       if (!['GET', 'HEAD'].includes(request.method)) return apiError(request, 405, 'Método não permitido.');
-      const response = await env.ASSETS.fetch(request);
+      const artifact = path === ardPath ? new Request(new URL(legacyArdPath, url), request) : request;
+      const response = await env.ASSETS.fetch(artifact);
       if (![200, 304].includes(response.status)) return response;
       const headers = new Headers(response.headers);
       for (const [name, value] of publicHeaders(discoveryType)) headers.set(name, value);

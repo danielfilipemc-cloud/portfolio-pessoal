@@ -1,7 +1,7 @@
 import { access as accessLabels, featured, projects } from '../projects.mjs';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
-import { demonstrations, families, homeCopy, milestones, origin, repository } from '../site-content.mjs';
+import { ardPath, ardType, demonstrations, families, homeCopy, legacyArdPath, milestones, origin, repository } from '../site-content.mjs';
 import { generatedDiscovery } from './discovery.mjs';
 
 const publicDir = new URL('../public/', import.meta.url);
@@ -48,7 +48,8 @@ function frame({ heading, description, canonical, body, noindex = false, image, 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/catalogo.js"></script>${agentTools ? `
-  <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
+  <link rel="ard" href="${ardPath}" type="${ardType}">
+  <link rel="ai-catalog" href="${legacyArdPath}" type="${ardType}">
   <script type="module" src="/agent-tools.mjs"></script>` : ''}
 </head>
 <body>

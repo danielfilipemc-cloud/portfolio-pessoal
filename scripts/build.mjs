@@ -56,6 +56,7 @@ function frame({ heading, description, canonical, body, noindex = false, image }
       <a class="brand" href="/" aria-label="Daniel Coelho, início">dc<span>.</span></a>
       <nav aria-label="Navegação principal">
         <a href="/#catalogo">Projetos</a>
+        <a href="/#ecossistema">Ecossistema</a>
         <a href="/#sobre">Sobre mim</a>
         <button id="theme" type="button" aria-label="Tema escuro" aria-pressed="false" title="Tema escuro" hidden><span aria-hidden="true">◐</span></button>
       </nav>
@@ -119,7 +120,7 @@ function home() {
       <div class="hero-inner wrap">
         <div><p class="hero-label">Portefólio pessoal · Portugal</p><h1>Daniel<br>Coelho<span>.</span></h1></div>
         <div class="hero-copy">
-          <p><strong>Portefólio pessoal de projetos digitais.</strong> Aplicações, painéis e automações que construí para resolver problemas do dia a dia e explorar ideias na prática.</p>
+          <p><strong>Um laboratório pessoal de ideias.</strong> Aplicações, painéis e automações que construí para explorar problemas concretos, aprender e transformar curiosidade em ferramentas.</p>
           <a class="button button-light" href="#catalogo">Explorar projetos</a>
           <div class="hero-stats"><div><strong>16</strong><span>Projetos documentados</span></div><div><strong>3</strong><span>Sites e aplicações públicos</span></div><div><strong>10</strong><span>Áreas exploradas</span></div></div>
         </div>
@@ -128,7 +129,7 @@ function home() {
     <section class="section wrap" aria-labelledby="destaques">
       <div class="section-head">
         <h2 id="destaques">Em destaque</h2>
-        <p>Três projetos sobre decisões do quotidiano, da lista de compras à leitura de dados financeiros.</p>
+        <p>Uma seleção de interfaces recuperadas, da lista de compras à leitura de dados financeiros.</p>
       </div>
       <div class="features">
         ${selected.map(feature).join('\n        ')}
@@ -151,6 +152,17 @@ function home() {
           ${projects.map(entry).join('\n          ')}
         </ul>
       </div>
+    </section>
+    <section class="section ecosystem" id="ecossistema" aria-labelledby="eco-title">
+      <div class="wrap">
+        <div class="section-head"><div><p class="editorial-label">02 / Ligações</p><h2 id="eco-title">Um laboratório de ideias.</h2></div><p>Dez áreas de interesse, cinco famílias de projetos. As ligações abaixo são temáticas; não significam integração técnica.</p></div>
+        <div class="eco-grid"><article class="eco-group"><span class="eco-number">01</span><h3>Conhecimento e quotidiano</h3><p>Ferramentas para organizar informação e decisões pessoais.</p><div class="eco-links"><a href="/essencia">Essência <span aria-hidden="true">↗</span></a><a href="/cabaz-certeiro">Cabaz Certeiro <span aria-hidden="true">↗</span></a><a href="/nutritrack">NutriTrack Pro <span aria-hidden="true">↗</span></a><a href="/dashboard-financas">Dashboard Finanças <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">02</span><h3>Mercados e análise</h3><p>Explorações de dados financeiros e risco.</p><div class="eco-links"><a href="/quantfolio">QuantFolio <span aria-hidden="true">↗</span></a><a href="/cryptolab">CryptoLab <span aria-hidden="true">↗</span></a><a href="/cryptoshield">CryptoShield <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">03</span><h3>Território e comunidade</h3><p>Informação local, escuta e exploração de Portugal.</p><div class="eco-links"><a href="/onde-hub">Onde Hub <span aria-hidden="true">↗</span></a><a href="/sentinel">Sentinel Portugal <span aria-hidden="true">↗</span></a><a href="/desconhecida">Desconhecida <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">04</span><h3>Operação e gestão</h3><p>Ferramentas para acompanhar processos e pessoas.</p><div class="eco-links"><a href="/gps-dashboard">GPS Dashboard <span aria-hidden="true">↗</span></a><a href="/aura">AURA Business <span aria-hidden="true">↗</span></a><a href="/imocrm">imoCRM <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">05</span><h3>Multimédia e automação</h3><p>Transformar tarefas repetitivas em fluxos digitais.</p><div class="eco-links"><a href="/clip-farm">Clip Farm <span aria-hidden="true">↗</span></a><a href="/discord-bot">Discord Bot <span aria-hidden="true">↗</span></a><a href="/resumo-matinal-cloud">Resumo Matinal Cloud <span aria-hidden="true">↗</span></a></div></article></div>
+        <aside class="eco-relation"><div><p class="editorial-label">Relação documentada</p><h3>QuantFolio → CryptoLab</h3></div><p>O CryptoLab foi recuperado como módulo do QuantFolio, com interface própria. O <a href="/cryptoshield">CryptoShield</a> é uma aplicação distinta, dedicada ao risco.</p></aside>
+      </div>
+    </section>
+    <section class="section journey wrap" id="percurso" aria-labelledby="journey-title">
+      <div class="section-head"><div><p class="editorial-label">03 / Arquivo</p><h2 id="journey-title">Construir, recuperar, partilhar.</h2></div><p>Marcos verificáveis do próprio portefólio, não datas de lançamento das aplicações.</p></div>
+      <ol class="journey-list"><li><time datetime="2026-12-01">01 dez. 2026</time><h3>Uma primeira coleção</h3><p>Oito projetos documentados e uma identidade editorial para o catálogo.</p></li><li><time datetime="2026-12-02">02 dez. 2026</time><h3>Recuperação do arquivo</h3><p>Dezasseis fichas, incluindo CryptoLab e Dashboard Finanças, com capturas e logótipos recuperados.</p></li></ol>
     </section>
     <section class="section about" id="sobre" aria-labelledby="sobre-titulo">
       <div class="wrap about-grid">

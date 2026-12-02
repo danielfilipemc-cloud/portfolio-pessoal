@@ -13,7 +13,9 @@
   <meta property="og:description" content="Portefólio pessoal de Daniel Coelho. Aplicações, painéis e automações construídos para explorar problemas concretos.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
-  <script src="/catalogo.js" defer></script>
+  <script type="module" src="/catalogo.js"></script>
+  <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
+  <script type="module" src="/agent-tools.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
@@ -77,10 +79,10 @@
           <h2 id="catalogo-titulo">Todos os projetos</h2>
           <p>Abre cada ficha para conhecer a aplicação, as funcionalidades e o acesso disponível.</p>
         </div>
-        <form class="filters" role="search" aria-label="Filtrar projetos" hidden>
-          <div class="filter-field"><label for="search">Pesquisar projeto</label><input id="search" type="search" placeholder="Nome ou tema" autocomplete="off"></div>
-          <div class="filter-field"><label for="area">Área</label><select id="area"><option value="">Todas</option><option value="Automação">Automação</option><option value="Comunidade">Comunidade</option><option value="Conhecimento">Conhecimento</option><option value="Finanças">Finanças</option><option value="Gestão">Gestão</option><option value="Informação">Informação</option><option value="Mobilidade">Mobilidade</option><option value="Multimédia">Multimédia</option><option value="Quotidiano">Quotidiano</option><option value="Território">Território</option></select></div>
-          <div class="filter-field"><label for="availability">Acesso</label><select id="availability"><option value="">Todos</option><option value="public">Aplicação pública</option><option value="site">Site informativo</option><option value="source">Código público</option><option value="local">Aplicação local</option><option value="private">Acesso privado</option></select></div>
+        <form class="filters" role="search" aria-label="Filtrar projetos" toolname="filtrar_catalogo_visivel" tooldescription="Filtra a lista de projetos apresentada nesta página e devolve as fichas correspondentes." toolautosubmit hidden>
+          <div class="filter-field"><label for="search">Pesquisar projeto</label><input id="search" name="q" toolparamdescription="Termos a pesquisar." type="search" placeholder="Nome ou tema" autocomplete="off"></div>
+          <div class="filter-field"><label for="area">Área</label><select id="area" name="area" toolparamdescription="Área do projeto. Vazio significa todas."><option value="">Todas</option><option value="Automação">Automação</option><option value="Comunidade">Comunidade</option><option value="Conhecimento">Conhecimento</option><option value="Finanças">Finanças</option><option value="Gestão">Gestão</option><option value="Informação">Informação</option><option value="Mobilidade">Mobilidade</option><option value="Multimédia">Multimédia</option><option value="Quotidiano">Quotidiano</option><option value="Território">Território</option></select></div>
+          <div class="filter-field"><label for="availability">Acesso</label><select id="availability" name="access" toolparamdescription="Modalidade de acesso. Vazio significa todas."><option value="">Todos</option><option value="public">Aplicação pública</option><option value="site">Site informativo</option><option value="source">Código público</option><option value="local">Aplicação local</option><option value="private">Acesso privado</option></select></div>
           <button type="reset">Limpar filtros</button>
         </form>
         <p class="filter-status" id="results" role="status" hidden></p>

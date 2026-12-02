@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://danielcoelho.danielfilipemc.workers.dev/api/projects",
+      "service-desc": [
+        {
+          "href": "https://danielcoelho.danielfilipemc.workers.dev/api/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://danielcoelho.danielfilipemc.workers.dev/api",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

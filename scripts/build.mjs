@@ -1,9 +1,10 @@
 import { access as accessLabels, featured, projects } from '../projects.mjs';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
+import { demonstrations, families, homeCopy, milestones, origin, repository } from '../site-content.mjs';
+import { generatedDiscovery } from './discovery.mjs';
 
 const publicDir = new URL('../public/', import.meta.url);
-const origin = 'https://danielcoelho.danielfilipemc.workers.dev';
 const projectBySlug = new Map(projects.map(project => [project.slug, project]));
 const check = process.argv.includes('--check');
 
@@ -16,7 +17,6 @@ const title = (name) => name + ' · Daniel Coelho';
 const selected = featured.map((slug) => projectBySlug.get(slug));
 const areas = [...new Set(projects.map((project) => project.area))]
   .sort((left, right) => left.localeCompare(right, 'pt'));
-const about = 'Portefólio pessoal de Daniel Coelho. Aplicações, painéis e automações construídos para explorar problemas concretos.';
 
 async function write(name, markup) {
   const file = new URL(name, publicDir);
@@ -29,7 +29,7 @@ async function write(name, markup) {
   }
 }
 
-function frame({ heading, description, canonical, body, noindex = false, image }) {
+function frame({ heading, description, canonical, body, noindex = false, image, agentTools = false }) {
   return `<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -47,7 +47,9 @@ function frame({ heading, description, canonical, body, noindex = false, image }
   <meta property="og:image:alt" content="${escape(image.alt)}">` : ''}`}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
-  <script src="/catalogo.js" defer></script>
+  <script type="module" src="/catalogo.js"></script>${agentTools ? `
+  <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
+  <script type="module" src="/agent-tools.mjs"></script>` : ''}
 </head>
 <body>
   <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
@@ -55,8 +57,8 @@ function frame({ heading, description, canonical, body, noindex = false, image }
     <div class="topbar wrap">
       <a class="brand" href="/" aria-label="Daniel Coelho, início">dc<span>.</span></a>
       <nav aria-label="Navegação principal">
-        <a href="/#catalogo">Projetos</a>
-        <a href="/#ecossistema">Ecossistema</a>
+        <a href="/#catalogo">Projetos</a>${agentTools ? `
+        <a href="/#ecossistema">Ecossistema</a>` : ''}
         <a href="/#sobre">Sobre mim</a>
         <button id="theme" type="button" aria-label="Tema escuro" aria-pressed="false" title="Tema escuro" hidden><span aria-hidden="true">◐</span></button>
       </nav>
@@ -66,7 +68,7 @@ function frame({ heading, description, canonical, body, noindex = false, image }
   <footer class="footer">
     <div class="wrap">
       <span>Daniel Coelho · Portefólio pessoal</span>
-      <a href="https://github.com/danielfilipemc-cloud/portfolio-pessoal">Código do portefólio</a>
+      <a href="${repository}">Código do portefólio</a>
       <a href="#conteudo">Voltar ao topo</a>
     </div>
   </footer>
@@ -112,15 +114,16 @@ function options(values) {
 
 function home() {
   return frame({
-    heading: 'Daniel Coelho · Portefólio pessoal',
-    description: about,
+    heading: homeCopy.title,
+    description: homeCopy.description,
     canonical: '/',
+    agentTools: true,
     body: `
     <section class="hero">
       <div class="hero-inner wrap">
         <div><p class="hero-label">Portefólio pessoal · Portugal</p><h1>Daniel<br>Coelho<span>.</span></h1></div>
         <div class="hero-copy">
-          <p><strong>Um laboratório pessoal de ideias.</strong> Aplicações, painéis e automações que construí para explorar problemas concretos, aprender e transformar curiosidade em ferramentas.</p>
+          <p><strong>${escape(homeCopy.lead)}</strong> ${escape(homeCopy.intro)}</p>
           <a class="button button-light" href="#catalogo">Explorar projetos</a>
           <div class="hero-stats"><div><strong>16</strong><span>Projetos documentados</span></div><div><strong>3</strong><span>Sites e aplicações públicos</span></div><div><strong>10</strong><span>Áreas exploradas</span></div></div>
         </div>
@@ -129,7 +132,7 @@ function home() {
     <section class="section wrap" aria-labelledby="destaques">
       <div class="section-head">
         <h2 id="destaques">Em destaque</h2>
-        <p>Uma seleção de interfaces recuperadas, da lista de compras à leitura de dados financeiros.</p>
+        <p>${escape(homeCopy.highlights)}</p>
       </div>
       <div class="features">
         ${selected.map(feature).join('\n        ')}
@@ -141,10 +144,10 @@ function home() {
           <h2 id="catalogo-titulo">Todos os projetos</h2>
           <p>Abre cada ficha para conhecer a aplicação, as funcionalidades e o acesso disponível.</p>
         </div>
-        <form class="filters" role="search" aria-label="Filtrar projetos" hidden>
-          <div class="filter-field"><label for="search">Pesquisar projeto</label><input id="search" type="search" placeholder="Nome ou tema" autocomplete="off"></div>
-          <div class="filter-field"><label for="area">Área</label><select id="area"><option value="">Todas</option>${options(areas.map((area) => [area, area]))}</select></div>
-          <div class="filter-field"><label for="availability">Acesso</label><select id="availability"><option value="">Todos</option>${options(Object.entries(accessLabels))}</select></div>
+        <form class="filters" role="search" aria-label="Filtrar projetos" toolname="filtrar_catalogo_visivel" tooldescription="Filtra a lista de projetos apresentada nesta página e devolve as fichas correspondentes." toolautosubmit hidden>
+          <div class="filter-field"><label for="search">Pesquisar projeto</label><input id="search" name="q" toolparamdescription="Termos a pesquisar." type="search" placeholder="Nome ou tema" autocomplete="off"></div>
+          <div class="filter-field"><label for="area">Área</label><select id="area" name="area" toolparamdescription="Área do projeto. Vazio significa todas."><option value="">Todas</option>${options(areas.map((area) => [area, area]))}</select></div>
+          <div class="filter-field"><label for="availability">Acesso</label><select id="availability" name="access" toolparamdescription="Modalidade de acesso. Vazio significa todas."><option value="">Todos</option>${options(Object.entries(accessLabels))}</select></div>
           <button type="reset">Limpar filtros</button>
         </form>
         <p class="filter-status" id="results" role="status" hidden></p>
@@ -153,24 +156,23 @@ function home() {
         </ul>
       </div>
     </section>
-    <section class="section wrap demo-discovery" aria-labelledby="try-title"><div class="section-head"><div><p class="editorial-label">Experimentar / demonstrações</p><h2 id="try-title">Ideias em ação.</h2></div><p>Três pequenas experiências independentes, com dados fictícios e sem contas nem acesso a informação privada.</p></div><div class="demo-discovery-grid"><a href="/cabaz-certeiro#demo-title"><strong>Cabaz Certeiro</strong><span>Comparar um cabaz ↗</span></a><a href="/dashboard-financas#demo-title"><strong>Dashboard Finanças</strong><span>Simular um orçamento ↗</span></a><a href="/essencia#demo-title"><strong>Essência</strong><span>Explorar conceitos ↗</span></a></div></section>
+    <section class="section wrap demo-discovery" aria-labelledby="try-title"><div class="section-head"><div><p class="editorial-label">Experimentar / demonstrações</p><h2 id="try-title">Ideias em ação.</h2></div><p>${escape(homeCopy.demonstrations)}</p></div><div class="demo-discovery-grid">${Object.entries(demonstrations).map(([slug, demo]) => `<a href="${route(slug)}#demo-title"><strong>${escape(projectBySlug.get(slug).name)}</strong><span>${escape(demo.link)} ↗</span></a>`).join('')}</div></section>
     <section class="section ecosystem" id="ecossistema" aria-labelledby="eco-title">
       <div class="wrap">
-        <div class="section-head"><div><p class="editorial-label">02 / Ligações</p><h2 id="eco-title">Um laboratório de ideias.</h2></div><p>Dez áreas de interesse, cinco famílias de projetos. As ligações abaixo são temáticas; não significam integração técnica.</p></div>
-        <div class="eco-grid"><article class="eco-group"><span class="eco-number">01</span><h3>Conhecimento e quotidiano</h3><p>Ferramentas para organizar informação e decisões pessoais.</p><div class="eco-links"><a href="/essencia">Essência <span aria-hidden="true">↗</span></a><a href="/cabaz-certeiro">Cabaz Certeiro <span aria-hidden="true">↗</span></a><a href="/nutritrack">NutriTrack Pro <span aria-hidden="true">↗</span></a><a href="/dashboard-financas">Dashboard Finanças <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">02</span><h3>Mercados e análise</h3><p>Explorações de dados financeiros e risco.</p><div class="eco-links"><a href="/quantfolio">QuantFolio <span aria-hidden="true">↗</span></a><a href="/cryptolab">CryptoLab <span aria-hidden="true">↗</span></a><a href="/cryptoshield">CryptoShield <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">03</span><h3>Território e comunidade</h3><p>Informação local, escuta e exploração de Portugal.</p><div class="eco-links"><a href="/onde-hub">Onde Hub <span aria-hidden="true">↗</span></a><a href="/sentinel">Sentinel Portugal <span aria-hidden="true">↗</span></a><a href="/desconhecida">Desconhecida <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">04</span><h3>Operação e gestão</h3><p>Ferramentas para acompanhar processos e pessoas.</p><div class="eco-links"><a href="/gps-dashboard">GPS Dashboard <span aria-hidden="true">↗</span></a><a href="/aura">AURA Business <span aria-hidden="true">↗</span></a><a href="/imocrm">imoCRM <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">05</span><h3>Multimédia e automação</h3><p>Transformar tarefas repetitivas em fluxos digitais.</p><div class="eco-links"><a href="/clip-farm">Clip Farm <span aria-hidden="true">↗</span></a><a href="/discord-bot">Discord Bot <span aria-hidden="true">↗</span></a><a href="/resumo-matinal-cloud">Resumo Matinal Cloud <span aria-hidden="true">↗</span></a></div></article></div>
+        <div class="section-head"><div><p class="editorial-label">02 / Ligações</p><h2 id="eco-title">Um laboratório de ideias.</h2></div><p>${escape(homeCopy.ecosystem)}</p></div>
+        <div class="eco-grid">${families.map(([label, description, slugs], index) => `<article class="eco-group"><span class="eco-number">${String(index + 1).padStart(2, '0')}</span><h3>${escape(label)}</h3><p>${escape(description)}</p><div class="eco-links">${slugs.map((slug) => `<a href="${route(slug)}">${escape(projectBySlug.get(slug).name)} <span aria-hidden="true">↗</span></a>`).join('')}</div></article>`).join('')}</div>
         <aside class="eco-relation"><div><p class="editorial-label">Relação documentada</p><h3>QuantFolio → CryptoLab</h3></div><p>O CryptoLab foi recuperado como módulo do QuantFolio, com interface própria. O <a href="/cryptoshield">CryptoShield</a> é uma aplicação distinta, dedicada ao risco.</p></aside>
       </div>
     </section>
     <section class="section journey wrap" id="percurso" aria-labelledby="journey-title">
-      <div class="section-head"><div><p class="editorial-label">03 / Arquivo</p><h2 id="journey-title">Construir, recuperar, partilhar.</h2></div><p>Marcos verificáveis do próprio portefólio, não datas de lançamento das aplicações.</p></div>
-      <ol class="journey-list"><li><time datetime="2026-12-01">01 dez. 2026</time><h3>Uma primeira coleção</h3><p>Oito projetos documentados e uma identidade editorial para o catálogo.</p></li><li><time datetime="2026-12-02">02 dez. 2026</time><h3>Recuperação do arquivo</h3><p>Dezasseis fichas, incluindo CryptoLab e Dashboard Finanças, com capturas e logótipos recuperados.</p></li></ol>
+      <div class="section-head"><div><p class="editorial-label">03 / Arquivo</p><h2 id="journey-title">Construir, recuperar, partilhar.</h2></div><p>${escape(homeCopy.archive)}</p></div>
+      <ol class="journey-list">${milestones.map(([date, label, name, description]) => `<li><time datetime="${date}">${escape(label)}</time><h3>${escape(name)}</h3><p>${escape(description)}</p></li>`).join('')}</ol>
     </section>
     <section class="section about" id="sobre" aria-labelledby="sobre-titulo">
       <div class="wrap about-grid">
         <h2 id="sobre-titulo">Sobre mim</h2>
         <div>
-          <p>Sou Daniel Coelho. Gosto de perceber como as coisas funcionam e de construir ferramentas a partir dessa curiosidade.</p>
-          <p>Este portefólio é um registo pessoal desse trabalho. Reúne projetos que nasceram de perguntas diferentes, da organização de uma biblioteca à exploração de informação sobre Portugal.</p>
+          ${homeCopy.bio.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('\n          ')}
         </div>
       </div>
     </section>`,
@@ -178,9 +180,9 @@ function home() {
 }
 
 const portfolioDemos = {
-  "cabaz-certeiro": "<section class=\"section wrap demo-section\" aria-labelledby=\"demo-title\"><div class=\"demo-intro\"><p class=\"editorial-label\">Experiência interativa / 01</p><h2 id=\"demo-title\">Quanto custa o cabaz?</h2><p>Escolhe quantidades e compara duas lojas fictícias. Esta é uma demonstração criada para o portefólio, não a aplicação original nem preços atuais.</p></div><div class=\"demo-panel\" data-demo=\"basket\"><form class=\"demo-form\"><div class=\"demo-table\"><div class=\"demo-row demo-head\"><span>Produto</span><span>Quantidade</span><span>Loja A</span><span>Loja B</span></div><div class=\"demo-row\"><label for=\"d-eggs\">Ovos (6 un.)</label><input id=\"d-eggs\" type=\"number\" min=\"0\" max=\"20\" step=\"1\" value=\"1\" data-price-a=\"1.75\" data-price-b=\"1.95\"><span>1,75 €</span><span>1,95 €</span></div><div class=\"demo-row\"><label for=\"d-milk\">Leite (1 L)</label><input id=\"d-milk\" type=\"number\" min=\"0\" max=\"20\" step=\"1\" value=\"2\" data-price-a=\"0.89\" data-price-b=\"0.79\"><span>0,89 €</span><span>0,79 €</span></div><div class=\"demo-row\"><label for=\"d-rice\">Arroz (1 kg)</label><input id=\"d-rice\" type=\"number\" min=\"0\" max=\"20\" step=\"1\" value=\"1\" data-price-a=\"1.39\" data-price-b=\"1.49\"><span>1,39 €</span><span>1,49 €</span></div></div><div class=\"demo-totals\" aria-live=\"polite\"><div><span>Loja A</span><strong data-total-a>4,92 €</strong></div><div><span>Loja B</span><strong data-total-b>5,02 €</strong></div><div><span>Diferença</span><strong data-difference>0,10 €</strong></div></div><p data-result role=\"status\">Loja A é a mais económica neste exemplo.</p><button class=\"button button-outline\" type=\"reset\">Repor exemplo</button></form></div><noscript><p>Ativa JavaScript para recalcular os valores.</p></noscript></section>",
-  "dashboard-financas": "<section class=\"section wrap demo-section\" aria-labelledby=\"demo-title\"><div class=\"demo-intro\"><p class=\"editorial-label\">Experiência interativa / 02</p><h2 id=\"demo-title\">Um mês em números.</h2><p>Ajusta os rendimentos e despesas de um orçamento fictício. Demonstração independente para o portefólio; não utiliza dados financeiros pessoais nem reproduz toda a aplicação.</p></div><div class=\"demo-panel\" data-demo=\"budget\"><form class=\"demo-form\"><div class=\"demo-fields\"><label>Rendimento mensal (€)<input type=\"number\" min=\"0\" max=\"100000\" step=\"1\" value=\"1800\" data-income></label><label>Habitação (€)<input type=\"number\" min=\"0\" max=\"100000\" step=\"1\" value=\"650\" data-expense></label><label>Alimentação (€)<input type=\"number\" min=\"0\" max=\"100000\" step=\"1\" value=\"300\" data-expense></label><label>Transportes (€)<input type=\"number\" min=\"0\" max=\"100000\" step=\"1\" value=\"180\" data-expense></label><label>Outras despesas (€)<input type=\"number\" min=\"0\" max=\"100000\" step=\"1\" value=\"220\" data-expense></label></div><div class=\"demo-totals\" aria-live=\"polite\"><div><span>Despesas</span><strong data-spent>1 350,00 €</strong></div><div><span>Saldo mensal</span><strong data-balance>450,00 €</strong></div><div><span>Taxa de poupança</span><strong data-rate>25%</strong></div></div><div class=\"demo-meter\" aria-hidden=\"true\"><div data-meter style=\"width:75%\"></div></div><p data-result role=\"status\">75% do rendimento destinado a despesas.</p><div class=\"demo-actions\"><button type=\"button\" class=\"button button-outline\" data-privacy aria-pressed=\"false\">Ocultar montantes</button><button type=\"reset\" class=\"button button-outline\">Repor exemplo</button></div></form></div><noscript><p>Ativa JavaScript para recalcular os valores.</p></noscript></section>",
-  "essencia": "<section class=\"section wrap demo-section\" aria-labelledby=\"demo-title\"><div class=\"demo-intro\"><p class=\"editorial-label\">Experiência interativa / 03</p><h2 id=\"demo-title\">Uma ideia, várias ligações.</h2><p>Explora uma pequena biblioteca de exemplo e descobre relações entre conceitos. Esta demonstração ilustrativa foi criada para o portefólio; não é a biblioteca pessoal nem o motor de pesquisa original da Essência.</p></div><div class=\"demo-panel\" data-demo=\"library\"><label class=\"demo-search\">Pesquisar conceitos<input type=\"search\" data-library-search placeholder=\"Ex.: atenção ou hábito\"></label><div class=\"demo-library\"><article data-library-item><h3>Atenção</h3><p>Escolher conscientemente onde colocamos o foco.</p><small>Conceitos ligados: hábito · aprendizagem</small></article><article data-library-item><h3>Hábito</h3><p>Uma ação repetida que se torna mais fácil de iniciar.</p><small>Conceitos ligados: atenção · prática</small></article><article data-library-item><h3>Aprendizagem</h3><p>Transformar experiências em conhecimento recuperável.</p><small>Conceitos ligados: atenção · prática</small></article><article data-library-item><h3>Prática</h3><p>Experimentar e ajustar uma ideia ao longo do tempo.</p><small>Conceitos ligados: hábito · aprendizagem</small></article></div><p data-result role=\"status\">4 ideias de exemplo.</p></div><noscript><p>Ativa JavaScript para pesquisar a biblioteca.</p></noscript></section>"
+  'cabaz-certeiro': `<section class="section wrap demo-section" aria-labelledby="demo-title"><div class="demo-intro"><p class="editorial-label">Experiência interativa / 01</p><h2 id="demo-title">${escape(demonstrations['cabaz-certeiro'].title)}</h2><p>${escape(demonstrations['cabaz-certeiro'].description)}</p></div><div class="demo-panel" data-demo="basket"><form class="demo-form"><div class="demo-table"><div class="demo-row demo-head"><span>Produto</span><span>Quantidade</span><span>Loja A</span><span>Loja B</span></div><div class="demo-row"><label for="d-eggs">Ovos (6 un.)</label><input id="d-eggs" type="number" min="0" max="20" step="1" value="1" data-price-a="1.75" data-price-b="1.95"><span>1,75 €</span><span>1,95 €</span></div><div class="demo-row"><label for="d-milk">Leite (1 L)</label><input id="d-milk" type="number" min="0" max="20" step="1" value="2" data-price-a="0.89" data-price-b="0.79"><span>0,89 €</span><span>0,79 €</span></div><div class="demo-row"><label for="d-rice">Arroz (1 kg)</label><input id="d-rice" type="number" min="0" max="20" step="1" value="1" data-price-a="1.39" data-price-b="1.49"><span>1,39 €</span><span>1,49 €</span></div></div><div class="demo-totals" aria-live="polite"><div><span>Loja A</span><strong data-total-a>4,92 €</strong></div><div><span>Loja B</span><strong data-total-b>5,02 €</strong></div><div><span>Diferença</span><strong data-difference>0,10 €</strong></div></div><p data-result role="status">Loja A é a mais económica neste exemplo.</p><button class="button button-outline" type="reset">Repor exemplo</button></form></div><noscript><p>Ativa JavaScript para recalcular os valores.</p></noscript></section>`,
+  'dashboard-financas': `<section class="section wrap demo-section" aria-labelledby="demo-title"><div class="demo-intro"><p class="editorial-label">Experiência interativa / 02</p><h2 id="demo-title">${escape(demonstrations['dashboard-financas'].title)}</h2><p>${escape(demonstrations['dashboard-financas'].description)}</p></div><div class="demo-panel" data-demo="budget"><form class="demo-form"><div class="demo-fields"><label>Rendimento mensal (€)<input type="number" min="0" max="100000" step="1" value="1800" data-income></label><label>Habitação (€)<input type="number" min="0" max="100000" step="1" value="650" data-expense></label><label>Alimentação (€)<input type="number" min="0" max="100000" step="1" value="300" data-expense></label><label>Transportes (€)<input type="number" min="0" max="100000" step="1" value="180" data-expense></label><label>Outras despesas (€)<input type="number" min="0" max="100000" step="1" value="220" data-expense></label></div><div class="demo-totals" aria-live="polite"><div><span>Despesas</span><strong data-spent>1 350,00 €</strong></div><div><span>Saldo mensal</span><strong data-balance>450,00 €</strong></div><div><span>Taxa de poupança</span><strong data-rate>25%</strong></div></div><div class="demo-meter" aria-hidden="true"><div data-meter style="width:75%"></div></div><p data-result role="status">75% do rendimento destinado a despesas.</p><div class="demo-actions"><button type="button" class="button button-outline" data-privacy aria-pressed="false">Ocultar montantes</button><button type="reset" class="button button-outline">Repor exemplo</button></div></form></div><noscript><p>Ativa JavaScript para recalcular os valores.</p></noscript></section>`,
+  'essencia': `<section class="section wrap demo-section" aria-labelledby="demo-title"><div class="demo-intro"><p class="editorial-label">Experiência interativa / 03</p><h2 id="demo-title">${escape(demonstrations['essencia'].title)}</h2><p>${escape(demonstrations['essencia'].description)}</p></div><div class="demo-panel" data-demo="library"><label class="demo-search">Pesquisar conceitos<input type="search" data-library-search placeholder="Ex.: atenção ou hábito"></label><div class="demo-library"><article data-library-item><h3>Atenção</h3><p>Escolher conscientemente onde colocamos o foco.</p><small>Conceitos ligados: hábito · aprendizagem</small></article><article data-library-item><h3>Hábito</h3><p>Uma ação repetida que se torna mais fácil de iniciar.</p><small>Conceitos ligados: atenção · prática</small></article><article data-library-item><h3>Aprendizagem</h3><p>Transformar experiências em conhecimento recuperável.</p><small>Conceitos ligados: atenção · prática</small></article><article data-library-item><h3>Prática</h3><p>Experimentar e ajustar uma ideia ao longo do tempo.</p><small>Conceitos ligados: hábito · aprendizagem</small></article></div><p data-result role="status">4 ideias de exemplo.</p></div><noscript><p>Ativa JavaScript para pesquisar a biblioteca.</p></noscript></section>`
 };
 
 function detail(project) {
@@ -251,6 +253,38 @@ for (const project of projects) {
   await write(project.slug + '.html', detail(project));
 }
 await write('index.html', home());
+await write('api.html', frame({
+  heading: title('API do catálogo'),
+  description: 'Consultar e pesquisar, em JSON, as fichas públicas do portefólio.',
+  canonical: '/api',
+  body: `
+    <section class="section case-top">
+      <div class="wrap">
+        <a class="breadcrumb" href="/#catalogo">Voltar aos projetos</a>
+        <div class="case-heading"><div><h1>API do catálogo</h1><p>Consulta pública das fichas do portefólio em JSON.</p></div></div>
+      </div>
+    </section>
+    <div class="section wrap case-content">
+      <section>
+        <h2>Pesquisar projetos</h2>
+        <p><a href="/api/projects"><code>GET /api/projects</code></a> devolve a lista e os filtros disponíveis. Usa <code>q</code> para termos de pesquisa, <code>area</code> para a área e <code>access</code> para o código do tipo de acesso.</p>
+        <p><a href="/api/projects?area=Finan%C3%A7as">Ver projetos de Finanças em JSON</a></p>
+      </section>
+      <section>
+        <h2>Consultar uma ficha</h2>
+        <p><code>GET /api/projects/{slug}</code> devolve as funcionalidades, o acesso e as ligações públicas quando disponíveis. <a href="/api/projects/cryptolab">Ver a ficha CryptoLab em JSON</a>.</p>
+        <p>As fichas e a página inicial também respondem a <code>Accept: text/markdown</code>.</p>
+      </section>
+      <section class="case-proof">
+        <h2>Documentação técnica</h2>
+        <p>A API é de leitura e dispensa autenticação. Um filtro inválido devolve 400 e um projeto desconhecido devolve 404.</p>
+        <p><a href="/api/openapi.json">Especificação OpenAPI</a> <a href="/.well-known/api-catalog">Catálogo de APIs</a></p>
+      </section>
+    </div>`,
+}));
+for (const [name, content] of await generatedDiscovery()) {
+  await write(name, content);
+}
 await write('404.html', frame({
   heading: title('Página não encontrada'),
   description: 'Página não encontrada no portefólio de Daniel Coelho.',

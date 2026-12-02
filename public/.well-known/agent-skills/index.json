@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "pesquisar-projetos-do-portfolio",
+      "type": "skill-md",
+      "description": "Pesquisa e filtra as fichas públicas do portefólio de Daniel Coelho por texto, área e modalidade de acesso.",
+      "url": "https://danielcoelho.danielfilipemc.workers.dev/.well-known/agent-skills/pesquisar-projetos-do-portfolio/SKILL.md",
+      "digest": "sha256:acaaba1b0504aaa3dc7251dbf4485775712fa820f7b4a3d75b970d1c6e14da33"
+    },
+    {
+      "name": "referenciar-projetos-do-portfolio",
+      "type": "skill-md",
+      "description": "Consulta e cita uma ficha pública do portefólio, distinguindo o acesso à aplicação, as demonstrações e as funcionalidades documentadas.",
+      "url": "https://danielcoelho.danielfilipemc.workers.dev/.well-known/agent-skills/referenciar-projetos-do-portfolio/SKILL.md",
+      "digest": "sha256:1452370ca670b16aaa9aa7662324b117df9ce0bccece7666b79711c4b777498b"
+    }
+  ]
+}

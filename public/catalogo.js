@@ -1,3 +1,5 @@
+import { normalize, projectFilter } from './catalogue-search.mjs';
+
 const root = document.documentElement;
 const theme = document.querySelector('#theme');
 const preference = matchMedia('(prefers-color-scheme: dark)');
@@ -33,20 +35,18 @@ if (filters) {
   const area = document.querySelector('#area');
   const availability = document.querySelector('#availability');
   const results = document.querySelector('#results');
-  const normalize = (value) => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-PT');
   const entries = Array.from(document.querySelectorAll('[data-project]'), (entry) => ({
     entry,
+    area: entry.dataset.area,
+    access: entry.dataset.access,
     text: normalize(entry.textContent),
   }));
   function filter() {
-    const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    const matches = projectFilter(search.value, area.value, availability.value);
     let visible = 0;
-    for (const { entry, text } of entries) {
-      const byText = terms.every((term) => text.includes(term));
-      const byArea = !area.value || entry.dataset.area === area.value;
-      const byAccess = !availability.value || entry.dataset.access === availability.value;
-      entry.hidden = !(byText && byArea && byAccess);
-      if (!entry.hidden) visible += 1;
+    for (const item of entries) {
+      item.entry.hidden = !matches(item);
+      if (!item.entry.hidden) visible += 1;
     }
     results.textContent = visible === 0 ? 'Nenhum projeto encontrado.'
       : visible === entries.length ? `${visible} projetos`
@@ -56,6 +56,13 @@ if (filters) {
   filters.addEventListener('submit', (event) => {
     event.preventDefault();
     filter();
+    if (event.agentInvoked && typeof event.respondWith === 'function') {
+      const items = entries.filter(({ entry }) => !entry.hidden).map(({ entry }) => ({
+        name: entry.querySelector('strong').textContent,
+        url: entry.querySelector('a').href,
+      }));
+      event.respondWith(Promise.resolve({ count: items.length, items }));
+    }
   });
   filters.addEventListener('reset', () => {
     requestAnimationFrame(() => {

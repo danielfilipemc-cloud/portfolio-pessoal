@@ -1,0 +1,41 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Portefólio pessoal de Daniel Coelho",
+    "identifier": "danielcoelho.danielfilipemc.workers.dev",
+    "documentationUrl": "https://danielcoelho.danielfilipemc.workers.dev/api"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:danielcoelho.danielfilipemc.workers.dev:api:catalogo-de-projetos",
+      "displayName": "API do catálogo de projetos",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://danielcoelho.danielfilipemc.workers.dev/api/openapi.json",
+      "representativeQueries": [
+        "Que projetos exploram finanças?",
+        "Quais são as funcionalidades do CryptoLab?",
+        "Que aplicações têm acesso público?"
+      ]
+    },
+    {
+      "identifier": "urn:air:danielcoelho.danielfilipemc.workers.dev:skill:pesquisar-projetos-do-portfolio",
+      "displayName": "Pesquisar projetos do portefólio",
+      "type": "application/agent-skills+md",
+      "url": "https://danielcoelho.danielfilipemc.workers.dev/.well-known/agent-skills/pesquisar-projetos-do-portfolio/SKILL.md",
+      "representativeQueries": [
+        "Encontra os projetos de automação.",
+        "Lista as aplicações públicas do portefólio."
+      ]
+    },
+    {
+      "identifier": "urn:air:danielcoelho.danielfilipemc.workers.dev:skill:referenciar-projetos-do-portfolio",
+      "displayName": "Referenciar projetos do portefólio",
+      "type": "application/agent-skills+md",
+      "url": "https://danielcoelho.danielfilipemc.workers.dev/.well-known/agent-skills/referenciar-projetos-do-portfolio/SKILL.md",
+      "representativeQueries": [
+        "Qual é a ligação oficial da ficha Essência?",
+        "Como referenciar a demonstração do Dashboard Finanças?"
+      ]
+    }
+  ]
+}

@@ -117,10 +117,11 @@ function home() {
     body: `
     <section class="hero">
       <div class="hero-inner wrap">
-        <h1>Daniel<br>Coelho<span>.</span></h1>
+        <div><p class="hero-label">Portefólio pessoal · Portugal</p><h1>Daniel<br>Coelho<span>.</span></h1></div>
         <div class="hero-copy">
           <p><strong>Portefólio pessoal de projetos digitais.</strong> Aplicações, painéis e automações que construí para resolver problemas do dia a dia e explorar ideias na prática.</p>
           <a class="button button-light" href="#catalogo">Explorar projetos</a>
+          <div class="hero-stats"><div><strong>16</strong><span>Projetos documentados</span></div><div><strong>3</strong><span>Sites e aplicações públicos</span></div><div><strong>10</strong><span>Áreas exploradas</span></div></div>
         </div>
       </div>
     </section>

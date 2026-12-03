@@ -25,7 +25,6 @@
       <a class="brand" href="/" aria-label="Daniel Coelho, início">dc<span>.</span></a>
       <nav aria-label="Navegação principal">
         <a href="/#catalogo">Projetos</a>
-        <a href="/#ecossistema">Ecossistema</a>
         <a href="/#sobre">Sobre mim</a>
         <button id="theme" type="button" aria-label="Tema escuro" aria-pressed="false" title="Tema escuro" hidden><span aria-hidden="true">◐</span></button>
       </nav>
@@ -34,18 +33,18 @@
   <main id="conteudo" tabindex="-1">
     <section class="hero">
       <div class="hero-inner wrap">
-        <div><p class="hero-label">Portefólio pessoal · Portugal</p><h1>Daniel<br>Coelho<span>.</span></h1></div>
+        <div><p class="hero-label">Portefólio pessoal · Portugal</p><h1>Daniel Coelho<span>.</span></h1></div>
         <div class="hero-copy">
-          <p><strong>Um laboratório pessoal de ideias.</strong> Aplicações, painéis e automações que construí para explorar problemas concretos, aprender e transformar curiosidade em ferramentas.</p>
+          <p><strong>Gosto de construir ferramentas a partir da curiosidade.</strong> Este é o meu portefólio pessoal: aplicações, painéis e automações que fui criando para explorar problemas concretos.</p>
           <a class="button button-light" href="#catalogo">Explorar projetos</a>
-          <div class="hero-stats"><div><strong>16</strong><span>Projetos documentados</span></div><div><strong>3</strong><span>Sites e aplicações públicos</span></div><div><strong>10</strong><span>Áreas exploradas</span></div></div>
+          <p class="portfolio-count">16 projetos · 10 áreas exploradas · 3 sites e aplicações públicos</p>
         </div>
       </div>
     </section>
     <section class="section wrap" aria-labelledby="destaques">
       <div class="section-head">
         <h2 id="destaques">Em destaque</h2>
-        <p>Uma seleção de interfaces recuperadas, da lista de compras à leitura de dados financeiros.</p>
+        <p>Uma seleção de projetos com capturas reais das interfaces.</p>
       </div>
       <div class="features">
         <a class="feature" href="/cabaz-certeiro">
@@ -87,149 +86,126 @@
           <button type="reset">Limpar filtros</button>
         </form>
         <p class="filter-status" id="results" role="status" hidden></p>
-        <ul class="list">
-          <li data-project data-area="Quotidiano" data-access="local">
-          <a class="entry" href="/cabaz-certeiro">
-            <span class="entry-title"><strong>Cabaz Certeiro</strong><small>Comparar preços e organizar compras de supermercado.</small></span>
-            <span class="entry-area">Quotidiano</span>
-            <span class="entry-state">Aplicação local</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Finanças" data-access="private">
-          <a class="entry" href="/cryptolab">
-            <span class="entry-title"><strong>CryptoLab</strong><small>Pesquisa e leitura do mercado de criptoativos.</small></span>
-            <span class="entry-area">Finanças</span>
-            <span class="entry-state">Acesso privado</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Finanças" data-access="local">
-          <a class="entry" href="/dashboard-financas">
-            <span class="entry-title"><strong>Dashboard Finanças</strong><small>Organizar despesas, orçamentos e objetivos numa ferramenta local.</small></span>
-            <span class="entry-area">Finanças</span>
-            <span class="entry-state">Aplicação local</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Comunidade" data-access="site">
-          <a class="entry" href="/desconhecida">
-            <span class="entry-title"><strong>Desconhecida</strong><small>Um projeto de escrita privada, escuta e apoio.</small></span>
-            <span class="entry-area">Comunidade</span>
-            <span class="entry-state">Site informativo</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Informação" data-access="public">
-          <a class="entry" href="/sentinel">
-            <span class="entry-title"><strong>Sentinel Portugal</strong><small>Explorar informação local e fontes públicas em Portugal.</small></span>
-            <span class="entry-area">Informação</span>
-            <span class="entry-state">Aplicação pública</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Conhecimento" data-access="local">
+        <div class="project-groups">
+          <section class="project-group" data-project-group><h3>Conhecimento e quotidiano <small>4</small></h3><ul class="list"><li data-project data-area="Conhecimento" data-access="local">
           <a class="entry" href="/essencia">
             <span class="entry-title"><strong>Essência</strong><small>Uma biblioteca pessoal para ligar recursos, ideias e reflexões.</small></span>
             <span class="entry-area">Conhecimento</span>
             <span class="entry-state">Aplicação local</span>
             <span class="entry-more" aria-hidden="true">›</span>
           </a>
-        </li>
-          <li data-project data-area="Mobilidade" data-access="private">
-          <a class="entry" href="/gps-dashboard">
-            <span class="entry-title"><strong>GPS Dashboard</strong><small>Uma vista operacional para acompanhar uma frota.</small></span>
-            <span class="entry-area">Mobilidade</span>
-            <span class="entry-state">Acesso privado</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Território" data-access="private">
-          <a class="entry" href="/onde-hub">
-            <span class="entry-title"><strong>Onde Hub</strong><small>Explorar e comparar lugares para viver em Portugal.</small></span>
-            <span class="entry-area">Território</span>
-            <span class="entry-state">Acesso privado</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Finanças" data-access="private">
-          <a class="entry" href="/cryptoshield">
-            <span class="entry-title"><strong>CryptoShield</strong><small>Monitorização e análise de risco de criptoativos.</small></span>
-            <span class="entry-area">Finanças</span>
-            <span class="entry-state">Acesso privado</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Gestão" data-access="private">
-          <a class="entry" href="/aura">
-            <span class="entry-title"><strong>AURA Business</strong><small>Um espaço de acompanhamento para profissionais e alunos.</small></span>
-            <span class="entry-area">Gestão</span>
-            <span class="entry-state">Acesso privado</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Multimédia" data-access="local">
-          <a class="entry" href="/clip-farm">
-            <span class="entry-title"><strong>Clip Farm</strong><small>Da gravação longa à seleção e edição de clips.</small></span>
-            <span class="entry-area">Multimédia</span>
+        </li><li data-project data-area="Quotidiano" data-access="local">
+          <a class="entry" href="/cabaz-certeiro">
+            <span class="entry-title"><strong>Cabaz Certeiro</strong><small>Comparar preços e organizar compras de supermercado.</small></span>
+            <span class="entry-area">Quotidiano</span>
             <span class="entry-state">Aplicação local</span>
             <span class="entry-more" aria-hidden="true">›</span>
           </a>
-        </li>
-          <li data-project data-area="Finanças" data-access="private">
-          <a class="entry" href="/quantfolio">
-            <span class="entry-title"><strong>QuantFolio</strong><small>Organizar e analisar ações e carteiras de investimento.</small></span>
-            <span class="entry-area">Finanças</span>
-            <span class="entry-state">Acesso privado</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Gestão" data-access="private">
-          <a class="entry" href="/imocrm">
-            <span class="entry-title"><strong>imoCRM</strong><small>Um CRM para acompanhar clientes, imóveis e oportunidades.</small></span>
-            <span class="entry-area">Gestão</span>
-            <span class="entry-state">Acesso privado</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Automação" data-access="source">
-          <a class="entry" href="/discord-bot">
-            <span class="entry-title"><strong>Discord Bot</strong><small>Conversas, listas e tarefas dentro do Discord.</small></span>
-            <span class="entry-area">Automação</span>
-            <span class="entry-state">Código público</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Automação" data-access="source">
-          <a class="entry" href="/resumo-matinal-cloud">
-            <span class="entry-title"><strong>Resumo Matinal Cloud</strong><small>Um resumo matinal de notícias e mercados entregue no Telegram.</small></span>
-            <span class="entry-area">Automação</span>
-            <span class="entry-state">Código público</span>
-            <span class="entry-more" aria-hidden="true">›</span>
-          </a>
-        </li>
-          <li data-project data-area="Quotidiano" data-access="public">
+        </li><li data-project data-area="Quotidiano" data-access="public">
           <a class="entry" href="/nutritrack">
             <span class="entry-title"><strong>NutriTrack Pro</strong><small>Registar alimentação, água e evolução pessoal.</small></span>
             <span class="entry-area">Quotidiano</span>
             <span class="entry-state">Aplicação pública</span>
             <span class="entry-more" aria-hidden="true">›</span>
           </a>
-        </li>
-        </ul>
+        </li><li data-project data-area="Finanças" data-access="local">
+          <a class="entry" href="/dashboard-financas">
+            <span class="entry-title"><strong>Dashboard Finanças</strong><small>Organizar despesas, orçamentos e objetivos numa ferramenta local.</small></span>
+            <span class="entry-area">Finanças</span>
+            <span class="entry-state">Aplicação local</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li></ul></section>
+          <section class="project-group" data-project-group><h3>Mercados e análise <small>3</small></h3><ul class="list"><li data-project data-area="Finanças" data-access="private">
+          <a class="entry" href="/quantfolio">
+            <span class="entry-title"><strong>QuantFolio</strong><small>Organizar e analisar ações e carteiras de investimento.</small></span>
+            <span class="entry-area">Finanças</span>
+            <span class="entry-state">Acesso privado</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li><li data-project data-area="Finanças" data-access="private">
+          <a class="entry" href="/cryptolab">
+            <span class="entry-title"><strong>CryptoLab</strong><small>Pesquisa e leitura do mercado de criptoativos.</small></span>
+            <span class="entry-area">Finanças</span>
+            <span class="entry-state">Acesso privado</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li><li data-project data-area="Finanças" data-access="private">
+          <a class="entry" href="/cryptoshield">
+            <span class="entry-title"><strong>CryptoShield</strong><small>Monitorização e análise de risco de criptoativos.</small></span>
+            <span class="entry-area">Finanças</span>
+            <span class="entry-state">Acesso privado</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li></ul></section>
+          <section class="project-group" data-project-group><h3>Território e comunidade <small>3</small></h3><ul class="list"><li data-project data-area="Território" data-access="private">
+          <a class="entry" href="/onde-hub">
+            <span class="entry-title"><strong>Onde Hub</strong><small>Explorar e comparar lugares para viver em Portugal.</small></span>
+            <span class="entry-area">Território</span>
+            <span class="entry-state">Acesso privado</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li><li data-project data-area="Informação" data-access="public">
+          <a class="entry" href="/sentinel">
+            <span class="entry-title"><strong>Sentinel Portugal</strong><small>Explorar informação local e fontes públicas em Portugal.</small></span>
+            <span class="entry-area">Informação</span>
+            <span class="entry-state">Aplicação pública</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li><li data-project data-area="Comunidade" data-access="site">
+          <a class="entry" href="/desconhecida">
+            <span class="entry-title"><strong>Desconhecida</strong><small>Um projeto de escrita privada, escuta e apoio.</small></span>
+            <span class="entry-area">Comunidade</span>
+            <span class="entry-state">Site informativo</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li></ul></section>
+          <section class="project-group" data-project-group><h3>Operação e gestão <small>3</small></h3><ul class="list"><li data-project data-area="Mobilidade" data-access="private">
+          <a class="entry" href="/gps-dashboard">
+            <span class="entry-title"><strong>GPS Dashboard</strong><small>Uma vista operacional para acompanhar uma frota.</small></span>
+            <span class="entry-area">Mobilidade</span>
+            <span class="entry-state">Acesso privado</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li><li data-project data-area="Gestão" data-access="private">
+          <a class="entry" href="/aura">
+            <span class="entry-title"><strong>AURA Business</strong><small>Um espaço de acompanhamento para profissionais e alunos.</small></span>
+            <span class="entry-area">Gestão</span>
+            <span class="entry-state">Acesso privado</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li><li data-project data-area="Gestão" data-access="private">
+          <a class="entry" href="/imocrm">
+            <span class="entry-title"><strong>imoCRM</strong><small>Um CRM para acompanhar clientes, imóveis e oportunidades.</small></span>
+            <span class="entry-area">Gestão</span>
+            <span class="entry-state">Acesso privado</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li></ul></section>
+          <section class="project-group" data-project-group><h3>Multimédia e automação <small>3</small></h3><ul class="list"><li data-project data-area="Multimédia" data-access="local">
+          <a class="entry" href="/clip-farm">
+            <span class="entry-title"><strong>Clip Farm</strong><small>Da gravação longa à seleção e edição de clips.</small></span>
+            <span class="entry-area">Multimédia</span>
+            <span class="entry-state">Aplicação local</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li><li data-project data-area="Automação" data-access="source">
+          <a class="entry" href="/discord-bot">
+            <span class="entry-title"><strong>Discord Bot</strong><small>Conversas, listas e tarefas dentro do Discord.</small></span>
+            <span class="entry-area">Automação</span>
+            <span class="entry-state">Código público</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li><li data-project data-area="Automação" data-access="source">
+          <a class="entry" href="/resumo-matinal-cloud">
+            <span class="entry-title"><strong>Resumo Matinal Cloud</strong><small>Um resumo matinal de notícias e mercados entregue no Telegram.</small></span>
+            <span class="entry-area">Automação</span>
+            <span class="entry-state">Código público</span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li></ul></section>
+        </div>
       </div>
-    </section>
-    <section class="section wrap demo-discovery" aria-labelledby="try-title"><div class="section-head"><div><p class="editorial-label">Experimentar / demonstrações</p><h2 id="try-title">Ideias em ação.</h2></div><p>Três pequenas experiências independentes, com dados fictícios e sem contas nem acesso a informação privada.</p></div><div class="demo-discovery-grid"><a href="/cabaz-certeiro#demo-title"><strong>Cabaz Certeiro</strong><span>Comparar um cabaz ↗</span></a><a href="/dashboard-financas#demo-title"><strong>Dashboard Finanças</strong><span>Simular um orçamento ↗</span></a><a href="/essencia#demo-title"><strong>Essência</strong><span>Explorar conceitos ↗</span></a></div></section>
-    <section class="section ecosystem" id="ecossistema" aria-labelledby="eco-title">
-      <div class="wrap">
-        <div class="section-head"><div><p class="editorial-label">02 / Ligações</p><h2 id="eco-title">Um laboratório de ideias.</h2></div><p>Dez áreas de interesse, cinco famílias de projetos. As ligações abaixo são temáticas; não significam integração técnica.</p></div>
-        <div class="eco-grid"><article class="eco-group"><span class="eco-number">01</span><h3>Conhecimento e quotidiano</h3><p>Ferramentas para organizar informação e decisões pessoais.</p><div class="eco-links"><a href="/essencia">Essência <span aria-hidden="true">↗</span></a><a href="/cabaz-certeiro">Cabaz Certeiro <span aria-hidden="true">↗</span></a><a href="/nutritrack">NutriTrack Pro <span aria-hidden="true">↗</span></a><a href="/dashboard-financas">Dashboard Finanças <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">02</span><h3>Mercados e análise</h3><p>Explorações de dados financeiros e risco.</p><div class="eco-links"><a href="/quantfolio">QuantFolio <span aria-hidden="true">↗</span></a><a href="/cryptolab">CryptoLab <span aria-hidden="true">↗</span></a><a href="/cryptoshield">CryptoShield <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">03</span><h3>Território e comunidade</h3><p>Informação local, escuta e exploração de Portugal.</p><div class="eco-links"><a href="/onde-hub">Onde Hub <span aria-hidden="true">↗</span></a><a href="/sentinel">Sentinel Portugal <span aria-hidden="true">↗</span></a><a href="/desconhecida">Desconhecida <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">04</span><h3>Operação e gestão</h3><p>Ferramentas para acompanhar processos e pessoas.</p><div class="eco-links"><a href="/gps-dashboard">GPS Dashboard <span aria-hidden="true">↗</span></a><a href="/aura">AURA Business <span aria-hidden="true">↗</span></a><a href="/imocrm">imoCRM <span aria-hidden="true">↗</span></a></div></article><article class="eco-group"><span class="eco-number">05</span><h3>Multimédia e automação</h3><p>Transformar tarefas repetitivas em fluxos digitais.</p><div class="eco-links"><a href="/clip-farm">Clip Farm <span aria-hidden="true">↗</span></a><a href="/discord-bot">Discord Bot <span aria-hidden="true">↗</span></a><a href="/resumo-matinal-cloud">Resumo Matinal Cloud <span aria-hidden="true">↗</span></a></div></article></div>
-        <aside class="eco-relation"><div><p class="editorial-label">Relação documentada</p><h3>QuantFolio → CryptoLab</h3></div><p>O CryptoLab foi recuperado como módulo do QuantFolio, com interface própria. O <a href="/cryptoshield">CryptoShield</a> é uma aplicação distinta, dedicada ao risco.</p></aside>
-      </div>
-    </section>
-    <section class="section journey wrap" id="percurso" aria-labelledby="journey-title">
-      <div class="section-head"><div><p class="editorial-label">03 / Arquivo</p><h2 id="journey-title">Construir, recuperar, partilhar.</h2></div><p>Marcos verificáveis do próprio portefólio, não datas de lançamento das aplicações.</p></div>
-      <ol class="journey-list"><li><time datetime="2026-12-01">01 dez. 2026</time><h3>Uma primeira coleção</h3><p>Oito projetos documentados e uma identidade editorial para o catálogo.</p></li><li><time datetime="2026-12-02">02 dez. 2026</time><h3>Recuperação do arquivo</h3><p>Dezasseis fichas, incluindo CryptoLab e Dashboard Finanças, com capturas e logótipos recuperados.</p></li></ol>
     </section>
     <section class="section about" id="sobre" aria-labelledby="sobre-titulo">
       <div class="wrap about-grid">

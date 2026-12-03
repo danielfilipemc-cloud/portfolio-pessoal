@@ -7,9 +7,9 @@ export const ardType = 'application/ai-catalog+json';
 export const homeCopy = {
   title: 'Daniel Coelho · Portefólio pessoal',
   description: 'Portefólio pessoal de Daniel Coelho. Aplicações, painéis e automações construídos para explorar problemas concretos.',
-  lead: 'Um laboratório pessoal de ideias.',
-  intro: 'Aplicações, painéis e automações que construí para explorar problemas concretos, aprender e transformar curiosidade em ferramentas.',
-  highlights: 'Uma seleção de interfaces recuperadas, da lista de compras à leitura de dados financeiros.',
+  lead: 'Gosto de construir ferramentas a partir da curiosidade.',
+  intro: 'Este é o meu portefólio pessoal: aplicações, painéis e automações que fui criando para explorar problemas concretos.',
+  highlights: 'Uma seleção de projetos com capturas reais das interfaces.',
   demonstrations: 'Três pequenas experiências independentes, com dados fictícios e sem contas nem acesso a informação privada.',
   ecosystem: 'Dez áreas de interesse, cinco famílias de projetos. As ligações abaixo são temáticas; não significam integração técnica.',
   archive: 'Marcos verificáveis do próprio portefólio, não datas de lançamento das aplicações.',

@@ -58,8 +58,7 @@ function frame({ heading, description, canonical, body, noindex = false, image, 
     <div class="topbar wrap">
       <a class="brand" href="/" aria-label="Daniel Coelho, início">dc<span>.</span></a>
       <nav aria-label="Navegação principal">
-        <a href="/#catalogo">Projetos</a>${agentTools ? `
-        <a href="/#ecossistema">Ecossistema</a>` : ''}
+        <a href="/#catalogo">Projetos</a>
         <a href="/#sobre">Sobre mim</a>
         <button id="theme" type="button" aria-label="Tema escuro" aria-pressed="false" title="Tema escuro" hidden><span aria-hidden="true">◐</span></button>
       </nav>
@@ -122,11 +121,11 @@ function home() {
     body: `
     <section class="hero">
       <div class="hero-inner wrap">
-        <div><p class="hero-label">Portefólio pessoal · Portugal</p><h1>Daniel<br>Coelho<span>.</span></h1></div>
+        <div><p class="hero-label">Portefólio pessoal · Portugal</p><h1>Daniel Coelho<span>.</span></h1></div>
         <div class="hero-copy">
           <p><strong>${escape(homeCopy.lead)}</strong> ${escape(homeCopy.intro)}</p>
           <a class="button button-light" href="#catalogo">Explorar projetos</a>
-          <div class="hero-stats"><div><strong>16</strong><span>Projetos documentados</span></div><div><strong>3</strong><span>Sites e aplicações públicos</span></div><div><strong>10</strong><span>Áreas exploradas</span></div></div>
+          <p class="portfolio-count">16 projetos · 10 áreas exploradas · 3 sites e aplicações públicos</p>
         </div>
       </div>
     </section>
@@ -152,22 +151,10 @@ function home() {
           <button type="reset">Limpar filtros</button>
         </form>
         <p class="filter-status" id="results" role="status" hidden></p>
-        <ul class="list">
-          ${projects.map(entry).join('\n          ')}
-        </ul>
+        <div class="project-groups">
+          ${families.map(([label, , slugs]) => `<section class="project-group" data-project-group><h3>${escape(label)} <small>${slugs.length}</small></h3><ul class="list">${slugs.map(slug => entry(projectBySlug.get(slug))).join('')}</ul></section>`).join('\n          ')}
+        </div>
       </div>
-    </section>
-    <section class="section wrap demo-discovery" aria-labelledby="try-title"><div class="section-head"><div><p class="editorial-label">Experimentar / demonstrações</p><h2 id="try-title">Ideias em ação.</h2></div><p>${escape(homeCopy.demonstrations)}</p></div><div class="demo-discovery-grid">${Object.entries(demonstrations).map(([slug, demo]) => `<a href="${route(slug)}#demo-title"><strong>${escape(projectBySlug.get(slug).name)}</strong><span>${escape(demo.link)} ↗</span></a>`).join('')}</div></section>
-    <section class="section ecosystem" id="ecossistema" aria-labelledby="eco-title">
-      <div class="wrap">
-        <div class="section-head"><div><p class="editorial-label">02 / Ligações</p><h2 id="eco-title">Um laboratório de ideias.</h2></div><p>${escape(homeCopy.ecosystem)}</p></div>
-        <div class="eco-grid">${families.map(([label, description, slugs], index) => `<article class="eco-group"><span class="eco-number">${String(index + 1).padStart(2, '0')}</span><h3>${escape(label)}</h3><p>${escape(description)}</p><div class="eco-links">${slugs.map((slug) => `<a href="${route(slug)}">${escape(projectBySlug.get(slug).name)} <span aria-hidden="true">↗</span></a>`).join('')}</div></article>`).join('')}</div>
-        <aside class="eco-relation"><div><p class="editorial-label">Relação documentada</p><h3>QuantFolio → CryptoLab</h3></div><p>O CryptoLab foi recuperado como módulo do QuantFolio, com interface própria. O <a href="/cryptoshield">CryptoShield</a> é uma aplicação distinta, dedicada ao risco.</p></aside>
-      </div>
-    </section>
-    <section class="section journey wrap" id="percurso" aria-labelledby="journey-title">
-      <div class="section-head"><div><p class="editorial-label">03 / Arquivo</p><h2 id="journey-title">Construir, recuperar, partilhar.</h2></div><p>${escape(homeCopy.archive)}</p></div>
-      <ol class="journey-list">${milestones.map(([date, label, name, description]) => `<li><time datetime="${date}">${escape(label)}</time><h3>${escape(name)}</h3><p>${escape(description)}</p></li>`).join('')}</ol>
     </section>
     <section class="section about" id="sobre" aria-labelledby="sobre-titulo">
       <div class="wrap about-grid">

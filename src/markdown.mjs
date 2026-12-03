@@ -1,5 +1,5 @@
-import { access as accessLabels, featured, projects } from '../projects.mjs';
-import { demonstrations, families, homeCopy, milestones, origin, repository } from '../site-content.mjs';
+import { access as accessLabels, featured } from '../projects.mjs';
+import { families, homeCopy, origin, repository } from '../site-content.mjs';
 import { bySlug, projectDetail } from './catalogue.mjs';
 
 const escape = (text) => text.replace(/[\\`*_[\]<>|]/g, '\\$&');
@@ -16,23 +16,7 @@ export const homeMarkdown = sections(
   homeCopy.highlights,
   bullet(featured.map((slug) => `${projectLink(slug)} — ${escape(bySlug.get(slug).summary)}`)),
   '## Todos os projetos',
-  bullet(projects.map(({ slug, area, access, summary }) => (
-    `${projectLink(slug)} — ${escape(summary)} · ${area} · ${accessLabels[access]}`
-  ))),
-  '## Ideias em ação',
-  homeCopy.demonstrations,
-  bullet(Object.entries(demonstrations).map(([slug, demo]) => (
-    link(`${bySlug.get(slug).name} — ${demo.link}`, `${origin}/${slug}#demo-title`)
-  ))),
-  '## Um laboratório de ideias',
-  homeCopy.ecosystem,
-  ...families.map(([label, description, slugs]) => (
-    `### ${label}\n\n${escape(description)}\n\n${bullet(slugs.map(projectLink))}`
-  )),
-  `O ${projectLink('cryptolab')} foi recuperado como módulo do ${projectLink('quantfolio')}, com interface própria. O ${projectLink('cryptoshield')} é uma aplicação distinta, dedicada ao risco.`,
-  '## Construir, recuperar, partilhar',
-  homeCopy.archive,
-  bullet(milestones.map(([date, , name, description]) => `${date} — **${escape(name)}**. ${escape(description)}`)),
+  ...families.map(([label, , slugs]) => `### ${label}\n\n${bullet(slugs.map(slug => { const item = bySlug.get(slug); return `${projectLink(slug)} — ${escape(item.summary)} · ${accessLabels[item.access]}`; }))}`),
   '## Sobre mim',
   ...homeCopy.bio,
   `${link('Código do portefólio', repository)} · ${link('API do catálogo', `${origin}/api`)}`,

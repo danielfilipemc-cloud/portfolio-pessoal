@@ -2,7 +2,7 @@ import { caseNotes } from '../case-notes.mjs';
 import { access as accessLabels, featured, projects } from '../projects.mjs';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
-import { aiGuide, ardPath, ardType, demonstrations, families, homeCopy, legacyArdPath, milestones, origin, repository } from '../site-content.mjs';
+import { aiGuide, ardPath, ardType, demonstrations, families, homeCopy, legacyArdPath, milestones, origin, repository, selectedWork } from '../site-content.mjs';
 import { generatedDiscovery } from './discovery.mjs';
 
 const publicDir = new URL('../public/', import.meta.url);
@@ -85,14 +85,15 @@ function imageTag(image, className = '', alt = image.alt) {
 
 function feature(project) {
   const { name, summary, image, logo, area, color } = project;
+  const note = selectedWork[project.slug];
   const visual = image ? imageTag(image, 'cover-image', '') : logo
     ? imageTag({ file: logo }, 'cover-logo', '')
     : `<span class="cover-name" aria-hidden="true">${escape(name)}</span>`;
   return `<a class="feature" href="${route(project.slug)}">
-          <div class="feature-visual" style="--cover:${color || '#dce8df'}">${visual}</div>
+          <div class="feature-visual" style="--cover:${note?.color || color || '#dce8df'}">${visual}<span class="cover-kind">${escape(note?.kind || 'Projeto')}</span></div>
           <div class="feature-copy">
-            <p class="meta">${escape(area)}</p>
-            <h3>${escape(name)}</h3>
+            <p class="meta">${escape(note?.focus || area)}</p>
+            <h3>${escape(name)} <span class="feature-arrow" aria-hidden="true">↗</span></h3>
             <p>${escape(summary)}</p>
           </div>
         </a>`;

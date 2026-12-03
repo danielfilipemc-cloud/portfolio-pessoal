@@ -9,7 +9,7 @@ export const homeCopy = {
   description: 'Portefólio pessoal de Daniel Coelho. Aplicações, painéis e automações construídos para explorar problemas concretos.',
   lead: 'Curiosidade, tecnologia e inteligência artificial.',
   intro: 'Exploro ideias e construo aplicações com a IA como parceira de investigação, desenvolvimento e aprendizagem.',
-  highlights: 'Uma seleção de projetos com capturas reais das interfaces.',
+  highlights: 'Seis projetos que representam diferentes formas de construir com tecnologia e IA: conhecimento, comunidade, informação, operações, gestão e risco.',
   demonstrations: 'Três pequenas experiências independentes, com dados fictícios e sem contas nem acesso a informação privada.',
   ecosystem: 'Dez áreas de interesse, cinco famílias de projetos. As ligações abaixo são temáticas; não significam integração técnica.',
   archive: 'Marcos verificáveis do próprio portefólio, não datas de lançamento das aplicações.',
@@ -60,3 +60,36 @@ export const milestones = [
   ['2026-12-01', '01 dez. 2026', 'Uma primeira coleção', 'Oito projetos documentados e uma identidade editorial para o catálogo.'],
   ['2026-12-02', '02 dez. 2026', 'Recuperação do arquivo', 'Dezasseis fichas, incluindo CryptoLab e Dashboard Finanças, com capturas e logótipos recuperados.'],
 ];
+
+export const selectedWork = {
+  "essencia": {
+    "color": "#dce8df",
+    "focus": "Conhecimento e pesquisa",
+    "kind": "Captura de arquivo"
+  },
+  "desconhecida": {
+    "color": "#e8deee",
+    "focus": "Privacidade e moderação",
+    "kind": "Site informativo"
+  },
+  "sentinel": {
+    "color": "#dce6ee",
+    "focus": "Território e fontes públicas",
+    "kind": "Identidade visual"
+  },
+  "gps-dashboard": {
+    "color": "#dbe4e9",
+    "focus": "Operações e integração de dados",
+    "kind": "Apresentação editorial"
+  },
+  "aura": {
+    "color": "#e8e4d8",
+    "focus": "Gestão e arquitetura de produto",
+    "kind": "Identidade visual"
+  },
+  "cryptoshield": {
+    "color": "#dce4df",
+    "focus": "Monitorização e análise de risco",
+    "kind": "Apresentação editorial"
+  }
+};

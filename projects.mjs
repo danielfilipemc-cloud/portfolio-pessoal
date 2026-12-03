@@ -6,7 +6,7 @@ export const access = {
   private: 'Acesso privado',
 };
 
-export const featured = ['cabaz-certeiro', 'cryptolab', 'dashboard-financas'];
+export const featured = ["essencia","desconhecida","sentinel","gps-dashboard","aura","cryptoshield"];
 
 export const projects = [
   {

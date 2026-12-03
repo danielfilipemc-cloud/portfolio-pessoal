@@ -1,5 +1,5 @@
 import { access as accessLabels, featured } from '../projects.mjs';
-import { families, homeCopy, origin, repository } from '../site-content.mjs';
+import { aiGuide, families, homeCopy, origin, repository } from '../site-content.mjs';
 import { bySlug, projectDetail } from './catalogue.mjs';
 
 const escape = (text) => text.replace(/[\\`*_[\]<>|]/g, '\\$&');
@@ -19,6 +19,11 @@ export const homeMarkdown = sections(
   ...families.map(([label, , slugs]) => `### ${label}\n\n${bullet(slugs.map(slug => { const item = bySlug.get(slug); return `${projectLink(slug)} — ${escape(item.summary)} · ${accessLabels[item.access]}`; }))}`),
   '## Sobre mim',
   ...homeCopy.bio,
+  '### ' + aiGuide.heading,
+  aiGuide.intro,
+  bullet(aiGuide.questions),
+  `${aiGuide.label}: ${origin}/mcp`,
+  link('Como funciona', `${origin}/api#mcp`),
   `${link('Código do portefólio', repository)} · ${link('API do catálogo', `${origin}/api`)}`,
 );
 

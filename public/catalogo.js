@@ -96,3 +96,20 @@ for(const panel of document.querySelectorAll('[data-demo]')){
  }
  panel.addEventListener('input',render);if(form){form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('reset',()=>requestAnimationFrame(render))}const toggle=panel.querySelector('[data-privacy]');if(toggle)toggle.addEventListener('click',()=>{privateMode=!privateMode;toggle.setAttribute('aria-pressed',String(privateMode));toggle.textContent=privateMode?'Mostrar montantes':'Ocultar montantes';render()});render();
 }
+
+/* Native disclosure and optional clipboard enhancement. */
+const aiGuide = document.querySelector('#explorar-ia');
+if (aiGuide) {
+  document.querySelector('[data-open-ai]')?.addEventListener('click', () => { aiGuide.open = true; });
+  if (location.hash === '#explorar-ia') aiGuide.open = true;
+  const address = aiGuide.querySelector('#mcp-address');
+  const copy = aiGuide.querySelector('[data-copy-mcp]');
+  const status = aiGuide.querySelector('[data-copy-status]');
+  if (navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(address.value); status.textContent = 'Endereço copiado.'; }
+      catch { address.focus(); address.select(); status.textContent = 'Seleciona e copia o endereço manualmente.'; }
+    });
+  }
+}

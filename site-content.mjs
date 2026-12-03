@@ -7,16 +7,27 @@ export const ardType = 'application/ai-catalog+json';
 export const homeCopy = {
   title: 'Daniel Coelho · Portefólio pessoal',
   description: 'Portefólio pessoal de Daniel Coelho. Aplicações, painéis e automações construídos para explorar problemas concretos.',
-  lead: 'Gosto de construir ferramentas a partir da curiosidade.',
-  intro: 'Este é o meu portefólio pessoal: aplicações, painéis e automações que fui criando para explorar problemas concretos.',
+  lead: 'Curiosidade, tecnologia e inteligência artificial.',
+  intro: 'Exploro ideias e construo aplicações com a IA como parceira de investigação, desenvolvimento e aprendizagem.',
   highlights: 'Uma seleção de projetos com capturas reais das interfaces.',
   demonstrations: 'Três pequenas experiências independentes, com dados fictícios e sem contas nem acesso a informação privada.',
   ecosystem: 'Dez áreas de interesse, cinco famílias de projetos. As ligações abaixo são temáticas; não significam integração técnica.',
   archive: 'Marcos verificáveis do próprio portefólio, não datas de lançamento das aplicações.',
   bio: [
-    'Sou Daniel Coelho. Gosto de perceber como as coisas funcionam e de construir ferramentas a partir dessa curiosidade.',
-    'Este portefólio é um registo pessoal desse trabalho. Reúne projetos que nasceram de perguntas diferentes, da organização de uma biblioteca à exploração de informação sobre Portugal.',
+    'Gosto de perceber como as coisas funcionam, identificar problemas concretos e experimentar formas de os resolver.',
+    'Trabalho com IA para investigar alternativas, definir requisitos, desenvolver e testar soluções. Procuro validar os resultados, proteger os dados e manter o controlo sobre as decisões. Os projetos deste portefólio são o registo dessa aprendizagem.',
   ],
+};
+
+export const aiGuide = {
+  "heading": "Explorar com IA",
+  "intro": "O próprio portefólio é uma experiência de integração com agentes. O catálogo pode ser consultado por ferramentas de IA através de um servidor MCP e de uma API pública de leitura.",
+  "questions": [
+    "Que projetos posso experimentar?",
+    "Que tecnologias estão documentadas?",
+    "Que projetos exploram conhecimento e automação?"
+  ],
+  "label": "Endereço MCP para clientes compatíveis"
 };
 
 export const demonstrations = {

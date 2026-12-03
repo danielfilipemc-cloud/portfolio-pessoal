@@ -1,7 +1,7 @@
 import { access as accessLabels, featured, projects } from '../projects.mjs';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
-import { ardPath, ardType, demonstrations, families, homeCopy, legacyArdPath, milestones, origin, repository } from '../site-content.mjs';
+import { aiGuide, ardPath, ardType, demonstrations, families, homeCopy, legacyArdPath, milestones, origin, repository } from '../site-content.mjs';
 import { generatedDiscovery } from './discovery.mjs';
 
 const publicDir = new URL('../public/', import.meta.url);
@@ -124,7 +124,7 @@ function home() {
         <div><p class="hero-label">Portefólio pessoal · Portugal</p><h1>Daniel Coelho<span>.</span></h1></div>
         <div class="hero-copy">
           <p><strong>${escape(homeCopy.lead)}</strong> ${escape(homeCopy.intro)}</p>
-          <a class="button button-light" href="#catalogo">Explorar projetos</a>
+          <div class="hero-actions"><a class="button button-light" href="#catalogo">Explorar projetos</a><a href="#explorar-ia" data-open-ai>Explorar com IA ↗</a></div>
           <p class="portfolio-count">16 projetos · 10 áreas exploradas · 3 sites e aplicações públicos</p>
         </div>
       </div>
@@ -161,6 +161,7 @@ function home() {
         <h2 id="sobre-titulo">Sobre mim</h2>
         <div>
           ${homeCopy.bio.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('\n          ')}
+          <details class="ai-guide" id="explorar-ia"><summary>${escape(aiGuide.heading)} <span aria-hidden="true">↗</span></summary><p>${escape(aiGuide.intro)}</p><p class="ai-examples-label">Perguntas para experimentar num agente compatível:</p><ul>${aiGuide.questions.map(q=>`<li>${escape(q)}</li>`).join("")}</ul><label for="mcp-address">${escape(aiGuide.label)}</label><div class="ai-address"><input id="mcp-address" type="url" readonly value="${origin}/mcp"><button type="button" data-copy-mcp hidden>Copiar</button></div><p data-copy-status role="status"></p><p class="ai-links"><a href="/api#mcp">Como funciona</a> · <a href="/mcp/server-card">Server Card</a> · <a href="https://isitagentready.com/danielcoelho.danielfilipemc.workers.dev">Auditoria Agent Readiness</a></p></details>
         </div>
       </div>
     </section>`,

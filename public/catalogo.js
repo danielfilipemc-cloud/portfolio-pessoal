@@ -113,3 +113,27 @@ if (aiGuide) {
     });
   }
 }
+
+/* Progressive enhancement: enlarge only approved local portfolio captures. */
+if (typeof HTMLDialogElement !== 'undefined') {
+  for (const link of document.querySelectorAll('.case-media a[href^="/assets/"]')) {
+    const source = link.querySelector('img');
+    if (!source) continue;
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      const dialog = document.createElement('dialog');
+      if (typeof dialog.showModal !== 'function') return;
+      dialog.className = 'capture-viewer';
+      dialog.setAttribute('aria-label', 'Captura do projeto');
+      const header = document.createElement('header');
+      const title = document.createElement('strong'); title.textContent = 'Captura do projeto';
+      const close = document.createElement('button'); close.type = 'button'; close.textContent = 'Fechar';
+      const image = document.createElement('img'); image.src = source.src; image.alt = source.alt;
+      const caption = document.createElement('p'); caption.textContent = link.closest('figure')?.querySelector('figcaption')?.textContent || source.alt;
+      header.append(title, close); dialog.append(header, image, caption); document.body.append(dialog);
+      dialog.addEventListener('close', () => { dialog.remove(); link.focus(); }, { once: true });
+      close.addEventListener('click', () => dialog.close());
+      try { dialog.showModal(); event.preventDefault(); close.focus(); } catch { dialog.remove(); }
+    });
+  }
+}

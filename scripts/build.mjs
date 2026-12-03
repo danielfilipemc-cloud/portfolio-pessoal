@@ -1,3 +1,4 @@
+import { caseNotes } from '../case-notes.mjs';
 import { access as accessLabels, featured, projects } from '../projects.mjs';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
@@ -174,6 +175,12 @@ const portfolioDemos = {
   'essencia': `<section class="section wrap demo-section" aria-labelledby="demo-title"><div class="demo-intro"><p class="editorial-label">Experiência interativa / 03</p><h2 id="demo-title">${escape(demonstrations['essencia'].title)}</h2><p>${escape(demonstrations['essencia'].description)}</p></div><div class="demo-panel" data-demo="library"><label class="demo-search">Pesquisar conceitos<input type="search" data-library-search placeholder="Ex.: atenção ou hábito"></label><div class="demo-library"><article data-library-item><h3>Atenção</h3><p>Escolher conscientemente onde colocamos o foco.</p><small>Conceitos ligados: hábito · aprendizagem</small></article><article data-library-item><h3>Hábito</h3><p>Uma ação repetida que se torna mais fácil de iniciar.</p><small>Conceitos ligados: atenção · prática</small></article><article data-library-item><h3>Aprendizagem</h3><p>Transformar experiências em conhecimento recuperável.</p><small>Conceitos ligados: atenção · prática</small></article><article data-library-item><h3>Prática</h3><p>Experimentar e ajustar uma ideia ao longo do tempo.</p><small>Conceitos ligados: hábito · aprendizagem</small></article></div><p data-result role="status">4 ideias de exemplo.</p></div><noscript><p>Ativa JavaScript para pesquisar a biblioteca.</p></noscript></section>`
 };
 
+function processNotes(slug) {
+  const n = caseNotes[slug];
+  if (!n) return "";
+  return `<section class="case-process" aria-label="Do problema à solução"><p class="editorial-label">Do problema à solução</p><h2>${escape(n.question)}</h2><dl><div><dt>Abordagem</dt><dd>${escape(n.approach)}</dd></div><div><dt>Decisão de produto</dt><dd>${escape(n.decision)}</dd></div><div><dt>O papel da IA</dt><dd>${escape(n.ai)}</dd></div></dl></section>`;
+}
+
 function detail(project) {
   const { name, area, summary, body, features, evidence, link, related, image, logo } = project;
   const heroMedia = image ? `
@@ -210,7 +217,7 @@ function detail(project) {
         <h2>Sobre o projeto</h2>
         <p>${escape(body)}</p>
       </section>
-      <section>
+      ${caseNotes[project.slug] ? processNotes(project.slug) + "\n      " : ""}<section>
         <h2>Funcionalidades</h2>
         <ul>${features.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
       </section>

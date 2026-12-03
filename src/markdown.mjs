@@ -1,3 +1,4 @@
+import { caseNotes } from '../case-notes.mjs';
 import { access as accessLabels, featured } from '../projects.mjs';
 import { aiGuide, families, homeCopy, origin, repository } from '../site-content.mjs';
 import { bySlug, projectDetail } from './catalogue.mjs';
@@ -29,6 +30,7 @@ export const homeMarkdown = sections(
 
 export function projectMarkdown(project) {
   const item = projectDetail(project);
+  const note = caseNotes[project.slug];
   return sections(
     '# ' + escape(item.name),
     escape(item.summary),
@@ -40,6 +42,7 @@ export function projectMarkdown(project) {
     item.image && `!${link(item.image.alt, item.image.url)}\n\n${escape(item.image.caption)}`,
     '## Sobre o projeto',
     escape(item.description),
+    note && sections('## Do problema à solução', escape(note.question), '**Abordagem** — ' + escape(note.approach), '**Decisão de produto** — ' + escape(note.decision), '**O papel da IA** — ' + escape(note.ai)).trimEnd(),
     '## Funcionalidades',
     bullet(item.features.map(escape)),
     '## O que foi recuperado',

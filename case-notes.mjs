@@ -94,5 +94,11 @@ export const caseNotes = {
     "approach": "Recolher manchetes e preços, preparar um resumo em português e enviá-lo pelo Telegram através de uma execução agendada.",
     "decision": "Prever funcionamento sem o serviço de IA e respeitar a hora local. Os preços e notícias devem vir de fontes efetivas.",
     "ai": "A geração assistida do resumo é opcional; a recolha de dados e a entrega são etapas distintas, permitindo funcionamento sem um modelo."
+  },
+  "portefolio": {
+    "question": "Como apresentar projetos a pessoas e agentes sem expor informação privada?",
+    "approach": "Usar um catálogo estático como base, com pesquisa, fichas, galerias e representações legíveis por agentes.",
+    "decision": "Separar documentação pública de acessos e código privados. As interfaces de agentes são de leitura.",
+    "ai": "A colaboração com agentes de IA apoia a investigação, desenvolvimento e revisão. O MCP permite consultar o catálogo, não executar ações administrativas."
   }
 };

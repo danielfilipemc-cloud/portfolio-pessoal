@@ -37,7 +37,7 @@ export function projectMarkdown(project) {
   const technical = technicalNotes[project.slug];
   return sections(
     '# ' + escape(item.name),
-    escape(item.summary),
+    escape(projectValue[project.slug] || item.summary),
     bullet([
       `**Área** — ${item.area}`,
       `**Acesso** — ${item.accessLabel}`,

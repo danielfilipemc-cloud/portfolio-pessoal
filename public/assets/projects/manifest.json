@@ -1062,6 +1062,11 @@
       "slug": "resumo-matinal-cloud",
       "name": "Resumo Matinal Cloud",
       "assets": []
+    },
+    {
+      "slug": "portefolio",
+      "name": "Portefólio pessoal",
+      "assets": []
     }
   ]
 }

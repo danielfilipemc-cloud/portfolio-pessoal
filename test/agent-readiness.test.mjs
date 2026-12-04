@@ -99,6 +99,11 @@ test('API returns public fields and filters with the same project data', async (
   assert.deepEqual((await (await request('/api/projects?q=essencia')).json()).items.map(({ slug }) => slug), ['essencia']);
   assert.equal((await (await request('/api/projects?q=sem-correspondencia-aqui')).json()).count, 0);
 
+  const publicEssencia = await (await request('/api/projects/essencia')).json();
+  assert.equal(publicEssencia.access, 'public');
+  assert.equal(publicEssencia.link.url, 'https://essencia.danielfilipemc.workers.dev/');
+  const portfolio = await (await request('/api/projects/portefolio')).json();
+  assert.ok(portfolio.technologies.items.includes('MCP'));
   const detail = await (await request('/api/projects/dashboard-financas')).json();
   assert.ok(detail.features.length);
   assert.equal(detail.access, 'local');

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portefólio pessoal · Daniel Coelho</title>
+  <meta name="description" content="Um catálogo de projetos para pessoas e agentes de IA.">
+  <meta name="theme-color" content="#111f24">
+  <link rel="canonical" href="https://danielcoelho.danielfilipemc.workers.dev/portefolio">
+  <meta property="og:url" content="https://danielcoelho.danielfilipemc.workers.dev/portefolio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portefólio pessoal · Daniel Coelho">
+  <meta property="og:description" content="Um catálogo de projetos para pessoas e agentes de IA.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/catalogo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="masthead">
+    <div class="topbar wrap">
+      <a class="brand" href="/" aria-label="Daniel Coelho, início">dc<span>.</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="/#catalogo">Projetos</a>
+        <a href="/#sobre">Sobre mim</a>
+        <button id="theme" type="button" aria-label="Tema escuro" aria-pressed="false" title="Tema escuro" hidden><span aria-hidden="true">◐</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <section class="section case-top">
+      <div class="wrap">
+        <a class="breadcrumb" href="/#catalogo">Voltar aos projetos</a>
+        <div class="case-heading">
+          <div>
+
+            <h1>Portefólio pessoal</h1>
+            <p>Um catálogo de projetos para pessoas e agentes de IA.</p>
+          </div>
+          <dl class="case-aside">
+            <div><dt>Área</dt><dd>Automação</dd></div>
+            <div><dt>Acesso</dt><dd>Aplicação pública</dd></div>
+            <div><dt>Ligação</dt><dd><a class="button button-outline" href="https://danielcoelho.danielfilipemc.workers.dev/">Abrir portefólio</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <div class="section wrap case-content">
+      <section>
+        <h2>O que faz</h2>
+        <p>Site pessoal que reúne aplicações, capturas e documentação de desenvolvimento. O catálogo pode ser explorado no navegador ou consultado por agentes através de interfaces públicas de leitura.</p>
+      </section>
+      <section>
+        <h2>Funcionalidades</h2>
+        <ul><li>Catálogo estático pesquisável, com fichas e galerias de capturas.</li><li>API de leitura, negociação de Markdown, MCP remoto e WebMCP.</li><li>Publicação automatizada através de GitHub e Cloudflare Workers.</li></ul>
+      </section>
+      <section class="case-proof">
+        <h2>Disponibilidade</h2>
+        <p>Site público em evolução. A avaliação Agent-Ready de 2 de dezembro de 2026 registou nível 5 e 92/100, segundo o relatório dessa revisão; não é uma certificação atual de segurança.</p>
+      </section>
+
+    </div>
+    <div class="section wrap case-details"><details class="development-details"><summary>Como foi desenvolvido</summary><section class="case-process" aria-label="Do problema à solução"><p class="editorial-label">Do problema à solução</p><h2>Como apresentar projetos a pessoas e agentes sem expor informação privada?</h2><dl><div><dt>Abordagem</dt><dd>Usar um catálogo estático como base, com pesquisa, fichas, galerias e representações legíveis por agentes.</dd></div><div><dt>Decisão de produto</dt><dd>Separar documentação pública de acessos e código privados. As interfaces de agentes são de leitura.</dd></div><div><dt>O papel da IA</dt><dd>A colaboração com agentes de IA apoia a investigação, desenvolvimento e revisão. O MCP permite consultar o catálogo, não executar ações administrativas.</dd></div></dl></section><section class="technical-section" aria-label="Desenvolvimento e validação"><h2>Desenvolvimento e validação</h2><ul class="tech-stack" aria-label="Tecnologias documentadas"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Cloudflare Workers</li><li>MCP</li><li>WebMCP</li><li>OpenAPI</li></ul><dl><div><dt>Desafio técnico</dt><dd>Manter uma apresentação humana simples e um catálogo consistente para agentes.</dd></div><div><dt>Evidência de desenvolvimento</dt><dd>O projeto disponibiliza API, Markdown por negociação de conteúdo e MCP remoto. A auditoria de 2 de dezembro de 2026 reportou 92/100 e nível 5.</dd></div><div><dt>Estado e limites</dt><dd>A auditoria refere-se à versão dessa data. DNSSEC no domínio workers.dev e a validação completa da versão atual continuam pendentes.</dd></div></dl></section></details></div></main>
+  <footer class="footer">
+    <div class="wrap">
+      <span>Daniel Coelho · Portefólio pessoal</span>
+      <a href="/#sobre">Sobre mim</a>
+      <a href="#conteudo">Voltar ao topo</a>
+    </div>
+  </footer>
+</body>
+</html>

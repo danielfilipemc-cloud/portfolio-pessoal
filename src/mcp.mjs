@@ -1,6 +1,6 @@
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
-import { origin, repository } from '../site-content.mjs';
+import { origin } from '../site-content.mjs';
 import { accesses, areas, bySlug, listProjects, listTechnologies, maxQueryLength, projectDetail, slugPattern } from './catalogue.mjs';
 import { mcpPath, mcpProtocolVersions, mcpServerInfo } from './mcp-card.mjs';
 
@@ -40,11 +40,10 @@ const handler = createMcpHandler(() => {
     });
   register(server, 'listar_tecnologias', 'Lista as tecnologias documentadas, os projetos associados e as fontes públicas. O texto de pesquisa é opcional.',
     z.strictObject({ q: query.optional() }), ({ q }) => result(listTechnologies(q ?? '')));
-  register(server, 'consultar_portefolio', 'Consulta o endereço, o repositório, a dimensão do catálogo e as interfaces públicas.',
+  register(server, 'consultar_portefolio', 'Consulta o endereço, a dimensão do catálogo e as interfaces públicas.',
     z.strictObject({}), () => result({
       name: mcpServerInfo.title,
       url: origin + '/',
-      repository,
       catalogue: { count: bySlug.size, areas },
       api: origin + '/api',
       mcp: origin + mcpPath,

@@ -28,5 +28,10 @@ export const technicalNotes = {
     "challenge": "Preservar histórico e evidência de observações, separando monitorização e avaliação de risco.",
     "proof": "O código documenta execução em Node.js, armazenamento local e configuração Supabase, com testes de integração. Seis capturas apresentam os modos de análise, monitorização, histórico e evidências.",
     "limit": "O portefólio não demonstra rentabilidade, eficácia preditiva ou disponibilidade contínua do serviço."
+  },
+  "portefolio": {
+    "challenge": "Manter uma apresentação humana simples e um catálogo consistente para agentes.",
+    "proof": "O projeto disponibiliza API, Markdown por negociação de conteúdo e MCP remoto. A auditoria de 2 de dezembro de 2026 reportou 92/100 e nível 5.",
+    "limit": "A auditoria refere-se à versão dessa data. DNSSEC no domínio workers.dev e a validação completa da versão atual continuam pendentes."
   }
 };

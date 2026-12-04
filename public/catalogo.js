@@ -139,7 +139,10 @@ if (typeof HTMLDialogElement !== 'undefined') {
       image.src = active.href; image.alt = source.alt;
       caption.textContent = active.closest('figure')?.querySelector('figcaption')?.textContent || source.alt;
       count.textContent = (current + 1) + ' / ' + links.length;
+      const focused = document.activeElement;
       previous.disabled = current === 0; next.disabled = current === links.length - 1;
+      if (focused === previous && previous.disabled) next.focus();
+      if (focused === next && next.disabled) previous.focus();
     }
     function step(delta) { const target = current + delta; if (target >= 0 && target < links.length) { current = target; render(); } }
     previous.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));

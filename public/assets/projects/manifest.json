@@ -1066,7 +1066,27 @@
     {
       "slug": "portefolio",
       "name": "Portefólio pessoal",
-      "assets": []
+      "assets": [
+        {
+          "path": "assets/projects/portefolio/inicio.webp",
+          "type": "cover",
+          "feature": "Página inicial do portefólio",
+          "alt": "Página inicial do portefólio de Daniel Coelho em tema claro, com a contagem de 17 projetos e o início da secção de destaques",
+          "caption": "Captura da página pública com a introdução, o acesso ao catálogo e os projetos em destaque.",
+          "origin": {
+            "type": "public",
+            "label": "Captura de https://dfcoelho.com/"
+          },
+          "dimensions": {
+            "width": 1440,
+            "height": 960
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
     }
   ]
 }

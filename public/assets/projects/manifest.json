@@ -1,0 +1,1067 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "slug": "essencia",
+      "name": "Essência",
+      "assets": [
+        {
+          "path": "assets/projects/essencia/cover.webp",
+          "type": "cover",
+          "feature": "Biblioteca pessoal",
+          "alt": "Página inicial da Essência com pesquisa, fontes recentes e ideias guardadas",
+          "caption": "Biblioteca pessoal preenchida com conteúdos de demonstração.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "1.9",
+          "dimensions": {
+            "width": 1440,
+            "height": 960
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/essencia/pesquisa-semantica.webp",
+          "type": "feature",
+          "feature": "Pesquisa por significado",
+          "alt": "Pesquisa por significado com filtros e uma passagem sobre as fases lunares",
+          "caption": "Pesquisa híbrida executada no motor local com o corpus de demonstração.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "1.9",
+          "dimensions": {
+            "width": 1440,
+            "height": 980
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/essencia/mapa-mental.webp",
+          "type": "feature",
+          "feature": "Mapa mental",
+          "alt": "Mapa mental com conceitos distribuídos em torno do núcleo Universo",
+          "caption": "Vista do universo de conceitos e das suas associações.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "1.9",
+          "dimensions": {
+            "width": 1440,
+            "height": 960
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/essencia/conceito.webp",
+          "type": "feature",
+          "feature": "Organização por conceitos",
+          "alt": "Mapa da Essência focado no conceito Recordação ativa e nas fontes associadas",
+          "caption": "Exploração de um conceito com recursos de demonstração ligados a ele.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "1.9",
+          "dimensions": {
+            "width": 1440,
+            "height": 960
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/essencia/mobile.webp",
+          "type": "mobile",
+          "feature": "Biblioteca em telemóvel",
+          "alt": "Página inicial da Essência em telemóvel com pesquisa e fontes recentes",
+          "caption": "Biblioteca de demonstração em ecrã móvel.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "1.9",
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/essencia/logo.png",
+          "type": "logo",
+          "feature": "Identidade visual",
+          "alt": "Símbolo vegetal verde da Essência",
+          "caption": "Símbolo original de Essência.",
+          "origin": {
+            "type": "public",
+            "url": "https://essencia.danielfilipemc.workers.dev/"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 192,
+            "height": 192
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "desconhecida",
+      "name": "Desconhecida",
+      "assets": [
+        {
+          "path": "assets/projects/desconhecida/cover.webp",
+          "type": "cover",
+          "feature": "Site informativo",
+          "alt": "Página inicial roxa da Desconhecida com a apresentação do projeto",
+          "caption": "Página pública de apresentação do projeto.",
+          "origin": {
+            "type": "public",
+            "url": "https://desconhecida.pt/"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1240,
+            "height": 728
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/desconhecida/editor.webp",
+          "type": "feature",
+          "feature": "Editor privado",
+          "alt": "Editor de rascunhos com título, opções de assinatura e texto de demonstração",
+          "caption": "Rascunho guardado com texto fictício no ambiente local.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1366,
+            "height": 2022
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/desconhecida/catalogo.webp",
+          "type": "feature",
+          "feature": "Catálogo de leitura",
+          "alt": "Catálogo local com pesquisa, filtros e três cartões de histórias fictícias",
+          "caption": "Vista de leitura moderada no ambiente local de demonstração.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1351,
+            "height": 1506
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/desconhecida/mobile.webp",
+          "type": "mobile",
+          "feature": "Site informativo em telemóvel",
+          "alt": "Página de apresentação da Desconhecida em telemóvel",
+          "caption": "Página pública em ecrã móvel.",
+          "origin": {
+            "type": "public",
+            "url": "https://desconhecida.pt/"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 412,
+            "height": 839
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/desconhecida/logo.svg",
+          "type": "logo",
+          "feature": "Identidade visual",
+          "alt": "Símbolo circular roxo da Desconhecida",
+          "caption": "Símbolo original de Desconhecida.",
+          "origin": {
+            "type": "local",
+            "label": "Recurso original da aplicação recuperado localmente"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 64,
+            "height": 64
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sentinel",
+      "name": "Sentinel Portugal",
+      "assets": [
+        {
+          "path": "assets/projects/sentinel/cover.webp",
+          "type": "cover",
+          "feature": "Painel local e mapa",
+          "alt": "Mapa da região do Porto com filtros e dois cartões de atividade fictícia",
+          "caption": "Painel local em demonstração com ocorrências fictícias.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1440,
+            "height": 1192
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/sentinel/fontes.webp",
+          "type": "feature",
+          "feature": "Transparência das fontes",
+          "alt": "Página de fontes com cinco cartões e dados de teste",
+          "caption": "Área de transparência preenchida com fontes sintéticas de validação.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1440,
+            "height": 1803
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/sentinel/portugal.webp",
+          "type": "feature",
+          "feature": "Consulta nacional",
+          "alt": "Página Portugal com filtros por território, indicadores e mapa de seleção",
+          "caption": "Vista nacional preparada no ambiente de validação.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1440,
+            "height": 2191
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/sentinel/mobile.webp",
+          "type": "mobile",
+          "feature": "Mapa em telemóvel",
+          "alt": "Mapa local em telemóvel, com filtros e navegação inferior",
+          "caption": "Painel de consulta local em telemóvel com ocorrências fictícias.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/sentinel/logo.svg",
+          "type": "logo",
+          "feature": "Identidade visual",
+          "alt": "Símbolo original do Sentinel Portugal",
+          "caption": "Símbolo original de Sentinel Portugal.",
+          "origin": {
+            "type": "local",
+            "label": "Recurso original da aplicação recuperado localmente"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 200,
+            "height": 220
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gps-dashboard",
+      "name": "GPS Dashboard",
+      "assets": [
+        {
+          "path": "assets/projects/gps-dashboard/cover.webp",
+          "type": "cover",
+          "feature": "Indicadores operacionais",
+          "alt": "Painel GPS com indicadores da frota, estado dos sensores e ações necessárias",
+          "caption": "Painel operacional preenchido com 12 registos fictícios.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "787db53",
+          "dimensions": {
+            "width": 1440,
+            "height": 980
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/gps-dashboard/importacao.webp",
+          "type": "feature",
+          "feature": "Importação de relatórios",
+          "alt": "Ecrã de importação GPS com entradas para base, posições, oficina e sensores",
+          "caption": "Preparação da sessão de demonstração e opções de importação do painel.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "787db53",
+          "dimensions": {
+            "width": 1440,
+            "height": 980
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/gps-dashboard/campo.webp",
+          "type": "feature",
+          "feature": "Acompanhamento de equipamentos",
+          "alt": "Vista de campo do GPS com pesquisa e cartões de equipamentos sintéticos",
+          "caption": "Diagnóstico da frota fictícia com filtros para GPS, portas, temperaturas e oficina.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "787db53",
+          "dimensions": {
+            "width": 1440,
+            "height": 980
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/gps-dashboard/mobile.webp",
+          "type": "mobile",
+          "feature": "Vista de campo em telemóvel",
+          "alt": "Vista GPS em telemóvel com problemas e cartões de veículos fictícios",
+          "caption": "Acompanhamento técnico em ecrã móvel com dados sintéticos.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "787db53",
+          "dimensions": {
+            "width": 412,
+            "height": 839
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/gps-dashboard/logo.svg",
+          "type": "logo",
+          "feature": "Identidade visual",
+          "alt": "Símbolo do GPS Dashboard com localização e sinal",
+          "caption": "Símbolo original de GPS Dashboard.",
+          "origin": {
+            "type": "local",
+            "label": "Recurso original da aplicação recuperado localmente"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 64,
+            "height": 64
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "aura",
+      "name": "AURA Business",
+      "assets": [
+        {
+          "path": "assets/projects/aura/cover.webp",
+          "type": "cover",
+          "feature": "Visão geral",
+          "alt": "Painel AURA com indicadores, prioridades e agenda do dia",
+          "caption": "Painel do profissional com dados do estúdio de demonstração.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1440,
+            "height": 1498
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/aura/alunos.webp",
+          "type": "feature",
+          "feature": "Gestão de alunos",
+          "alt": "Diretório AURA com pesquisa, filtro e ficha de aluno fictício",
+          "caption": "Consulta e gestão de alunos do estúdio de demonstração.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/aura/avaliacoes.webp",
+          "type": "feature",
+          "feature": "Avaliações",
+          "alt": "Ficha AURA com registo, gráfico de evolução e histórico de avaliações",
+          "caption": "Registo e evolução de avaliações com medições fictícias.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1440,
+            "height": 2056
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/aura/agenda.webp",
+          "type": "feature",
+          "feature": "Gestão da agenda",
+          "alt": "Agenda AURA com filtros do calendário, marcações e formulário para nova sessão",
+          "caption": "Gestão de marcações com alunos e horários de demonstração.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1440,
+            "height": 1782
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/aura/white-label.webp",
+          "type": "feature",
+          "feature": "Personalização White Label",
+          "alt": "Configuração AURA da marca do estúdio com pré-visualização",
+          "caption": "Personalização da identidade visual do espaço profissional.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/aura/mobile.webp",
+          "type": "mobile",
+          "feature": "Visão geral em telemóvel",
+          "alt": "Painel AURA empilhado em telemóvel com indicadores, prioridades e agenda",
+          "caption": "Painel do profissional em ecrã móvel com dados fictícios.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 375,
+            "height": 2431
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/aura/logo.svg",
+          "type": "logo",
+          "feature": "Identidade visual",
+          "alt": "Símbolo em forma de A da AURA Business",
+          "caption": "Símbolo original de AURA Business.",
+          "origin": {
+            "type": "local",
+            "label": "Recurso original da aplicação recuperado localmente"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 132,
+            "height": 128
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cryptoshield",
+      "name": "CryptoShield",
+      "assets": [
+        {
+          "path": "assets/projects/cryptoshield/cover.webp",
+          "type": "cover",
+          "feature": "Vista Simple",
+          "alt": "Painel CryptoShield Simple com índice de segurança, rubricas de risco e próximas ações",
+          "caption": "Modo simplificado com indicadores e ativos de demonstração.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/cryptoshield/pro.webp",
+          "type": "feature",
+          "feature": "Vista Pro",
+          "alt": "Painel técnico CryptoShield com pontuação de risco, evolução, alocação e cenários",
+          "caption": "Vista Pro com carteira e indicadores de demonstração.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "1.15.1",
+          "dimensions": {
+            "width": 1440,
+            "height": 980
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/cryptoshield/monitorizacao.webp",
+          "type": "feature",
+          "feature": "Monitorização de ativos",
+          "alt": "Painel CryptoShield com ativo monitorizado, observações recentes e alerta de teste",
+          "caption": "Monitorização executada localmente com respostas simuladas dos fornecedores.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "1.15.1",
+          "dimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/cryptoshield/evidencia.webp",
+          "type": "feature",
+          "feature": "Evidência de um alerta",
+          "alt": "Centro de alertas CryptoShield com detalhe de um aviso de queda de liquidez",
+          "caption": "Evidência produzida pelo teste com cotações e contrato fictícios.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "1.15.1",
+          "dimensions": {
+            "width": 1440,
+            "height": 1000
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/cryptoshield/historico.webp",
+          "type": "feature",
+          "feature": "Comparação no histórico",
+          "alt": "Janela com duas observações técnicas lado a lado e alterações de liquidez assinaladas",
+          "caption": "Comparação de duas análises de teste de um contrato de exemplo.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1440,
+            "height": 1459
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/cryptoshield/mobile.webp",
+          "type": "mobile",
+          "feature": "Observação em telemóvel",
+          "alt": "Resumo móvel CryptoShield com observação, pontuações e atalhos de consulta",
+          "caption": "Vista móvel preenchida por uma observação de teste.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 390,
+            "height": 1685
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/cryptoshield/logo.png",
+          "type": "logo",
+          "feature": "Identidade visual",
+          "alt": "Escudo escuro com um S verde, retirado da interface CryptoShield",
+          "caption": "Símbolo original de CryptoShield.",
+          "origin": {
+            "type": "local",
+            "label": "Recurso original da aplicação recuperado localmente"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 144,
+            "height": 144
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cabaz-certeiro",
+      "name": "Cabaz Certeiro",
+      "assets": [
+        {
+          "path": "assets/projects/cabaz-certeiro/cover.webp",
+          "type": "cover",
+          "feature": "Catálogo e pesquisa",
+          "alt": "Catálogo Cabaz Certeiro com pesquisa, filtros, preços por loja e painel do cabaz",
+          "caption": "Catálogo do protótipo com preços públicos de referência.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local com referências públicas de produtos e preços"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1440,
+            "height": 930
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/cabaz-certeiro/mobile.webp",
+          "type": "mobile",
+          "feature": "Comparação de preços",
+          "alt": "Comparação em telemóvel das referências de preço de um produto em três lojas",
+          "caption": "Comparação de referências públicas antes de adicionar um produto ao cabaz.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local com referências públicas de produtos e preços"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 390,
+            "height": 844
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cryptolab",
+      "name": "CryptoLab",
+      "relationship": {
+        "slug": "quantfolio",
+        "description": "O CryptoLab é um módulo integrado no QuantFolio e tem uma ficha própria."
+      },
+      "assets": [
+        {
+          "path": "assets/projects/cryptolab/cover.webp",
+          "type": "cover",
+          "feature": "Pesquisa de criptoativos",
+          "alt": "Área CryptoLab com tendências de pesquisa e tabela de criptoativos",
+          "caption": "Módulo de exploração de criptoativos integrado no QuantFolio.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local com cotações públicas de mercado"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1280,
+            "height": 1067
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "dashboard-financas",
+      "name": "Dashboard Finanças",
+      "assets": [
+        {
+          "path": "assets/projects/dashboard-financas/cover.webp",
+          "type": "cover",
+          "feature": "Resumo mensal",
+          "alt": "Resumo mensal com distribuição de despesas e modo de privacidade ativo",
+          "caption": "Captura de arquivo do resumo mensal após importar dados fictícios.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 1078,
+            "height": 452
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "onde-hub",
+      "name": "Onde Hub",
+      "assets": [
+        {
+          "path": "assets/projects/onde-hub/cover.webp",
+          "type": "cover",
+          "feature": "Exploração territorial",
+          "alt": "Mapa de Portugal com pesquisa, filtros e lista de municípios",
+          "caption": "Exploração de indicadores oficiais de municípios com mapa de localização.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local com indicadores territoriais públicos"
+          },
+          "version": "0.41.0",
+          "dimensions": {
+            "width": 1440,
+            "height": 980
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/onde-hub/logo.svg",
+          "type": "logo",
+          "feature": "Identidade visual",
+          "alt": "Símbolo original do Onde Hub",
+          "caption": "Símbolo original de Onde Hub.",
+          "origin": {
+            "type": "local",
+            "label": "Recurso original da aplicação recuperado localmente"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 64,
+            "height": 64
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "quantfolio",
+      "name": "QuantFolio",
+      "relationship": {
+        "slug": "cryptolab",
+        "description": "O CryptoLab é um módulo integrado no QuantFolio e tem uma ficha própria."
+      },
+      "assets": [
+        {
+          "path": "assets/projects/quantfolio/cover.webp",
+          "type": "cover",
+          "feature": "Lista de acompanhamento",
+          "alt": "Lista de acompanhamento QuantFolio com cinco ativos e indicadores de mercado",
+          "caption": "Lista de acompanhamento executada com cotações sintéticas de demonstração.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "9773bdf",
+          "dimensions": {
+            "width": 1440,
+            "height": 980
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/quantfolio/logo.svg",
+          "type": "logo",
+          "feature": "Identidade visual",
+          "alt": "Traçado verde da marca do QuantFolio",
+          "caption": "Símbolo original de QuantFolio.",
+          "origin": {
+            "type": "local",
+            "label": "Recurso original da aplicação recuperado localmente"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 96,
+            "height": 96
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "imocrm",
+      "name": "imoCRM",
+      "assets": [
+        {
+          "path": "assets/projects/imocrm/cover.webp",
+          "type": "cover",
+          "feature": "Painel imobiliário",
+          "alt": "Painel imoCRM com indicadores, agenda, clientes de demonstração e sugestões de imóveis",
+          "caption": "Painel do CRM com dados fictícios e intervenientes genéricos.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em demonstração com dados fictícios"
+          },
+          "version": "0.1.0",
+          "dimensions": {
+            "width": 1440,
+            "height": 980
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "nutritrack",
+      "name": "NutriTrack Pro",
+      "assets": [
+        {
+          "path": "assets/projects/nutritrack/cover.webp",
+          "type": "cover",
+          "feature": "Painel diário",
+          "alt": "Painel NutriTrack Pro em telemóvel com resumo do dia e atalhos para o plano e o diário",
+          "caption": "Painel público executado sem conta com um perfil fictício.",
+          "origin": {
+            "type": "public",
+            "url": "https://danielfilipemc-cloud.github.io/nutritrack/"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 412,
+            "height": 839
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/nutritrack/agua.webp",
+          "type": "mobile",
+          "feature": "Registo de água",
+          "alt": "Controlo de água do NutriTrack Pro com dois copos registados e resumo do perfil",
+          "caption": "Registo local de dois copos de água num perfil fictício.",
+          "origin": {
+            "type": "public",
+            "url": "https://danielfilipemc-cloud.github.io/nutritrack/"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 412,
+            "height": 839
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        },
+        {
+          "path": "assets/projects/nutritrack/logo.png",
+          "type": "logo",
+          "feature": "Identidade visual",
+          "alt": "Ícone da aplicação NutriTrack Pro",
+          "caption": "Símbolo original de NutriTrack Pro.",
+          "origin": {
+            "type": "public",
+            "url": "https://danielfilipemc-cloud.github.io/nutritrack/"
+          },
+          "version": null,
+          "dimensions": {
+            "width": 192,
+            "height": 192
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "clip-farm",
+      "name": "Clip Farm",
+      "assets": [
+        {
+          "path": "assets/projects/clip-farm/cover.webp",
+          "type": "cover",
+          "feature": "Preparação e transcrição de vídeo",
+          "alt": "Interface do Clip Farm com separadores do estúdio, entrada de vídeo e opções de transcrição",
+          "caption": "Ecrã de preparação de vídeo na instalação local limpa.",
+          "origin": {
+            "type": "local",
+            "label": "Captura local em instalação limpa"
+          },
+          "version": "V2 Quality",
+          "dimensions": {
+            "width": 1440,
+            "height": 596
+          },
+          "privacy": {
+            "reviewed": true,
+            "date": "2026-12-04"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "discord-bot",
+      "name": "Discord Bot",
+      "assets": []
+    },
+    {
+      "slug": "resumo-matinal-cloud",
+      "name": "Resumo Matinal Cloud",
+      "assets": []
+    }
+  ]
+}

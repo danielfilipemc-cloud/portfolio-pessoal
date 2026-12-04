@@ -49,6 +49,7 @@ export const projects = [
   },
   {
     slug: 'desconhecida',
+    logo: 'desconhecida-symbol.svg',
     name: 'Desconhecida',
     area: 'Comunidade',
     access: 'site',
@@ -85,6 +86,7 @@ export const projects = [
   },
   {
     slug: 'gps-dashboard',
+    logo: 'gps-symbol.svg',
     name: 'GPS Dashboard',
     area: 'Mobilidade',
     access: 'private',
@@ -95,6 +97,7 @@ export const projects = [
   },
   {
     slug: 'onde-hub',
+    logo: 'onde-symbol.svg',
     name: 'Onde Hub',
     area: 'Território',
     access: 'private',

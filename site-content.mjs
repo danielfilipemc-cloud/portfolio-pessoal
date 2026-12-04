@@ -80,7 +80,7 @@ export const selectedWork = {
   "gps-dashboard": {
     "color": "#dbe4e9",
     "focus": "Operações e integração de dados",
-    "kind": "Apresentação editorial"
+    "kind": "Identidade visual"
   },
   "aura": {
     "color": "#e8e4d8",

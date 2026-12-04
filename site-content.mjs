@@ -7,15 +7,15 @@ export const ardType = 'application/ai-catalog+json';
 export const homeCopy = {
   title: 'Daniel Coelho · Portefólio pessoal',
   description: 'Portefólio pessoal de Daniel Coelho. Aplicações, painéis e automações construídos para explorar problemas concretos.',
-  lead: 'Curiosidade, tecnologia e inteligência artificial.',
-  intro: 'Exploro ideias e construo aplicações com a IA como parceira de investigação, desenvolvimento e aprendizagem.',
-  highlights: 'Seis projetos que representam diferentes formas de construir com tecnologia e IA: conhecimento, comunidade, informação, operações, gestão e risco.',
+  lead: 'Transformo problemas concretos em ferramentas digitais.',
+  intro: 'A minha experiência em telemática e gestão de frotas trouxe-me até ao desenvolvimento de aplicações. Uso a inteligência artificial para investigar, construir, testar e aprender.',
+  highlights: 'Seis projetos que mostram como passo de um problema real a uma solução funcional — da pesquisa local de conhecimento à gestão de operações.',
   demonstrations: 'Três pequenas experiências independentes, com dados fictícios e sem contas nem acesso a informação privada.',
   ecosystem: 'Dez áreas de interesse, cinco famílias de projetos. As ligações abaixo são temáticas; não significam integração técnica.',
   archive: 'Marcos verificáveis do próprio portefólio, não datas de lançamento das aplicações.',
   bio: [
-    'Gosto de perceber como as coisas funcionam, identificar problemas concretos e experimentar formas de os resolver.',
-    'Trabalho com IA para investigar alternativas, definir requisitos, desenvolver e testar soluções. Procuro validar os resultados, proteger os dados e manter o controlo sobre as decisões. Os projetos deste portefólio são o registo dessa aprendizagem.',
+    'O meu percurso começou na telemática e na gestão técnica de frotas. Trabalhar com equipamentos, dados e processos operacionais ensinou-me a procurar soluções que sejam úteis fora de um ambiente de demonstração.',
+    'Hoje exploro o desenvolvimento de produtos digitais com IA como parceira de trabalho: parto de uma necessidade, investigo alternativas, construo, testo e melhoro. A responsabilidade pelas decisões, pela qualidade dos resultados e pela privacidade continua a ser humana.',
   ],
 };
 
@@ -92,4 +92,35 @@ export const selectedWork = {
     "focus": "Monitorização e análise de risco",
     "kind": "Apresentação editorial"
   }
+};
+
+export const workMethod = [
+  [
+    "01",
+    "Investigar",
+    "Perceber a necessidade, as fontes e as limitações."
+  ],
+  [
+    "02",
+    "Construir",
+    "Transformar requisitos em interfaces e funcionalidades."
+  ],
+  [
+    "03",
+    "Validar",
+    "Testar resultados, acessibilidade e privacidade."
+  ],
+  [
+    "04",
+    "Evoluir",
+    "Rever decisões a partir do que funciona e do que falta."
+  ]
+];
+export const projectValue = {
+  "essencia": "Encontra ideias pelo seu significado e relaciona fontes e conceitos, mantendo a biblioteca sob controlo local.",
+  "desconhecida": "Um espaço de escrita privada com revisão humana, pensado para proteger quem partilha experiências.",
+  "sentinel": "Reúne informação territorial num mapa, com indicação das fontes e revisão das contribuições.",
+  "gps-dashboard": "Transforma relatórios de frota em indicadores, estado de equipamentos e prioridades de intervenção.",
+  "aura": "Reúne alunos, avaliações e acompanhamento num espaço de gestão personalizável.",
+  "cryptoshield": "Acompanha ativos, limites e histórico de risco com evidências que ajudam a interpretar o mercado."
 };

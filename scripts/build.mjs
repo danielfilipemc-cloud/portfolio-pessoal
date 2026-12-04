@@ -2,7 +2,7 @@ import { caseNotes } from '../case-notes.mjs';
 import { access as accessLabels, featured, projects } from '../projects.mjs';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
-import { aiGuide, ardPath, ardType, demonstrations, families, homeCopy, legacyArdPath, milestones, origin, repository, selectedWork } from '../site-content.mjs';
+import { aiGuide, ardPath, ardType, demonstrations, families, homeCopy, legacyArdPath, milestones, origin, repository, selectedWork, workMethod, projectValue } from '../site-content.mjs';
 import { generatedDiscovery } from './discovery.mjs';
 
 const publicDir = new URL('../public/', import.meta.url);
@@ -104,7 +104,7 @@ function feature(project) {
           <div class="feature-copy">
             <p class="meta">${escape(note?.focus || area)}</p>
             <h3>${escape(name)} <span class="feature-arrow" aria-hidden="true">↗</span></h3>
-            <p>${escape(summary)}</p>
+            <p>${escape(projectValue[project.slug] || summary)}</p>
           </div>
         </a>`;
 }
@@ -164,7 +164,7 @@ function home() {
         </form>
         <p class="filter-status" id="results" role="status" hidden></p>
         <div class="project-groups">
-          ${families.map(([label, , slugs]) => `<section class="project-group" data-project-group><h3>${escape(label)} <small>${slugs.length}</small></h3><ul class="list">${slugs.map(slug => entry(projectBySlug.get(slug))).join('')}</ul></section>`).join('\n          ')}
+          ${families.map(([label, description, slugs]) => `<section class="project-group" data-project-group><h3>${escape(label)} <small>${slugs.length}</small></h3><p class="group-description">${escape(description)}</p><ul class="list">${slugs.map(slug => entry(projectBySlug.get(slug))).join('')}</ul></section>`).join('\n          ')}
         </div>
       </div>
     </section>
@@ -173,6 +173,7 @@ function home() {
         <h2 id="sobre-titulo">Sobre mim</h2>
         <div>
           ${homeCopy.bio.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('\n          ')}
+          <section class="work-method" aria-labelledby="method-title"><h3 id="method-title">Como trabalho</h3><ol>${workMethod.map(([n,t,d])=>`<li><span aria-hidden="true">${escape(n)}</span><div><strong>${escape(t)}</strong><p>${escape(d)}</p></div></li>`).join("")}</ol></section>
           <details class="ai-guide" id="explorar-ia"><summary>${escape(aiGuide.heading)} <span aria-hidden="true">↗</span></summary><p>${escape(aiGuide.intro)}</p><p class="ai-examples-label">Perguntas para experimentar num agente compatível:</p><ul>${aiGuide.questions.map(q=>`<li>${escape(q)}</li>`).join("")}</ul><label for="mcp-address">${escape(aiGuide.label)}</label><div class="ai-address"><input id="mcp-address" type="url" readonly value="${origin}/mcp"><button type="button" data-copy-mcp hidden>Copiar</button></div><p data-copy-status role="status"></p><p class="ai-links"><a href="/api#mcp">Como funciona</a> · <a href="/mcp/server-card">Server Card</a> · <a href="https://isitagentready.com/danielcoelho.danielfilipemc.workers.dev">Auditoria Agent Readiness</a></p></details>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { caseNotes } from '../case-notes.mjs';
 import { access as accessLabels, featured } from '../projects.mjs';
-import { aiGuide, families, homeCopy, origin, repository } from '../site-content.mjs';
+import { aiGuide, families, homeCopy, origin, repository, workMethod, projectValue } from '../site-content.mjs';
 import { bySlug, projectDetail } from './catalogue.mjs';
 
 const escape = (text) => text.replace(/[\\`*_[\]<>|]/g, '\\$&');
@@ -15,11 +15,13 @@ export const homeMarkdown = sections(
   `**${homeCopy.lead}** ${homeCopy.intro}`,
   '## Em destaque',
   homeCopy.highlights,
-  bullet(featured.map((slug) => `${projectLink(slug)} — ${escape(bySlug.get(slug).summary)}`)),
+  bullet(featured.map((slug) => `${projectLink(slug)} — ${escape(projectValue[slug] || bySlug.get(slug).summary)}`)),
   '## Todos os projetos',
   ...families.map(([label, , slugs]) => `### ${label}\n\n${bullet(slugs.map(slug => { const item = bySlug.get(slug); return `${projectLink(slug)} — ${escape(item.summary)} · ${accessLabels[item.access]}`; }))}`),
   '## Sobre mim',
   ...homeCopy.bio,
+  '### Como trabalho',
+  bullet(workMethod.map(([,title,description]) => `**${escape(title)}** — ${escape(description)}`)),
   '### ' + aiGuide.heading,
   aiGuide.intro,
   bullet(aiGuide.questions),

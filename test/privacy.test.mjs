@@ -5,7 +5,7 @@ import { projects } from '../projects.mjs';
 import { projectDetail } from '../src/catalogue.mjs';
 
 const root = new URL('../public/', import.meta.url);
-const origin = 'https://danielcoelho.danielfilipemc.workers.dev';
+const origin = 'https://dfcoelho.com';
 const forbiddenName = /(?:^|\/)(?:\.env(?:\.|$)|\.dev\.vars(?:\.|$)|\.git(?:\/|$)|credentials\.json$|secrets\.json$|service-account[^/]*\.json$|\.npmrc$)|\.(?:pem|key|p12|pfx|jks|sqlite3?|db|sql|dump|bak|log|zip|7z|tar|gz|xlsx?|csv)$/i;
 const suspicious = [
   /-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----/,

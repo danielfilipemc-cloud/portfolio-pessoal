@@ -32,6 +32,6 @@ export const technicalNotes = {
   "portefolio": {
     "challenge": "Manter uma apresentação humana simples e um catálogo consistente para agentes.",
     "proof": "O projeto disponibiliza API, Markdown por negociação de conteúdo e MCP remoto. A auditoria de 2 de dezembro de 2026 reportou 92/100 e nível 5.",
-    "limit": "A auditoria refere-se à versão dessa data. DNSSEC no domínio workers.dev e a validação completa da versão atual continuam pendentes."
+    "limit": "A auditoria refere-se à versão dessa data. A validação de DNSSEC no domínio próprio e a nova auditoria continuam pendentes."
   }
 };

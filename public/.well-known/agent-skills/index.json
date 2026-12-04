@@ -5,15 +5,15 @@
       "name": "pesquisar-projetos-do-portfolio",
       "type": "skill-md",
       "description": "Pesquisa e filtra as fichas públicas do portefólio de Daniel Coelho por texto, área e modalidade de acesso.",
-      "url": "https://danielcoelho.danielfilipemc.workers.dev/.well-known/agent-skills/pesquisar-projetos-do-portfolio/SKILL.md",
-      "digest": "sha256:acaaba1b0504aaa3dc7251dbf4485775712fa820f7b4a3d75b970d1c6e14da33"
+      "url": "https://dfcoelho.com/.well-known/agent-skills/pesquisar-projetos-do-portfolio/SKILL.md",
+      "digest": "sha256:89eb168988f654f8104ec580d060a7d38155ac527b7e2ec45d9e1c77b010f925"
     },
     {
       "name": "referenciar-projetos-do-portfolio",
       "type": "skill-md",
       "description": "Consulta e cita uma ficha pública do portefólio, distinguindo o acesso à aplicação, as demonstrações e as funcionalidades documentadas.",
-      "url": "https://danielcoelho.danielfilipemc.workers.dev/.well-known/agent-skills/referenciar-projetos-do-portfolio/SKILL.md",
-      "digest": "sha256:1452370ca670b16aaa9aa7662324b117df9ce0bccece7666b79711c4b777498b"
+      "url": "https://dfcoelho.com/.well-known/agent-skills/referenciar-projetos-do-portfolio/SKILL.md",
+      "digest": "sha256:d3ac81988aba9fe8fe25d9a915986509c834a030b5065aafd6211f9c28cf1c55"
     }
   ]
 }

@@ -20,7 +20,7 @@ O gerador usa apenas o Node.js. O catálogo e as fichas ficam disponíveis sem J
 
 ### MCP remoto
 
-Liga um cliente Streamable HTTP a `https://danielcoelho.danielfilipemc.workers.dev/mcp`. O SDK oficial serve a revisão 2026-07-28 com `server/discover` e clientes anteriores com `initialize`. As cinco ferramentas consultam a mesma fonte da API pública. As tecnologias documentadas incluem uma ligação à fonte pública.
+Liga um cliente Streamable HTTP a `https://dfcoelho.com/mcp`. O SDK oficial serve a revisão 2026-07-28 com `server/discover` e clientes anteriores com `initialize`. As cinco ferramentas consultam a mesma fonte da API pública. As tecnologias documentadas incluem uma ligação à fonte pública.
 
 O Server Card está em `/mcp/server-card` e também em `/.well-known/mcp/server-card.json` no formato de compatibilidade do auditor. O manifesto ARD liga ao card atual. O endpoint limita cada IP a cerca de 30 pedidos por minuto em cada localização Cloudflare, devolve 429 com `Retry-After` e aceita corpos até 16 KiB. Quando há um cabeçalho `Origin`, apenas a origem do próprio site é aceite. A integração usa um único Worker e dispensa autenticação, armazenamento e chamadas a modelos.
 

@@ -1,4 +1,4 @@
-import { origin, repository } from '../site-content.mjs';
+import { origin } from '../site-content.mjs';
 
 export const mcpPath = '/mcp';
 export const mcpCardPath = '/mcp/server-card';
@@ -18,7 +18,6 @@ const remote = { type: 'streamable-http', url: origin + mcpPath, supportedProtoc
 export const mcpCard = {
   $schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
   ...mcpServerInfo,
-  repository: { url: repository, source: 'github' },
   remotes: [remote],
 };
 

@@ -7,7 +7,7 @@ import worker, { prefersMarkdown } from '../src/index.mjs';
 
 const publicDir = new URL('../public/', import.meta.url);
 const target = process.env.PORTFOLIO_TEST_URL;
-const base = target || 'https://danielcoelho.danielfilipemc.workers.dev';
+const base = target || 'https://dfcoelho.com';
 
 async function localAsset(request) {
   const { pathname } = new URL(request.url);
@@ -101,7 +101,7 @@ test('API returns public fields and filters with the same project data', async (
 
   const publicEssencia = await (await request('/api/projects/essencia')).json();
   assert.equal(publicEssencia.access, 'public');
-  assert.equal(publicEssencia.link.url, 'https://essencia.danielfilipemc.workers.dev/');
+  assert.equal(publicEssencia.link.url, 'https://appessencia.com/');
   const portfolio = await (await request('/api/projects/portefolio')).json();
   assert.ok(portfolio.technologies.items.includes('MCP'));
   const detail = await (await request('/api/projects/dashboard-financas')).json();

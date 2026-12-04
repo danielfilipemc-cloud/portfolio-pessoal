@@ -1,4 +1,4 @@
-export const origin = 'https://danielcoelho.danielfilipemc.workers.dev';
+export const origin = 'https://dfcoelho.com';
 export const repository = 'https://github.com/danielfilipemc-cloud/portfolio-pessoal';
 export const ardPath = '/.well-known/ard.json';
 export const legacyArdPath = '/.well-known/ai-catalog.json';

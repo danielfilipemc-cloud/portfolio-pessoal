@@ -83,7 +83,7 @@ export const projects = [
     body: 'Uma aplicação de conhecimento pessoal que organiza materiais em coleções e ajuda a relacionar temas. Os dados ficam no navegador e podem ser transportados entre dispositivos através de cópias.',
     features: ['Organização de recursos, coleções, reflexões e percursos.', 'Mapa de conceitos e pesquisa local por significado.', 'Importação e exportação de cópias da biblioteca.'],
     evidence: 'Aplicação web pública e instalável, com biblioteca pessoal guardada no navegador. A versão 1.9 é apresentada nas capturas de demonstração.',
-    link: { url: 'https://essencia.danielfilipemc.workers.dev/', label: 'Abrir Essência' },
+    link: { url: 'https://appessencia.com/', label: 'Abrir Essência' },
     technologies: { items: ['HTML'], source: '/essencia' },
     image: { file: 'essencia-mapa.webp', width: 1260, height: 788, alt: 'Mapa mental da Essência, com um conceito central ligado a recursos de leitura', caption: 'Mapa mental da Essência numa captura da versão 1.7.' },
   },
@@ -218,7 +218,7 @@ export const projects = [
     ],
     "evidence": "Site público em evolução. A avaliação Agent-Ready de 2 de dezembro de 2026 registou nível 5 e 92/100, segundo o relatório dessa revisão; não é uma certificação atual de segurança.",
     "link": {
-      "url": "https://danielcoelho.danielfilipemc.workers.dev/",
+      "url": "https://dfcoelho.com/",
       "label": "Abrir portefólio"
     },
     "technologies": {

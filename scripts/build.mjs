@@ -1,3 +1,4 @@
+import { technicalNotes } from '../technical-notes.mjs';
 import { caseNotes } from '../case-notes.mjs';
 import { access as accessLabels, featured, projects } from '../projects.mjs';
 import { access, readFile, writeFile } from 'node:fs/promises';
@@ -193,6 +194,13 @@ function processNotes(slug) {
   return `<section class="case-process" aria-label="Do problema à solução"><p class="editorial-label">Do problema à solução</p><h2>${escape(n.question)}</h2><dl><div><dt>Abordagem</dt><dd>${escape(n.approach)}</dd></div><div><dt>Decisão de produto</dt><dd>${escape(n.decision)}</dd></div><div><dt>O papel da IA</dt><dd>${escape(n.ai)}</dd></div></dl></section>`;
 }
 
+function technicalSection(project) {
+  const n = technicalNotes[project.slug];
+  const items = project.technologies?.items || [];
+  if (!n && !items.length) return "";
+  return `<section class="technical-section" aria-label="Desenvolvimento e validação"><h2>Desenvolvimento e validação</h2>${items.length ? `<ul class="tech-stack" aria-label="Tecnologias documentadas">${items.map(item=>`<li>${escape(item)}</li>`).join("")}</ul>` : ""}${n ? `<dl><div><dt>Desafio técnico</dt><dd>${escape(n.challenge)}</dd></div><div><dt>Evidência de desenvolvimento</dt><dd>${escape(n.proof)}</dd></div><div><dt>Estado e limites</dt><dd>${escape(n.limit)}</dd></div></dl>` : ""}</section>`;
+}
+
 function detail(project) {
   const { name, area, summary, body, features, evidence, link, related, image, logo } = project;
   const cover = visual(project.slug, 'cover');
@@ -235,10 +243,11 @@ function detail(project) {
         <ul>${features.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
       </section>
       <section class="case-proof">
-        <h2>O que foi recuperado</h2>
+        <h2>Estado do projeto</h2>
         <p>${escape(evidence)}</p>
       </section>
       ${links ? `<section class="case-proof"><h2>Projetos relacionados</h2><p>${links}</p></section>` : ''}
+      ${technicalSection(project)}
     </div>${gallery(project.slug)}${portfolioDemos[project.slug] || ''}`,
   });
 }

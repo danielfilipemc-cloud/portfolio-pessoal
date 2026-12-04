@@ -1,3 +1,4 @@
+import { technicalNotes } from '../technical-notes.mjs';
 import { caseNotes } from '../case-notes.mjs';
 import { access as accessLabels, featured } from '../projects.mjs';
 import { aiGuide, families, homeCopy, origin, repository, workMethod, projectValue } from '../site-content.mjs';
@@ -33,6 +34,7 @@ export const homeMarkdown = sections(
 export function projectMarkdown(project) {
   const item = projectDetail(project);
   const note = caseNotes[project.slug];
+  const technical = technicalNotes[project.slug];
   return sections(
     '# ' + escape(item.name),
     escape(item.summary),
@@ -47,8 +49,10 @@ export function projectMarkdown(project) {
     note && sections('## Do problema à solução', escape(note.question), '**Abordagem** — ' + escape(note.approach), '**Decisão de produto** — ' + escape(note.decision), '**O papel da IA** — ' + escape(note.ai)).trimEnd(),
     '## Funcionalidades',
     bullet(item.features.map(escape)),
-    '## O que foi recuperado',
+    '## Estado do projeto',
     escape(item.evidence),
+    item.technologies && sections('## Tecnologias documentadas', bullet(item.technologies.items.map(escape))).trimEnd(),
+    technical && sections('## Desenvolvimento e validação', '**Desafio técnico** — ' + escape(technical.challenge), '**Evidência de desenvolvimento** — ' + escape(technical.proof), '**Estado e limites** — ' + escape(technical.limit)).trimEnd(),
     item.related && `## Projetos relacionados\n\n${bullet(item.related.map((entry) => link(entry.label, entry.url)))}`,
     item.demonstration && sections(
       '## ' + escape(item.demonstration.title),

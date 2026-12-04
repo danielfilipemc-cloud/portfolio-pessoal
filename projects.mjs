@@ -59,6 +59,7 @@ export const projects = [
     evidence: 'Site informativo acessível e código recuperado do editor e da área privada.',
     link: { url: 'https://desconhecida.pt/', label: 'Abrir site informativo' },
     image: { file: 'desconhecida-home.webp', width: 1240, height: 728, alt: 'Página inicial do site informativo Desconhecida, com a identidade em roxo e a apresentação do projeto', caption: 'Página inicial do site informativo Desconhecida.' },
+    technologies: { items: ["Node.js","PostgreSQL","PGlite","OTPAuth"], source: '/desconhecida' },
   },
   {
     slug: 'sentinel',
@@ -71,6 +72,7 @@ export const projects = [
     evidence: 'Aplicação pública e código com vistas de mapa, listas e fluxos de contribuição.',
     link: { url: 'https://sentinelportugal.pt/', label: 'Abrir Sentinel Portugal' },
     logo: 'sentinel-symbol.svg',
+    technologies: { items: ["React","TypeScript","Vite","Supabase"], source: '/sentinel' },
   },
   {
     slug: 'essencia',
@@ -90,10 +92,10 @@ export const projects = [
     name: 'GPS Dashboard',
     area: 'Mobilidade',
     access: 'private',
-    summary: 'Uma vista operacional para acompanhar uma frota.',
-    body: 'Painel de mobilidade desenvolvido para reunir a posição e a atividade de veículos numa interface de consulta operacional.',
-    features: ['Consulta de veículos e posições no mapa.', 'Seleção de viatura e consulta do histórico disponível.', 'Interface responsiva para consultar os dados em computador ou telemóvel.'],
-    evidence: 'Código e documentação da aplicação recuperados. A demonstração exige dados autorizados.',
+    summary: 'Gestão técnica de frotas: indicadores, equipamentos e intervenções.',
+    body: 'Painel operacional que transforma relatórios de frota em indicadores de estado dos equipamentos e prioridades de intervenção.',
+    features: ['Importação de relatórios de frota e sensores.', 'Indicadores de estado dos equipamentos e acompanhamento de intervenções.', 'Interface de trabalho de campo e consulta em computador ou telemóvel.'],
+    evidence: 'Versão de arquivo demonstrada com 12 registos sintéticos e quatro capturas validadas para o portefólio.',
   },
   {
     slug: 'onde-hub',
@@ -105,6 +107,7 @@ export const projects = [
     body: 'Um mapa para pesquisar municípios e freguesias e perceber como diferem em temas como habitação, população e serviços.',
     features: ['Pesquisa territorial no catálogo ou diretamente no mapa.', 'Indicadores municipais com fonte e período apresentados na ficha.', 'Comparação, favoritos e exportação dos resultados.'],
     evidence: 'Aplicação e testes de navegador recuperados no repositório de desenvolvimento.',
+    technologies: { items: ["esbuild","Playwright","jsdom"], source: '/onde-hub' },
   },
   {
     slug: 'cryptoshield',
@@ -116,6 +119,7 @@ export const projects = [
     features: ['Modo de demonstração e vistas Simple e Pro.', 'Monitorização por ativo e limites configuráveis.', 'Histórico privado e apresentação das fontes e evidências de análise.'],
     evidence: 'Aplicação, serviço de monitorização e testes de integração recuperados.',
     related: [{ slug: 'cryptolab', label: 'Ver CryptoLab' }],
+    technologies: { items: ["Node.js","Supabase","PostgreSQL"], source: '/cryptoshield' },
   },
   {
     slug: 'aura',
@@ -149,6 +153,7 @@ export const projects = [
     features: ['Lista de acompanhamento com pesquisa por ativo.', 'Painel de carteira e importação de ficheiros de corretoras.', 'Fichas de ativos com gráficos e informação de mercado quando existe uma fonte configurada.'],
     evidence: 'Código e compilação local recuperados com as áreas de carteira, mercado e pesquisa.',
     related: [{ slug: 'cryptolab', label: 'Ver CryptoLab' }],
+    technologies: { items: ["React","TypeScript","Vite","Tailwind CSS","Recharts","SheetJS","Zod"], source: '/quantfolio' },
   },
   {
     slug: 'imocrm',
@@ -159,6 +164,7 @@ export const projects = [
     body: 'Aplicação de gestão imobiliária desenvolvida com um ambiente de demonstração que usa dados fictícios.',
     features: ['Fichas de clientes e imóveis com histórico.', 'Correspondência entre critérios de clientes e imóveis disponíveis.', 'Pipeline por etapas, agenda e acompanhamento de contactos.'],
     evidence: 'Código da demonstração interativa e componentes de gestão recuperados.',
+    technologies: { items: ["React","Vite","Supabase","Cloudflare Workers"], source: '/imocrm' },
   },
   {
     slug: 'discord-bot',

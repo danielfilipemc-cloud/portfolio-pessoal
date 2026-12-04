@@ -114,26 +114,39 @@ if (aiGuide) {
   }
 }
 
-/* Progressive enhancement: enlarge only approved local portfolio captures. */
+/* Accessible gallery viewer; ordinary image links remain usable without JavaScript. */
 if (typeof HTMLDialogElement !== 'undefined') {
-  for (const link of document.querySelectorAll('.case-media a[href^="/assets/"], .gallery-item a[href^="/assets/"]')) {
-    const source = link.querySelector('img');
-    if (!source) continue;
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      const dialog = document.createElement('dialog');
-      if (typeof dialog.showModal !== 'function') return;
-      dialog.className = 'capture-viewer';
-      dialog.setAttribute('aria-label', 'Captura do projeto');
-      const header = document.createElement('header');
-      const title = document.createElement('strong'); title.textContent = 'Captura do projeto';
-      const close = document.createElement('button'); close.type = 'button'; close.textContent = 'Fechar';
-      const image = document.createElement('img'); image.src = source.src; image.alt = source.alt;
-      const caption = document.createElement('p'); caption.textContent = link.closest('figure')?.querySelector('figcaption')?.textContent || source.alt;
-      header.append(title, close); dialog.append(header, image, caption); document.body.append(dialog);
-      dialog.addEventListener('close', () => { dialog.remove(); link.focus(); }, { once: true });
-      close.addEventListener('click', () => dialog.close());
-      try { dialog.showModal(); event.preventDefault(); close.focus(); } catch { dialog.remove(); }
-    });
-  }
+  const links = Array.from(document.querySelectorAll('.case-media a[href^="/assets/"], .gallery-item a[href^="/assets/"]')).filter(link => link.querySelector('img'));
+  links.forEach((link, initial) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const dialog = document.createElement('dialog');
+    if (typeof dialog.showModal !== 'function') return;
+    dialog.className = 'capture-viewer';
+    dialog.setAttribute('aria-label', 'Galeria de capturas do projeto');
+    const header = document.createElement('header');
+    const title = document.createElement('strong'); title.textContent = 'Capturas do projeto';
+    const controls = document.createElement('div'); controls.className = 'viewer-controls';
+    function button(label) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; return b; }
+    const previous = button('Anterior'), next = button('Seguinte'), close = button('Fechar');
+    const count = document.createElement('span'); count.className = 'viewer-count'; count.setAttribute('aria-live', 'polite');
+    const image = document.createElement('img'), caption = document.createElement('p');
+    caption.setAttribute('aria-live', 'polite');
+    if (links.length > 1) controls.append(previous, count, next);
+    controls.append(close); header.append(title, controls); dialog.append(header, image, caption);
+    let current = initial;
+    function render() {
+      const active = links[current], source = active.querySelector('img');
+      image.src = active.href; image.alt = source.alt;
+      caption.textContent = active.closest('figure')?.querySelector('figcaption')?.textContent || source.alt;
+      count.textContent = (current + 1) + ' / ' + links.length;
+      previous.disabled = current === 0; next.disabled = current === links.length - 1;
+    }
+    function step(delta) { const target = current + delta; if (target >= 0 && target < links.length) { current = target; render(); } }
+    previous.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } });
+    dialog.addEventListener('close', () => { dialog.remove(); link.focus(); }, { once: true });
+    render(); document.body.append(dialog);
+    try { dialog.showModal(); event.preventDefault(); close.focus(); } catch { dialog.remove(); }
+  }));
 }

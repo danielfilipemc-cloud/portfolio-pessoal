@@ -52,5 +52,47 @@ export const caseNotes = {
     "approach": "Reunir pesquisa, ordenação, moedas e fichas de ativos num módulo com interface própria.",
     "decision": "Manter explícita a relação com o QuantFolio. A ficha é dedicada ao módulo recuperado, não a uma aplicação independente comprovada.",
     "ai": "A IA pode apoiar a interpretação e documentação dos indicadores. A ordenação e as métricas devem ser calculadas a partir de dados de mercado, não inventadas por um modelo."
+  },
+  "onde-hub": {
+    "question": "Como comparar lugares para viver sem procurar cada indicador num sítio diferente?",
+    "approach": "Associar indicadores de habitação, população e serviços às fichas de municípios e freguesias. Usar mapa, pesquisa e comparação para explorar diferenças.",
+    "decision": "Mostrar a fonte e o período de cada indicador. Uma comparação territorial deve distinguir dados disponíveis de dados ausentes.",
+    "ai": "A IA pode apoiar a investigação de fontes e a preparação de critérios comparáveis. Os valores apresentados devem permanecer ligados aos dados de origem."
+  },
+  "quantfolio": {
+    "question": "Como acompanhar investimentos e pesquisar ativos num único espaço?",
+    "approach": "Reunir pesquisa de mercado, listas de acompanhamento, fichas de ativos e importação de ficheiros de corretoras.",
+    "decision": "Manter informação pública de mercado separada das posições privadas. O CryptoLab tem uma ficha própria por representar um módulo específico deste trabalho.",
+    "ai": "A IA pode apoiar a exploração de indicadores e a construção de testes. Os cálculos de carteira devem ser reproduzíveis e não dependem de previsões geradas."
+  },
+  "imocrm": {
+    "question": "Como acompanhar uma oportunidade imobiliária desde o primeiro contacto até à próxima ação?",
+    "approach": "Relacionar clientes, imóveis, critérios de procura e etapas de acompanhamento, com agenda e histórico.",
+    "decision": "Conservar o contexto de cada contacto e demonstrar os fluxos apenas com registos sintéticos.",
+    "ai": "A IA pode apoiar o desenho dos fluxos e a exploração de critérios de correspondência. Não se presume uma integração de IA operacional no CRM."
+  },
+  "nutritrack": {
+    "question": "Como tornar o registo diário da alimentação e dos hábitos mais simples?",
+    "approach": "Reunir refeições, água, planeamento e evolução numa aplicação instalável, com armazenamento local e sincronização opcional.",
+    "decision": "Reduzir o esforço de registo e manter a informação pessoal separada das demonstrações públicas.",
+    "ai": "A IA pode apoiar o desenho da experiência e a validação de casos de utilização. As funcionalidades documentadas não pressupõem aconselhamento nutricional automático."
+  },
+  "clip-farm": {
+    "question": "Como transformar uma gravação longa em clips editáveis sem repetir todo o trabalho a cada exportação?",
+    "approach": "Separar transcrição, seleção de momentos, edição de legendas e renderização. Reutilizar a transcrição quando se alteram os clips.",
+    "decision": "Privilegiar o processamento local e a possibilidade de rever o resultado antes de exportar.",
+    "ai": "O Whisper é usado na transcrição local. A escolha dos momentos e a revisão das legendas permitem corrigir erros antes de publicar."
+  },
+  "discord-bot": {
+    "question": "Como concentrar pequenas tarefas de organização e conversa no Discord?",
+    "approach": "Disponibilizar comandos para listas, tarefas, ajuda e gestão do contexto de conversa num bot Python.",
+    "decision": "Manter credenciais na configuração do ambiente, não no código publicado. A execução depende de um servidor configurado.",
+    "ai": "A conversa contextual depende de um fornecedor de IA configurado. As rotinas de organização são independentes dessa integração."
+  },
+  "resumo-matinal-cloud": {
+    "question": "Como receber informação relevante de notícias e mercados sem repetir a mesma pesquisa todos os dias?",
+    "approach": "Recolher manchetes e preços, preparar um resumo em português e enviá-lo pelo Telegram através de uma execução agendada.",
+    "decision": "Prever funcionamento sem o serviço de IA e respeitar a hora local. Os preços e notícias devem vir de fontes efetivas.",
+    "ai": "A geração assistida do resumo é opcional; a recolha de dados e a entrega são etapas distintas, permitindo funcionamento sem um modelo."
   }
 };

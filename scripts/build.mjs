@@ -3,7 +3,7 @@ import { caseNotes } from '../case-notes.mjs';
 import { access as accessLabels, featured, projects } from '../projects.mjs';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
-import { aiGuide, ardPath, ardType, demonstrations, families, homeCopy, legacyArdPath, milestones, origin, repository, selectedWork, workMethod, projectValue } from '../site-content.mjs';
+import { aiGuide, ardPath, ardType, demonstrations, families, homeCopy, legacyArdPath, milestones, origin, repository, selectedWork, workMethod, projectValue, toolkit } from '../site-content.mjs';
 import { generatedDiscovery } from './discovery.mjs';
 
 const publicDir = new URL('../public/', import.meta.url);
@@ -70,7 +70,7 @@ function frame({ heading, description, canonical, body, noindex = false, image, 
   <footer class="footer">
     <div class="wrap">
       <span>Daniel Coelho · Portefólio pessoal</span>
-      <a href="${repository}">Código do portefólio</a>
+      <a href="/#sobre">Sobre mim</a>
       <a href="#conteudo">Voltar ao topo</a>
     </div>
   </footer>
@@ -137,8 +137,8 @@ function home() {
         <div><p class="hero-label">Portefólio pessoal · Portugal</p><h1>Daniel Coelho<span>.</span></h1></div>
         <div class="hero-copy">
           <p><strong>${escape(homeCopy.lead)}</strong> ${escape(homeCopy.intro)}</p>
-          <div class="hero-actions"><a class="button button-light" href="#catalogo">Explorar projetos</a><a href="#explorar-ia" data-open-ai>Explorar com IA ↗</a></div>
-          <p class="portfolio-count">16 projetos · 10 áreas exploradas · 3 sites e aplicações públicos</p>
+          <div class="hero-actions"><a class="button button-light" href="#catalogo">Explorar projetos</a><a href="#sobre">Como trabalho ↗</a></div>
+          <p class="portfolio-count">${projects.length} projetos · ${projects.filter(p => p.access === "public" || p.access === "site").length} sites e aplicações públicos</p>
         </div>
       </div>
     </section>
@@ -155,7 +155,7 @@ function home() {
       <div class="wrap">
         <div class="section-head">
           <h2 id="catalogo-titulo">Todos os projetos</h2>
-          <p>Abre cada ficha para conhecer a aplicação, as funcionalidades e o acesso disponível.</p>
+          <p>Aplicações e ferramentas, organizadas por área. Cada projeto tem a sua própria página.</p>
         </div>
         <form class="filters" role="search" aria-label="Filtrar projetos" toolname="filtrar_catalogo_visivel" tooldescription="Filtra a lista de projetos apresentada nesta página e devolve as fichas correspondentes." toolautosubmit hidden>
           <div class="filter-field"><label for="search">Pesquisar projeto</label><input id="search" name="q" toolparamdescription="Termos a pesquisar." type="search" placeholder="Nome ou tema" autocomplete="off"></div>
@@ -174,8 +174,8 @@ function home() {
         <h2 id="sobre-titulo">Sobre mim</h2>
         <div>
           ${homeCopy.bio.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('\n          ')}
-          <section class="work-method" aria-labelledby="method-title"><h3 id="method-title">Como trabalho</h3><ol>${workMethod.map(([n,t,d])=>`<li><span aria-hidden="true">${escape(n)}</span><div><strong>${escape(t)}</strong><p>${escape(d)}</p></div></li>`).join("")}</ol></section>
-          <details class="ai-guide" id="explorar-ia"><summary>${escape(aiGuide.heading)} <span aria-hidden="true">↗</span></summary><p>${escape(aiGuide.intro)}</p><p class="ai-examples-label">Perguntas para experimentar num agente compatível:</p><ul>${aiGuide.questions.map(q=>`<li>${escape(q)}</li>`).join("")}</ul><label for="mcp-address">${escape(aiGuide.label)}</label><div class="ai-address"><input id="mcp-address" type="url" readonly value="${origin}/mcp"><button type="button" data-copy-mcp hidden>Copiar</button></div><p data-copy-status role="status"></p><p class="ai-links"><a href="/api#mcp">Como funciona</a> · <a href="/mcp/server-card">Server Card</a> · <a href="https://isitagentready.com/danielcoelho.danielfilipemc.workers.dev">Auditoria Agent Readiness</a></p></details>
+          <section class="work-method" aria-labelledby="method-title"><h3 id="method-title">Tecnologias e ferramentas</h3><ul class="toolkit">${toolkit.map(t=>`<li>${escape(t)}</li>`).join("")}</ul></section>
+          <details class="ai-guide" id="explorar-ia"><summary>Para agentes e programadores <span aria-hidden="true">↗</span></summary><p>${escape(aiGuide.intro)}</p><p class="ai-examples-label">Perguntas para experimentar num agente compatível:</p><ul>${aiGuide.questions.map(q=>`<li>${escape(q)}</li>`).join("")}</ul><label for="mcp-address">${escape(aiGuide.label)}</label><div class="ai-address"><input id="mcp-address" type="url" readonly value="${origin}/mcp"><button type="button" data-copy-mcp hidden>Copiar</button></div><p data-copy-status role="status"></p><p class="ai-links"><a href="/api#mcp">Como funciona</a> · <a href="/mcp/server-card">Server Card</a> · <a href="https://isitagentready.com/danielcoelho.danielfilipemc.workers.dev">Auditoria Agent Readiness</a></p></details>
         </div>
       </div>
     </section>`,
@@ -223,7 +223,7 @@ function detail(project) {
           <div>
             ${symbol ? tag(symbol, 'case-logo', '') : logo ? imageTag({ file: logo }, 'case-logo', '') : ''}
             <h1>${escape(name)}</h1>
-            <p>${escape(summary)}</p>
+            <p>${escape(projectValue[project.slug] || summary)}</p>
           </div>
           <dl class="case-aside">
             <div><dt>Área</dt><dd>${escape(area)}</dd></div>
@@ -235,20 +235,20 @@ function detail(project) {
     </section>
     <div class="section wrap case-content">
       <section>
-        <h2>Sobre o projeto</h2>
+        <h2>O que faz</h2>
         <p>${escape(body)}</p>
       </section>
-      ${caseNotes[project.slug] ? processNotes(project.slug) + "\n      " : ""}<section>
+      <section>
         <h2>Funcionalidades</h2>
         <ul>${features.map((item) => `<li>${escape(item)}</li>`).join('')}</ul>
       </section>
       <section class="case-proof">
-        <h2>Estado do projeto</h2>
+        <h2>Disponibilidade</h2>
         <p>${escape(evidence)}</p>
       </section>
       ${links ? `<section class="case-proof"><h2>Projetos relacionados</h2><p>${links}</p></section>` : ''}
-      ${technicalSection(project)}
-    </div>${gallery(project.slug)}${portfolioDemos[project.slug] || ''}`,
+    </div>${gallery(project.slug)}
+    <div class="section wrap case-details"><details class="development-details"><summary>Como foi desenvolvido</summary>${processNotes(project.slug)}${technicalSection(project)}</details>${portfolioDemos[project.slug] ? `<details class="development-details demo-disclosure" id="demo-title"><summary>Experimentar uma demonstração</summary>${portfolioDemos[project.slug].replace('id="demo-title"','id="demo-content-title"').replace('aria-labelledby="demo-title"','aria-labelledby="demo-content-title"')}</details>` : ""}</div>`,
   });
 }
 

@@ -1,7 +1,7 @@
 import { technicalNotes } from '../technical-notes.mjs';
 import { caseNotes } from '../case-notes.mjs';
 import { access as accessLabels, featured } from '../projects.mjs';
-import { aiGuide, families, homeCopy, origin, repository, workMethod, projectValue } from '../site-content.mjs';
+import { aiGuide, families, homeCopy, origin, repository, workMethod, projectValue, toolkit } from '../site-content.mjs';
 import { bySlug, projectDetail } from './catalogue.mjs';
 
 const escape = (text) => text.replace(/[\\`*_[\]<>|]/g, '\\$&');
@@ -21,14 +21,14 @@ export const homeMarkdown = sections(
   ...families.map(([label, , slugs]) => `### ${label}\n\n${bullet(slugs.map(slug => { const item = bySlug.get(slug); return `${projectLink(slug)} — ${escape(item.summary)} · ${accessLabels[item.access]}`; }))}`),
   '## Sobre mim',
   ...homeCopy.bio,
-  '### Como trabalho',
-  bullet(workMethod.map(([,title,description]) => `**${escape(title)}** — ${escape(description)}`)),
+  '### Tecnologias e ferramentas',
+  bullet(toolkit.map(escape)),
   '### ' + aiGuide.heading,
   aiGuide.intro,
   bullet(aiGuide.questions),
   `${aiGuide.label}: ${origin}/mcp`,
   link('Como funciona', `${origin}/api#mcp`),
-  `${link('Código do portefólio', repository)} · ${link('API do catálogo', `${origin}/api`)}`,
+  link('API do catálogo', `${origin}/api`),
 );
 
 export function projectMarkdown(project) {
@@ -44,12 +44,12 @@ export function projectMarkdown(project) {
       ...(item.link ? [link(item.link.label, item.link.url)] : []),
     ]),
     item.image && `!${link(item.image.alt, item.image.url)}\n\n${escape(item.image.caption)}`,
-    '## Sobre o projeto',
+    '## O que faz',
     escape(item.description),
     note && sections('## Do problema à solução', escape(note.question), '**Abordagem** — ' + escape(note.approach), '**Decisão de produto** — ' + escape(note.decision), '**O papel da IA** — ' + escape(note.ai)).trimEnd(),
     '## Funcionalidades',
     bullet(item.features.map(escape)),
-    '## Estado do projeto',
+    '## Disponibilidade',
     escape(item.evidence),
     item.technologies && sections('## Tecnologias documentadas', bullet(item.technologies.items.map(escape))).trimEnd(),
     technical && sections('## Desenvolvimento e validação', '**Desafio técnico** — ' + escape(technical.challenge), '**Evidência de desenvolvimento** — ' + escape(technical.proof), '**Estado e limites** — ' + escape(technical.limit)).trimEnd(),

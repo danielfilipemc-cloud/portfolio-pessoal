@@ -150,3 +150,11 @@ if (typeof HTMLDialogElement !== 'undefined') {
     try { dialog.showModal(); event.preventDefault(); close.focus(); } catch { dialog.remove(); }
   }));
 }
+
+/* Preserve existing demo links when examples are collapsed by default. */
+function revealDemo() {
+  if (location.hash !== '#demo-title') return;
+  const disclosure = document.getElementById('demo-title');
+  if (disclosure instanceof HTMLDetailsElement) disclosure.open = true;
+}
+revealDemo(); window.addEventListener('hashchange', revealDemo);

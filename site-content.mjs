@@ -7,15 +7,15 @@ export const ardType = 'application/ai-catalog+json';
 export const homeCopy = {
   title: 'Daniel Coelho · Portefólio pessoal',
   description: 'Portefólio pessoal de Daniel Coelho. Aplicações, painéis e automações construídos para explorar problemas concretos.',
-  lead: 'Transformo problemas concretos em ferramentas digitais.',
-  intro: 'A minha experiência em telemática e gestão de frotas trouxe-me até ao desenvolvimento de aplicações. Uso a inteligência artificial para investigar, construir, testar e aprender.',
-  highlights: 'Seis projetos que mostram como passo de um problema real a uma solução funcional — da pesquisa local de conhecimento à gestão de operações.',
+  lead: 'Construo aplicações, ferramentas e automações.',
+  intro: 'Venho da telemática e da gestão técnica de frotas. Hoje exploro o desenvolvimento de produtos digitais com inteligência artificial, da ideia à implementação.',
+  highlights: 'Uma seleção dos projetos que melhor representam o meu trabalho.',
   demonstrations: 'Três pequenas experiências independentes, com dados fictícios e sem contas nem acesso a informação privada.',
   ecosystem: 'Dez áreas de interesse, cinco famílias de projetos. As ligações abaixo são temáticas; não significam integração técnica.',
   archive: 'Marcos verificáveis do próprio portefólio, não datas de lançamento das aplicações.',
   bio: [
-    'O meu percurso começou na telemática e na gestão técnica de frotas. Trabalhar com equipamentos, dados e processos operacionais ensinou-me a procurar soluções que sejam úteis fora de um ambiente de demonstração.',
-    'Hoje exploro o desenvolvimento de produtos digitais com IA como parceira de trabalho: parto de uma necessidade, investigo alternativas, construo, testo e melhoro. A responsabilidade pelas decisões, pela qualidade dos resultados e pela privacidade continua a ser humana.',
+    'A experiência em telemática ensinou-me a trabalhar com equipamentos, dados e problemas operacionais. Essa forma de pensar está na origem de muitos dos meus projetos.',
+    'Utilizo IA para investigar, desenvolver e testar. Prefiro soluções úteis, simples de utilizar e que respeitem a privacidade. As decisões e a validação dos resultados continuam a ser da minha responsabilidade.',
   ],
 };
 
@@ -124,3 +124,5 @@ export const projectValue = {
   "aura": "Reúne alunos, avaliações e acompanhamento num espaço de gestão personalizável.",
   "cryptoshield": "Acompanha ativos, limites e histórico de risco com evidências que ajudam a interpretar o mercado."
 };
+
+export const toolkit = ['JavaScript', 'React', 'TypeScript', 'Python', 'Node.js', 'PostgreSQL', 'Supabase', 'Cloudflare', 'Whisper'];

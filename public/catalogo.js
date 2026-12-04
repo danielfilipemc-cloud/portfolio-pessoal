@@ -116,7 +116,7 @@ if (aiGuide) {
 
 /* Progressive enhancement: enlarge only approved local portfolio captures. */
 if (typeof HTMLDialogElement !== 'undefined') {
-  for (const link of document.querySelectorAll('.case-media a[href^="/assets/"]')) {
+  for (const link of document.querySelectorAll('.case-media a[href^="/assets/"], .gallery-item a[href^="/assets/"]')) {
     const source = link.querySelector('img');
     if (!source) continue;
     link.addEventListener('click', event => {

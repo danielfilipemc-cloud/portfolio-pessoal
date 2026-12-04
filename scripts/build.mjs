@@ -83,14 +83,24 @@ function imageTag(image, className = '', alt = image.alt) {
   return `<img${className ? ` class="${className}"` : ''} src="${asset(image.file)}" alt="${escape(alt)}"${dimensions} loading="lazy" decoding="async">`;
 }
 
+const manifest = JSON.parse(await readFile(new URL('../public/assets/projects/manifest.json', import.meta.url), 'utf8'));
+const map = new Map(manifest.projects.map(x=>[x.slug,x.assets]));
+const esc = escape;
+function visual(slug,type){return map.get(slug)?.find(x=>x.type===type)}
+function tag(x,cls="",alt=x.alt){return `<img${cls?` class="${cls}"`:""} src="/${esc(x.path)}" alt="${esc(alt)}" width="${x.dimensions.width}" height="${x.dimensions.height}" loading="lazy" decoding="async">`}
+function capture(x,cls){return `<figure class="${cls}"><a href="/${esc(x.path)}" aria-label="Ampliar: ${esc(x.feature)}">${tag(x)}</a><figcaption><strong>${esc(x.feature)}</strong> — ${esc(x.caption)}${x.version?` · Versão ${esc(x.version)}`:""}</figcaption></figure>`}
+function gallery(slug){const assets=(map.get(slug)||[]).filter(x=>["feature","mobile"].includes(x.type));return assets.length?`<section class="section wrap project-gallery" aria-labelledby="gallery-title"><div class="section-head"><h2 id="gallery-title">Por dentro da aplicação</h2><p>Capturas reais de interfaces públicas ou ambientes de demonstração. Seleciona uma imagem para a ampliar.</p></div><div class="gallery-grid">${assets.map(x=>capture(x,"gallery-item"+(x.type==="mobile"?" gallery-mobile":""))).join("")}</div></section>`:""}
+function entryVisual(slug){const x=visual(slug,"logo")||visual(slug,"cover");return x?tag(x,"entry-visual",""):""}
+
 function feature(project) {
   const { name, summary, image, logo, area, color } = project;
   const note = selectedWork[project.slug];
-  const visual = image ? imageTag(image, 'cover-image', '') : logo
+  const cover = visual(project.slug, 'cover');
+  const artwork = cover ? tag(cover, 'cover-image', '') : image ? imageTag(image, 'cover-image', '') : logo
     ? imageTag({ file: logo }, 'cover-logo', '')
     : `<span class="cover-name" aria-hidden="true">${escape(name)}</span>`;
   return `<a class="feature" href="${route(project.slug)}">
-          <div class="feature-visual" style="--cover:${note?.color || color || '#dce8df'}">${visual}<span class="cover-kind">${escape(note?.kind || 'Projeto')}</span></div>
+          <div class="feature-visual" style="--cover:${note?.color || color || '#dce8df'}">${artwork}<span class="cover-kind">${escape(cover ? (cover.origin.type === "public" ? "Site público" : "Captura real") : note?.kind || "Projeto")}</span></div>
           <div class="feature-copy">
             <p class="meta">${escape(note?.focus || area)}</p>
             <h3>${escape(name)} <span class="feature-arrow" aria-hidden="true">↗</span></h3>
@@ -102,7 +112,7 @@ function feature(project) {
 function entry(project) {
   return `<li data-project data-area="${escape(project.area)}" data-access="${project.access}">
           <a class="entry" href="${route(project.slug)}">
-            <span class="entry-title"><strong>${escape(project.name)}</strong><small>${escape(project.summary)}</small></span>
+            <span class="entry-title">${entryVisual(project.slug)}<span class="entry-text"><strong>${escape(project.name)}</strong><small>${escape(project.summary)}</small></span></span>
             <span class="entry-area">${escape(project.area)}</span>
             <span class="entry-state">${accessLabels[project.access]}</span>
             <span class="entry-more" aria-hidden="true">›</span>
@@ -184,8 +194,9 @@ function processNotes(slug) {
 
 function detail(project) {
   const { name, area, summary, body, features, evidence, link, related, image, logo } = project;
-  const heroMedia = image ? `
-      <figure class="case-media">
+  const cover = visual(project.slug, 'cover');
+  const symbol = visual(project.slug, 'logo');
+  const heroMedia = cover ? '\n      ' + capture(cover, 'case-media') : image ? `\n      <figure class="case-media">
         <a href="${asset(image.file)}" aria-label="Abrir a captura de ${escape(name)} em tamanho maior">${imageTag(image)}</a>
         <figcaption>${escape(image.caption)}</figcaption>
       </figure>` : '';
@@ -194,14 +205,14 @@ function detail(project) {
     heading: title(name),
     description: summary,
     canonical: route(project.slug),
-    image,
+    image: cover ? {file: cover.path.slice(7), alt: cover.alt} : image,
     body: `
     <section class="section case-top">
       <div class="wrap">
         <a class="breadcrumb" href="/#catalogo">Voltar aos projetos</a>
         <div class="case-heading">
           <div>
-            ${logo ? imageTag({ file: logo }, 'case-logo', '') : ''}
+            ${symbol ? tag(symbol, 'case-logo', '') : logo ? imageTag({ file: logo }, 'case-logo', '') : ''}
             <h1>${escape(name)}</h1>
             <p>${escape(summary)}</p>
           </div>
@@ -227,7 +238,7 @@ function detail(project) {
         <p>${escape(evidence)}</p>
       </section>
       ${links ? `<section class="case-proof"><h2>Projetos relacionados</h2><p>${links}</p></section>` : ''}
-    </div>${portfolioDemos[project.slug] || ''}`,
+    </div>${gallery(project.slug)}${portfolioDemos[project.slug] || ''}`,
   });
 }
 

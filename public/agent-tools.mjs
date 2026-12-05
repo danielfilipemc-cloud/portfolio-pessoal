@@ -20,6 +20,7 @@ const properties = {
   q: { type: 'string', maxLength: 120, description: 'Termos a pesquisar no nome, resumo, área ou acesso.' },
   area: { type: 'string', description: 'Nome da área conforme filters.areas do catálogo.' },
   access: { type: 'string', description: 'Código de acesso conforme filters.accesses do catálogo.' },
+  status: { type: 'string', description: 'Código de estado conforme filters.statuses do catálogo.' },
   slug: { type: 'string', pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$', description: 'Identificador devolvido na pesquisa, por exemplo cryptolab.' },
 };
 
@@ -51,8 +52,8 @@ function list(params, signal) {
 }
 
 const tools = [
-  catalogueTool('listar_projetos', 'Lista as fichas públicas do portefólio. Pode filtrar por área e acesso.', ['area', 'access'], [], list),
-  catalogueTool('pesquisar_projetos', 'Pesquisa as fichas por termos, com filtros opcionais de área e acesso.', ['q', 'area', 'access'], ['q'], list),
+  catalogueTool('listar_projetos', 'Lista as fichas públicas do portefólio. Pode filtrar por área, acesso e estado.', ['area', 'access', 'status'], [], list),
+  catalogueTool('pesquisar_projetos', 'Pesquisa as fichas por termos, com filtros opcionais de área, acesso e estado.', ['q', 'area', 'access', 'status'], ['q'], list),
   catalogueTool('consultar_projeto', 'Consulta uma ficha pelo identificador, incluindo funcionalidades, acesso e ligações públicas.', ['slug'], ['slug'], ({ slug }, signal) => (
     /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
       ? read('/api/projects/' + slug, signal)

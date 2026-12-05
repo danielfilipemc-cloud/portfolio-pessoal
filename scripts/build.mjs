@@ -1,6 +1,6 @@
 import { technicalNotes } from '../technical-notes.mjs';
 import { caseNotes } from '../case-notes.mjs';
-import { access as accessLabels, featured, projects } from '../projects.mjs';
+import { access as accessLabels, status as statusLabels, featured, projects } from '../projects.mjs';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
 import { aiGuide, ardPath, ardType, demonstrations, families, homeCopy, legacyArdPath, milestones, origin, repository, selectedWork, workMethod, projectValue, toolkit } from '../site-content.mjs';
@@ -106,16 +106,17 @@ function feature(project) {
             <p class="meta">${escape(note?.focus || area)}</p>
             <h3>${escape(name)} <span class="feature-arrow" aria-hidden="true">↗</span></h3>
             <p>${escape(projectValue[project.slug] || summary)}</p>
+            <span class="project-status" data-stage="${project.status}">${statusLabels[project.status]}</span>
           </div>
         </a>`;
 }
 
 function entry(project) {
-  return `<li data-project data-area="${escape(project.area)}" data-access="${project.access}">
+  return `<li data-project data-area="${escape(project.area)}" data-access="${project.access}" data-status="${project.status}">
           <a class="entry" href="${route(project.slug)}">
             <span class="entry-title">${entryVisual(project.slug)}<span class="entry-text"><strong>${escape(project.name)}</strong><small>${escape(project.summary)}</small></span></span>
             <span class="entry-area">${escape(project.area)}</span>
-            <span class="entry-state">${accessLabels[project.access]}</span>
+            <span class="entry-state"><span class="project-status" data-stage="${project.status}">${statusLabels[project.status]}</span><small>${accessLabels[project.access]}</small></span>
             <span class="entry-more" aria-hidden="true">›</span>
           </a>
         </li>`;
@@ -161,6 +162,7 @@ function home() {
           <div class="filter-field"><label for="search">Pesquisar projeto</label><input id="search" name="q" toolparamdescription="Termos a pesquisar." type="search" placeholder="Nome ou tema" autocomplete="off"></div>
           <div class="filter-field"><label for="area">Área</label><select id="area" name="area" toolparamdescription="Área do projeto. Vazio significa todas."><option value="">Todas</option>${options(areas.map((area) => [area, area]))}</select></div>
           <div class="filter-field"><label for="availability">Acesso</label><select id="availability" name="access" toolparamdescription="Modalidade de acesso. Vazio significa todas."><option value="">Todos</option>${options(Object.entries(accessLabels))}</select></div>
+          <div class="filter-field"><label for="project-status">Estado</label><select id="project-status" name="status" toolparamdescription="Estado de desenvolvimento. Vazio significa todos."><option value="">Todos</option>${options(Object.entries(statusLabels))}</select></div>
           <button type="reset">Limpar filtros</button>
         </form>
         <p class="filter-status" id="results" role="status" hidden></p>
@@ -228,6 +230,7 @@ function detail(project) {
           <dl class="case-aside">
             <div><dt>Área</dt><dd>${escape(area)}</dd></div>
             <div><dt>Acesso</dt><dd>${accessLabels[project.access]}</dd></div>
+            <div><dt>Estado</dt><dd><span class="project-status" data-stage="${project.status}">${statusLabels[project.status]}</span></dd></div>
             ${link ? `<div><dt>Ligação</dt><dd><a class="button button-outline" href="${escape(link.url)}">${escape(link.label)}</a></dd></div>` : ''}
           </dl>
         </div>${heroMedia}
@@ -257,7 +260,7 @@ assert(selected.every(Boolean), 'Os destaques devem existir no catálogo.');
 for (const project of projects) {
   assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug));
   assert(project.name && project.area && project.summary && project.body && project.evidence);
-  assert(project.features.length > 0 && Object.hasOwn(accessLabels, project.access));
+  assert(project.features.length > 0 && Object.hasOwn(accessLabels, project.access) && Object.hasOwn(statusLabels, project.status));
   assert.equal(Boolean(project.link), ['public', 'source', 'site'].includes(project.access));
   if (project.link) assert.equal(new URL(project.link.url).protocol, 'https:');
   if (project.image) {
@@ -285,7 +288,7 @@ await write('api.html', frame({
     <div class="section wrap case-content">
       <section>
         <h2>Pesquisar projetos</h2>
-        <p><a href="/api/projects"><code>GET /api/projects</code></a> devolve a lista e os filtros disponíveis. Usa <code>q</code> para termos de pesquisa, <code>area</code> para a área e <code>access</code> para o código do tipo de acesso.</p>
+        <p><a href="/api/projects"><code>GET /api/projects</code></a> devolve a lista e os filtros disponíveis. Usa <code>q</code> para termos de pesquisa, <code>area</code> para a área <code>access</code> para o código do tipo de acesso e <code>status</code> para o estado de desenvolvimento.</p>
         <p><a href="/api/projects?area=Finan%C3%A7as">Ver projetos de Finanças em JSON</a></p>
       </section>
       <section>

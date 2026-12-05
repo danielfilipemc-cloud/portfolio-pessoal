@@ -93,7 +93,7 @@ test('API returns public fields and filters with the same project data', async (
   const data = await list.json();
   assert.equal(data.count, projects.length);
   assert.deepEqual(data.items.map(({ slug }) => slug), projects.map(({ slug }) => slug));
-  assert.deepEqual(Object.keys(data.items[0]), ['slug', 'name', 'area', 'access', 'accessLabel', 'summary', 'url']);
+  assert.deepEqual(Object.keys(data.items[0]), ['slug', 'name', 'area', 'access', 'accessLabel', 'status', 'statusLabel', 'summary', 'url']);
   const result = await (await request('/api/projects?q=financas&area=Finan%C3%A7as&access=local')).json();
   assert.deepEqual(result.items.map(({ slug }) => slug), ['dashboard-financas']);
   assert.deepEqual((await (await request('/api/projects?q=essencia')).json()).items.map(({ slug }) => slug), ['essencia']);
@@ -111,14 +111,14 @@ test('API returns public fields and filters with the same project data', async (
   assert.deepEqual(detail.technologies.items, ['HTML']);
   assert.match(detail.demonstration.url, /#demo-title$/);
   assert.deepEqual(Object.keys(detail), [
-    'slug', 'name', 'area', 'access', 'accessLabel', 'summary', 'url',
+    'slug', 'name', 'area', 'access', 'accessLabel', 'status', 'statusLabel', 'summary', 'url',
     'description', 'features', 'evidence', 'image', 'demonstration', 'technologies',
   ]);
 });
 
 test('API is read-only and reports invalid requests without reflecting their input', async () => {
   for (const path of [
-    '/api/projects?access=error', '/api/projects?area=', '/api/projects?q=a&q=b',
+    '/api/projects?status=error', '/api/projects?status=development&status=paused', '/api/projects?access=error', '/api/projects?area=', '/api/projects?q=a&q=b',
     '/api/projects?extra=%3Cscript%3E', '/api/projects?q=' + 'a'.repeat(121),
   ]) {
     const response = await request(path);
@@ -196,4 +196,18 @@ test('robots publishes the policy and discovery pointers without changing crawl 
   assert.match(robots, /^Agentmap: https:\/\/[^/]+\/\.well-known\/ard\.json/m);
   const sitemap = await (await request('/sitemap.xml')).text();
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, projects.length + 1);
+});
+
+test('development status is independent of access and consistent with HTML and Markdown', async () => {
+  const data = await (await request('/api/projects?status=development&access=public')).json();
+  assert.deepEqual(data.items.map(x=>x.slug), projects.filter(x=>x.status==='development'&&x.access==='public').map(x=>x.slug));
+  assert.ok(data.filters.statuses.completed);
+  for(const p of projects){
+    const detail=await (await request('/api/projects/'+p.slug)).json();
+    assert.equal(detail.status,p.status);
+    const html=await (await request('/'+p.slug)).text();
+    assert.ok(html.includes('data-stage="'+p.status+'"'));
+    const md=await (await request('/'+p.slug,{headers:{Accept:'text/markdown'}})).text();
+    assert.ok(md.includes('**Estado** — '+detail.statusLabel));
+  }
 });

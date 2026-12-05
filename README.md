@@ -4,7 +4,7 @@ Site estático em português europeu. A pasta `public/` é publicada pelo Cloudf
 
 ## Atualizar o catálogo
 
-1. Editar `projects.mjs` com as funcionalidades e o acesso que é possível documentar.
+1. Editar `projects.mjs` com as funcionalidades, o acesso e o estado de desenvolvimento que é possível documentar. `status` é independente de `access`: desenvolvimento ativo, pausa, funcional, concluído (manutenção), conceptual ou por confirmar. Rever os estados quando houver mudanças reais; não inferir atividade atual só por existir uma ficha.
 2. Colocar imagens autorizadas em `public/assets/`. Identificar na legenda a origem da captura e a presença de dados de demonstração.
 3. Executar `node scripts/build.mjs` para atualizar as páginas estáticas e o sitemap.
 4. Executar `node scripts/build.mjs --check` e validar as páginas alteradas em computador e telemóvel.

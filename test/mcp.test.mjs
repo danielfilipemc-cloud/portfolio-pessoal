@@ -67,7 +67,7 @@ for (const [era, negotiation] of [['legacy', { mode: 'legacy' }], ['modern', { m
       assert.deepEqual(technologies.structuredContent.items.map((item) => item.name), ['Python']);
       assert.equal(technologies.structuredContent.items[0].projects[0].slug, 'discord-bot');
       assert.match(technologies.structuredContent.items[0].projects[0].source, /^https:\/\/github\.com\//);
-      const search = await call('pesquisar_projetos', { q: 'Discord', area: 'Automação', access: 'source', technology: 'python' });
+      const search = await call('pesquisar_projetos', { q: 'Discord', area: 'Automação', access: 'source', technology: 'python', status: 'unconfirmed' });
       assert.deepEqual(search.structuredContent.items.map(({ slug }) => slug), ['discord-bot']);
       const project = await call('consultar_projeto', { slug: 'dashboard-financas' });
       assert.deepEqual(project.structuredContent.technologies.items, ['HTML']);

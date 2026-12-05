@@ -21,7 +21,7 @@ export const featured = ["essencia","desconhecida","sentinel","gps-dashboard","a
 export const projects = [
   {
     slug: 'cabaz-certeiro',
-    status: 'unconfirmed',
+    status: 'paused',
     name: 'Cabaz Certeiro',
     area: 'Quotidiano',
     access: 'local',
@@ -34,7 +34,7 @@ export const projects = [
   },
   {
     slug: 'cryptolab',
-    status: 'unconfirmed',
+    status: 'paused',
     name: 'CryptoLab',
     area: 'Finanças',
     access: 'private',
@@ -48,7 +48,7 @@ export const projects = [
   },
   {
     slug: 'dashboard-financas',
-    status: 'unconfirmed',
+    status: 'completed',
     name: 'Dashboard Finanças',
     area: 'Finanças',
     access: 'local',
@@ -77,7 +77,7 @@ export const projects = [
   },
   {
     slug: 'sentinel',
-    status: 'development',
+    status: 'functional',
     name: 'Sentinel Portugal',
     area: 'Informação',
     access: 'public',
@@ -105,7 +105,7 @@ export const projects = [
   },
   {
     slug: 'gps-dashboard',
-    status: 'functional',
+    status: 'completed',
     logo: 'gps-symbol.svg',
     name: 'GPS Dashboard',
     area: 'Mobilidade',
@@ -143,7 +143,7 @@ export const projects = [
   },
   {
     slug: 'aura',
-    status: 'unconfirmed',
+    status: 'paused',
     name: 'AURA Business',
     area: 'Gestão',
     access: 'private',
@@ -167,7 +167,7 @@ export const projects = [
   },
   {
     slug: 'quantfolio',
-    status: 'unconfirmed',
+    status: 'paused',
     name: 'QuantFolio',
     area: 'Finanças',
     access: 'private',
@@ -180,7 +180,7 @@ export const projects = [
   },
   {
     slug: 'imocrm',
-    status: 'unconfirmed',
+    status: 'paused',
     name: 'imoCRM',
     area: 'Gestão',
     access: 'private',
@@ -192,7 +192,7 @@ export const projects = [
   },
   {
     slug: 'discord-bot',
-    status: 'unconfirmed',
+    status: 'paused',
     name: 'Discord Bot',
     area: 'Automação',
     access: 'source',
@@ -205,7 +205,7 @@ export const projects = [
   },
   {
     slug: 'resumo-matinal-cloud',
-    status: 'unconfirmed',
+    status: 'paused',
     name: 'Resumo Matinal Cloud',
     area: 'Automação',
     access: 'source',

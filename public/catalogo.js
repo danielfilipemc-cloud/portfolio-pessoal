@@ -34,15 +34,17 @@ if (filters) {
   const search = document.querySelector('#search');
   const area = document.querySelector('#area');
   const availability = document.querySelector('#availability');
+  const status = document.querySelector('#project-status');
   const results = document.querySelector('#results');
   const entries = Array.from(document.querySelectorAll('[data-project]'), (entry) => ({
     entry,
     area: entry.dataset.area,
     access: entry.dataset.access,
+    status: entry.dataset.status,
     text: normalize(entry.textContent),
   }));
   function filter() {
-    const matches = projectFilter(search.value, area.value, availability.value);
+    const matches = projectFilter(search.value, area.value, availability.value, status.value);
     let visible = 0;
     for (const item of entries) {
       item.entry.hidden = !matches(item);
@@ -63,6 +65,7 @@ if (filters) {
       const items = entries.filter(({ entry }) => !entry.hidden).map(({ entry }) => ({
         name: entry.querySelector('strong').textContent,
         url: entry.querySelector('a').href,
+        status: entry.dataset.status,
       }));
       event.respondWith(Promise.resolve({ count: items.length, items }));
     }

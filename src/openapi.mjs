@@ -1,12 +1,12 @@
 import { origin } from '../site-content.mjs';
-import { accesses, areas, maxQueryLength, slugPattern } from './catalogue.mjs';
+import { accesses, statuses, areas, maxQueryLength, slugPattern } from './catalogue.mjs';
 
 const text = { type: 'string' };
 const url = { type: 'string', format: 'uri' };
 const slug = { type: 'string', pattern: slugPattern };
 const summaryFields = {
   slug, name: text, area: { type: 'string', enum: areas },
-  access: { type: 'string', enum: accesses }, accessLabel: text, summary: text, url,
+  access: { type: 'string', enum: accesses }, accessLabel: text, status: { type: 'string', enum: statuses }, statusLabel: text, summary: text, url,
 };
 const labelledLink = { type: 'object', required: ['label', 'url'], properties: { label: text, url } };
 const json = (schema, description) => ({ description, content: { 'application/json': { schema } } });
@@ -18,7 +18,7 @@ export const openApi = {
   openapi: '3.1.1',
   info: {
     title: 'Catálogo de projetos de Daniel Coelho',
-    version: '1.0.0',
+    version: '1.1.0',
     description: 'API pública, só de leitura, das fichas do portefólio pessoal.',
   },
   servers: [{ url: origin }],
@@ -33,6 +33,7 @@ export const openApi = {
           { name: 'q', in: 'query', schema: { type: 'string', maxLength: maxQueryLength }, description: 'Pesquisa por termos sem distinção de acentos ou maiúsculas.' },
           { name: 'area', in: 'query', schema: summaryFields.area, description: 'Área do projeto.' },
           { name: 'access', in: 'query', schema: summaryFields.access, description: 'Modalidade de acesso.' },
+          { name: 'status', in: 'query', schema: summaryFields.status, description: 'Estado de desenvolvimento.' },
         ],
         responses: {
           200: json(reference('ProjectList'), 'Projetos encontrados e filtros disponíveis.'),
@@ -58,10 +59,11 @@ export const openApi = {
           count: { type: 'integer', minimum: 0 },
           items: { type: 'array', items: reference('ProjectSummary') },
           filters: {
-            type: 'object', required: ['areas', 'accesses'],
+            type: 'object', required: ['areas', 'accesses', 'statuses'],
             properties: {
               areas: { type: 'array', items: summaryFields.area },
               accesses: { type: 'object', additionalProperties: text },
+              statuses: { type: 'object', additionalProperties: text },
             },
           },
         },

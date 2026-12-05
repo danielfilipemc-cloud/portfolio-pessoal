@@ -1,6 +1,6 @@
 import { technicalNotes } from '../technical-notes.mjs';
 import { caseNotes } from '../case-notes.mjs';
-import { access as accessLabels, featured } from '../projects.mjs';
+import { access as accessLabels, status as statusLabels, featured } from '../projects.mjs';
 import { aiGuide, families, homeCopy, origin, repository, workMethod, projectValue, toolkit } from '../site-content.mjs';
 import { bySlug, projectDetail } from './catalogue.mjs';
 
@@ -18,7 +18,7 @@ export const homeMarkdown = sections(
   homeCopy.highlights,
   bullet(featured.map((slug) => `${projectLink(slug)} — ${escape(projectValue[slug] || bySlug.get(slug).summary)}`)),
   '## Todos os projetos',
-  ...families.map(([label, , slugs]) => `### ${label}\n\n${bullet(slugs.map(slug => { const item = bySlug.get(slug); return `${projectLink(slug)} — ${escape(item.summary)} · ${accessLabels[item.access]}`; }))}`),
+  ...families.map(([label, , slugs]) => `### ${label}\n\n${bullet(slugs.map(slug => { const item = bySlug.get(slug); return `${projectLink(slug)} — ${escape(item.summary)} · ${accessLabels[item.access]} · ${statusLabels[item.status]}`; }))}`),
   '## Sobre mim',
   ...homeCopy.bio,
   '### Tecnologias e ferramentas',
@@ -41,6 +41,7 @@ export function projectMarkdown(project) {
     bullet([
       `**Área** — ${item.area}`,
       `**Acesso** — ${item.accessLabel}`,
+      `**Estado** — ${item.statusLabel}`,
       ...(item.link ? [link(item.link.label, item.link.url)] : []),
     ]),
     item.image && `!${link(item.image.alt, item.image.url)}\n\n${escape(item.image.caption)}`,

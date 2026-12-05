@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import worker from '../src/index.mjs';
+import { projects, status } from '../projects.mjs';
 import { mcpProtocolVersions, mcpServerInfo } from '../src/mcp-card.mjs';
 
 const target = process.env.PORTFOLIO_TEST_URL;
@@ -67,8 +68,13 @@ for (const [era, negotiation] of [['legacy', { mode: 'legacy' }], ['modern', { m
       assert.deepEqual(technologies.structuredContent.items.map((item) => item.name), ['Python']);
       assert.equal(technologies.structuredContent.items[0].projects[0].slug, 'discord-bot');
       assert.match(technologies.structuredContent.items[0].projects[0].source, /^https:\/\/github\.com\//);
-      const search = await call('pesquisar_projetos', { q: 'Discord', area: 'Automação', access: 'source', technology: 'python', status: 'unconfirmed' });
+      const discord = projects.find(({ slug }) => slug === 'discord-bot');
+      const filters = { q: 'Discord', area: 'Automação', access: 'source', technology: 'python' };
+      const search = await call('pesquisar_projetos', { ...filters, status: discord.status });
       assert.deepEqual(search.structuredContent.items.map(({ slug }) => slug), ['discord-bot']);
+      assert.equal(search.structuredContent.items[0].status, discord.status);
+      const otherStatus = Object.keys(status).find(code => code !== discord.status);
+      assert.equal((await call('pesquisar_projetos', { ...filters, status: otherStatus })).structuredContent.count, 0);
       const project = await call('consultar_projeto', { slug: 'dashboard-financas' });
       assert.deepEqual(project.structuredContent.technologies.items, ['HTML']);
       assert.equal(project.structuredContent.link, undefined);

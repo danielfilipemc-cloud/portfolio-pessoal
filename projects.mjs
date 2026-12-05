@@ -21,7 +21,7 @@ export const featured = ["essencia","desconhecida","sentinel","gps-dashboard","a
 export const projects = [
   {
     slug: 'cabaz-certeiro',
-    status: 'paused',
+    status: 'unconfirmed',
     name: 'Cabaz Certeiro',
     area: 'Quotidiano',
     access: 'local',
@@ -34,7 +34,7 @@ export const projects = [
   },
   {
     slug: 'cryptolab',
-    status: 'functional',
+    status: 'unconfirmed',
     name: 'CryptoLab',
     area: 'Finanças',
     access: 'private',
@@ -48,7 +48,7 @@ export const projects = [
   },
   {
     slug: 'dashboard-financas',
-    status: 'functional',
+    status: 'unconfirmed',
     name: 'Dashboard Finanças',
     area: 'Finanças',
     access: 'local',
@@ -117,7 +117,7 @@ export const projects = [
   },
   {
     slug: 'onde-hub',
-    status: 'unconfirmed',
+    status: 'paused',
     logo: 'onde-symbol.svg',
     name: 'Onde Hub',
     area: 'Território',
@@ -130,7 +130,7 @@ export const projects = [
   },
   {
     slug: 'cryptoshield',
-    status: 'functional',
+    status: 'unconfirmed',
     name: 'CryptoShield',
     area: 'Finanças',
     access: 'private',
@@ -155,7 +155,7 @@ export const projects = [
   },
   {
     slug: 'clip-farm',
-    status: 'unconfirmed',
+    status: 'paused',
     name: 'Clip Farm',
     area: 'Multimédia',
     access: 'local',
@@ -167,7 +167,7 @@ export const projects = [
   },
   {
     slug: 'quantfolio',
-    status: 'functional',
+    status: 'unconfirmed',
     name: 'QuantFolio',
     area: 'Finanças',
     access: 'private',
@@ -218,7 +218,7 @@ export const projects = [
   },
   {
     slug: 'nutritrack',
-    status: 'functional',
+    status: 'paused',
     name: 'NutriTrack Pro',
     area: 'Quotidiano',
     access: 'public',

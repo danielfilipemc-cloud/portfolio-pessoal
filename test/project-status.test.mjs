@@ -19,6 +19,8 @@ test('state composes with area, access, query and technology', () => {
   const match = projectFilter('funcional', 'Finanças', 'local', 'functional');
   assert.equal(match({area:'Finanças',access:'local',status:'functional',text:normalize('Funcional')}),true);
   assert.equal(match({area:'Finanças',access:'local',status:'paused',text:normalize('Funcional')}),false);
-  assert.deepEqual(listProjects('Discord','Automação','source','python','unconfirmed').items.map(p=>p.slug),['discord-bot']);
-  assert.equal(listProjects('Discord','Automação','source','python','completed').count,0);
+  const discord = projects.find(({ slug }) => slug === 'discord-bot');
+  assert.deepEqual(listProjects('Discord','Automação','source','python',discord.status).items.map(p=>p.slug),['discord-bot']);
+  const otherStatus = Object.keys(status).find(code => code !== discord.status);
+  assert.equal(listProjects('Discord','Automação','source','python',otherStatus).count,0);
 });

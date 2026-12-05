@@ -1,5 +1,5 @@
 import { ardPath, ardType, legacyArdPath, origin } from '../site-content.mjs';
-import { accesses, areas, bySlug, listProjects, maxQueryLength, projectDetail } from './catalogue.mjs';
+import { accesses, statuses, areas, bySlug, listProjects, maxQueryLength, projectDetail } from './catalogue.mjs';
 import { homeMarkdown, projectMarkdown } from './markdown.mjs';
 import { openApi, openapiType } from './openapi.mjs';
 import { mcpCard, mcpCardPath, mcpCardType, mcpPath, wellKnownMcpCard, wellKnownMcpCardPath } from './mcp-card.mjs';
@@ -87,13 +87,15 @@ function options() {
 
 function parseSearch(params) {
   const keys = [...params.keys()];
-  if (new Set(keys).size !== keys.length || keys.some((key) => !['q', 'area', 'access'].includes(key))) return null;
+  if (new Set(keys).size !== keys.length || keys.some((key) => !['q', 'area', 'access', 'status'].includes(key))) return null;
   const q = params.get('q') ?? '';
   const area = params.get('area');
   const access = params.get('access');
+  const status = params.get('status');
   if ([...q].length > maxQueryLength || (area !== null && !areas.includes(area))
-    || (access !== null && !accesses.includes(access))) return null;
-  return { q, area, access };
+    || (access !== null && !accesses.includes(access))
+    || (status !== null && !statuses.includes(status))) return null;
+  return { q, area, access, status };
 }
 
 async function api(request, url) {
@@ -116,8 +118,8 @@ async function api(request, url) {
     data = projectDetail(project);
   } else {
     const query = parseSearch(url.searchParams);
-    if (!query) return apiError(request, 400, 'Usa q, area ou access com valores válidos e sem repetir parâmetros.');
-    data = listProjects(query.q, query.area, query.access);
+    if (!query) return apiError(request, 400, 'Usa q, area, access ou status com valores válidos e sem repetir parâmetros.');
+    data = listProjects(query.q, query.area, query.access, undefined, query.status);
   }
 
   const headers = publicHeaders(type);

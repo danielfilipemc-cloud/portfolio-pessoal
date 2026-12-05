@@ -6,11 +6,22 @@ export const access = {
   private: 'Acesso privado',
 };
 
+// Estado editorial independente da modalidade de acesso.
+export const status = {
+  "development": "Em desenvolvimento",
+  "paused": "Em pausa",
+  "functional": "Funcional",
+  "completed": "Concluído",
+  "concept": "Conceptual",
+  "unconfirmed": "Por confirmar"
+};
+
 export const featured = ["essencia","desconhecida","sentinel","gps-dashboard","aura","cryptoshield"];
 
 export const projects = [
   {
     slug: 'cabaz-certeiro',
+    status: 'paused',
     name: 'Cabaz Certeiro',
     area: 'Quotidiano',
     access: 'local',
@@ -23,6 +34,7 @@ export const projects = [
   },
   {
     slug: 'cryptolab',
+    status: 'functional',
     name: 'CryptoLab',
     area: 'Finanças',
     access: 'private',
@@ -36,6 +48,7 @@ export const projects = [
   },
   {
     slug: 'dashboard-financas',
+    status: 'functional',
     name: 'Dashboard Finanças',
     area: 'Finanças',
     access: 'local',
@@ -49,6 +62,7 @@ export const projects = [
   },
   {
     slug: 'desconhecida',
+    status: 'development',
     logo: 'desconhecida-symbol.svg',
     name: 'Desconhecida',
     area: 'Comunidade',
@@ -63,6 +77,7 @@ export const projects = [
   },
   {
     slug: 'sentinel',
+    status: 'development',
     name: 'Sentinel Portugal',
     area: 'Informação',
     access: 'public',
@@ -76,6 +91,7 @@ export const projects = [
   },
   {
     slug: 'essencia',
+    status: 'development',
     name: 'Essência',
     area: 'Conhecimento',
     access: 'public',
@@ -89,6 +105,7 @@ export const projects = [
   },
   {
     slug: 'gps-dashboard',
+    status: 'functional',
     logo: 'gps-symbol.svg',
     name: 'GPS Dashboard',
     area: 'Mobilidade',
@@ -100,6 +117,7 @@ export const projects = [
   },
   {
     slug: 'onde-hub',
+    status: 'unconfirmed',
     logo: 'onde-symbol.svg',
     name: 'Onde Hub',
     area: 'Território',
@@ -112,6 +130,7 @@ export const projects = [
   },
   {
     slug: 'cryptoshield',
+    status: 'functional',
     name: 'CryptoShield',
     area: 'Finanças',
     access: 'private',
@@ -124,6 +143,7 @@ export const projects = [
   },
   {
     slug: 'aura',
+    status: 'unconfirmed',
     name: 'AURA Business',
     area: 'Gestão',
     access: 'private',
@@ -135,6 +155,7 @@ export const projects = [
   },
   {
     slug: 'clip-farm',
+    status: 'unconfirmed',
     name: 'Clip Farm',
     area: 'Multimédia',
     access: 'local',
@@ -146,6 +167,7 @@ export const projects = [
   },
   {
     slug: 'quantfolio',
+    status: 'functional',
     name: 'QuantFolio',
     area: 'Finanças',
     access: 'private',
@@ -158,6 +180,7 @@ export const projects = [
   },
   {
     slug: 'imocrm',
+    status: 'unconfirmed',
     name: 'imoCRM',
     area: 'Gestão',
     access: 'private',
@@ -169,6 +192,7 @@ export const projects = [
   },
   {
     slug: 'discord-bot',
+    status: 'unconfirmed',
     name: 'Discord Bot',
     area: 'Automação',
     access: 'source',
@@ -181,6 +205,7 @@ export const projects = [
   },
   {
     slug: 'resumo-matinal-cloud',
+    status: 'unconfirmed',
     name: 'Resumo Matinal Cloud',
     area: 'Automação',
     access: 'source',
@@ -193,6 +218,7 @@ export const projects = [
   },
   {
     slug: 'nutritrack',
+    status: 'functional',
     name: 'NutriTrack Pro',
     area: 'Quotidiano',
     access: 'public',
@@ -206,6 +232,7 @@ export const projects = [
   },
   {
     "slug": "portefolio",
+    status: 'completed',
     "name": "Portefólio pessoal",
     "area": "Automação",
     "access": "public",

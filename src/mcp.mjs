@@ -1,13 +1,14 @@
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { origin } from '../site-content.mjs';
-import { accesses, areas, bySlug, listProjects, listTechnologies, maxQueryLength, projectDetail, slugPattern } from './catalogue.mjs';
+import { accesses, statuses, areas, bySlug, listProjects, listTechnologies, maxQueryLength, projectDetail, slugPattern } from './catalogue.mjs';
 import { mcpPath, mcpProtocolVersions, mcpServerInfo } from './mcp-card.mjs';
 
 const query = z.string().trim().min(1).max(maxQueryLength);
 const filters = {
   area: z.enum(areas).optional().describe('Área do projeto.'),
   access: z.enum(accesses).optional().describe('Modalidade de acesso à aplicação.'),
+  status: z.enum(statuses).optional().describe('Estado de desenvolvimento.'),
   technology: z.string().trim().min(1).max(80).optional().describe('Nome da tecnologia documentada.'),
 };
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -29,10 +30,10 @@ const handler = createMcpHandler(() => {
     supportedProtocolVersions: mcpProtocolVersions,
     instructions: 'Consulta em português a informação pública do portefólio. Usa as fontes devolvidas. As tecnologias aparecem apenas quando estão documentadas.',
   });
-  register(server, 'listar_projetos', 'Lista as fichas com filtros opcionais por área, acesso e tecnologia.',
-    z.strictObject(filters), ({ area, access, technology }) => result(listProjects('', area, access, technology)));
+  register(server, 'listar_projetos', 'Lista as fichas com filtros opcionais por área, acesso, estado e tecnologia.',
+    z.strictObject(filters), ({ area, access, technology, status }) => result(listProjects('', area, access, technology, status)));
   register(server, 'pesquisar_projetos', 'Pesquisa por termos e combina os filtros do catálogo.',
-    z.strictObject({ q: query, ...filters }), ({ q, area, access, technology }) => result(listProjects(q, area, access, technology)));
+    z.strictObject({ q: query, ...filters }), ({ q, area, access, technology, status }) => result(listProjects(q, area, access, technology, status)));
   register(server, 'consultar_projeto', 'Consulta uma ficha pelo identificador devolvido na pesquisa.',
     z.strictObject({ slug: z.string().max(80).regex(new RegExp(slugPattern)) }), ({ slug }) => {
       const project = bySlug.get(slug);

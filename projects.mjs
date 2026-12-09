@@ -278,4 +278,21 @@ export const projects = [
     ],
     "evidence": "Protótipo privado em desenvolvimento. Não está disponível comercialmente; a estrutura final do produto, a revisão dos conteúdos e o lançamento permanecem em preparação."
   },
+  {
+    "slug": "ecossistema-ia",
+    "status": "development",
+    "name": "Ecossistema IA",
+    "area": "Inteligência artificial",
+    "access": "private",
+    "summary": "Coordenação de agentes e modelos de IA para transformar o fluxo de desenvolvimento.",
+    "body": "Ecossistema de trabalho que combina modelos locais e serviços de inteligência artificial para investigar, planear, desenvolver e validar projetos. A arquitetura coloca o Hermes Agent na gestão operacional, com DeepSeek como motor central, ChatGPT no apoio estratégico, Codex e Claude em tarefas especializadas e Ollama na execução local. O objetivo é aumentar a autonomia e reduzir o trabalho repetitivo, o consumo de tokens e os custos, mantendo supervisão humana.",
+    "features": [
+      "Coordenação de tarefas e encaminhamento para agentes especializados, em desenvolvimento.",
+      "Execução local com Ollama e integração com Hermes validadas em ensaios controlados.",
+      "Utilização seletiva de modelos locais e serviços externos, com controlo de recursos e orçamento.",
+      "Modos de trabalho e gaming para gerir a disponibilidade de recursos locais.",
+      "Automatização de tarefas com regras de autorização e mecanismos de supervisão em desenvolvimento."
+    ],
+    "evidence": "Ambiente privado em desenvolvimento ativo. A execução local de modelos e a comunicação entre Hermes e Ollama foram verificadas em ensaios; a distribuição autónoma de tarefas, a gestão de contexto partilhado e a recuperação de falhas continuam em validação. Não é apresentado como serviço público nem como sistema de autonomia integral."
+  },
 ];

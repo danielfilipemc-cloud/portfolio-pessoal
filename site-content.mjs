@@ -53,7 +53,7 @@ export const families = [
   ['Mercados e análise', 'Explorações de dados financeiros e risco.', ['quantfolio', 'cryptolab', 'cryptoshield']],
   ['Território e comunidade', 'Informação local, escuta e exploração de Portugal.', ['onde-hub', 'sentinel', 'desconhecida']],
   ['Operação e gestão', 'Ferramentas para acompanhar processos e pessoas.', ['gps-dashboard', 'aura', 'imocrm']],
-  ['Multimédia e automação', 'Transformar tarefas repetitivas em fluxos digitais.', ['clip-farm', 'discord-bot', 'resumo-matinal-cloud', 'portefolio']],
+  ['Multimédia e automação', 'Coordenar agentes e transformar tarefas repetitivas em fluxos digitais.', ['ecossistema-ia', 'clip-farm', 'discord-bot', 'resumo-matinal-cloud', 'portefolio']],
 ];
 
 export const milestones = [

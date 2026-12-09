@@ -117,11 +117,11 @@ export const workMethod = [
   ]
 ];
 export const projectValue = {
-  "essencia": "Encontra ideias pelo seu significado e relaciona fontes e conceitos, mantendo a biblioteca sob controlo local.",
+  "essencia": "Encontra ideias pelo seu significado, relaciona fontes e conceitos e escolhe entre biblioteca local ou sincronização com conta.",
   "desconhecida": "Um espaço de escrita privada com revisão humana, pensado para proteger quem partilha experiências.",
   "sentinel": "Reúne informação territorial num mapa, com indicação das fontes e revisão das contribuições.",
   "gps-dashboard": "Transforma relatórios de frota em indicadores, estado de equipamentos e prioridades de intervenção.",
-  "aura": "Reúne alunos, avaliações e acompanhamento num espaço de gestão personalizável.",
+  "aura": "Reúne alunos, avaliações, treino e recuperação num espaço de gestão personalizável em desenvolvimento.",
   "cryptoshield": "Acompanha ativos, limites e histórico de risco com evidências que ajudam a interpretar o mercado."
 };
 

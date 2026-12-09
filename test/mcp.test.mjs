@@ -63,7 +63,7 @@ for (const [era, negotiation] of [['legacy', { mode: 'legacy' }], ['modern', { m
       }
 
       const call = (name, args) => client.callTool({ name, arguments: args });
-      assert.equal((await call('listar_projetos', {})).structuredContent.count, 17);
+      assert.equal((await call('listar_projetos', {})).structuredContent.count, projects.length);
       const technologies = await call('listar_tecnologias', { q: 'python' });
       assert.deepEqual(technologies.structuredContent.items.map((item) => item.name), ['Python']);
       assert.equal(technologies.structuredContent.items[0].projects[0].slug, 'discord-bot');
@@ -79,7 +79,7 @@ for (const [era, negotiation] of [['legacy', { mode: 'legacy' }], ['modern', { m
       assert.deepEqual(project.structuredContent.technologies.items, ['HTML']);
       assert.equal(project.structuredContent.link, undefined);
       const site = await call('consultar_portefolio', {});
-      assert.equal(site.structuredContent.catalogue.count, 17);
+      assert.equal(site.structuredContent.catalogue.count, projects.length);
       assert.match(site.structuredContent.mcp, /\/mcp$/);
       assert.equal((await call('consultar_projeto', { slug: 'projeto-inexistente' })).isError, true);
       for (const input of [{ q: 'a'.repeat(121) }, { q: 'dados', area: 'Inválida' }, { q: 'dados', extra: 'inválido' }]) {

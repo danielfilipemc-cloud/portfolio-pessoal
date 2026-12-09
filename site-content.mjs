@@ -11,7 +11,7 @@ export const homeCopy = {
   intro: 'Venho da telemática e da gestão técnica de frotas. Hoje exploro o desenvolvimento de produtos digitais com inteligência artificial, da ideia à implementação.',
   highlights: 'Uma seleção dos projetos que melhor representam o meu trabalho.',
   demonstrations: 'Três pequenas experiências independentes, com dados fictícios e sem contas nem acesso a informação privada.',
-  ecosystem: 'Dez áreas de interesse, cinco famílias de projetos. As ligações abaixo são temáticas; não significam integração técnica.',
+  ecosystem: 'Áreas de interesse, cinco famílias de projetos. As ligações abaixo são temáticas; não significam integração técnica.',
   archive: 'Marcos verificáveis do próprio portefólio, não datas de lançamento das aplicações.',
   bio: [
     'A experiência em telemática ensinou-me a trabalhar com equipamentos, dados e problemas operacionais. Essa forma de pensar está na origem de muitos dos meus projetos.',
@@ -49,7 +49,7 @@ export const demonstrations = {
 };
 
 export const families = [
-  ['Conhecimento e quotidiano', 'Ferramentas para organizar informação e decisões pessoais.', ['essencia', 'cabaz-certeiro', 'nutritrack', 'dashboard-financas']],
+  ['Conhecimento e quotidiano', 'Ferramentas para organizar informação, aprendizagem e decisões pessoais.', ['essencia', 'masterclass', 'cabaz-certeiro', 'nutritrack', 'dashboard-financas']],
   ['Mercados e análise', 'Explorações de dados financeiros e risco.', ['quantfolio', 'cryptolab', 'cryptoshield']],
   ['Território e comunidade', 'Informação local, escuta e exploração de Portugal.', ['onde-hub', 'sentinel', 'desconhecida']],
   ['Operação e gestão', 'Ferramentas para acompanhar processos e pessoas.', ['gps-dashboard', 'aura', 'imocrm']],

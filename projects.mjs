@@ -262,4 +262,20 @@ export const projects = [
       "source": "/portefolio"
     }
   },
+  {
+    "slug": "masterclass",
+    "status": "development",
+    "name": "Masterclass",
+    "area": "Educação",
+    "access": "private",
+    "summary": "Uma experiência de aprendizagem digital interativa.",
+    "body": "Projeto de formação digital orientado para a venda de um produto único. A plataforma própria organiza conteúdos, atividades e recursos num percurso de aprendizagem, com uma estrutura que está a ser consolidada antes do lançamento.",
+    "features": [
+      "Conteúdos organizados em módulos e aulas interativas.",
+      "Exercícios, avaliações e experiências guiadas.",
+      "Acompanhamento do progresso e recursos de aprofundamento.",
+      "Percurso formativo e experiência de compra única em preparação."
+    ],
+    "evidence": "Protótipo privado em desenvolvimento. Não está disponível comercialmente; a estrutura final do produto, a revisão dos conteúdos e o lançamento permanecem em preparação."
+  },
 ];

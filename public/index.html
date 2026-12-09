@@ -37,7 +37,7 @@
         <div class="hero-copy">
           <p><strong>Construo aplicações, ferramentas e automações.</strong> Venho da telemática e da gestão técnica de frotas. Hoje exploro o desenvolvimento de produtos digitais com inteligência artificial, da ideia à implementação.</p>
           <div class="hero-actions"><a class="button button-light" href="#catalogo">Explorar projetos</a><a href="#sobre">Como trabalho ↗</a></div>
-          <p class="portfolio-count">17 projetos · 5 sites e aplicações públicos</p>
+          <p class="portfolio-count">18 projetos · 5 sites e aplicações públicos</p>
         </div>
       </div>
     </section>
@@ -111,18 +111,25 @@
         </div>
         <form class="filters" role="search" aria-label="Filtrar projetos" toolname="filtrar_catalogo_visivel" tooldescription="Filtra a lista de projetos apresentada nesta página e devolve as fichas correspondentes." toolautosubmit hidden>
           <div class="filter-field"><label for="search">Pesquisar projeto</label><input id="search" name="q" toolparamdescription="Termos a pesquisar." type="search" placeholder="Nome ou tema" autocomplete="off"></div>
-          <div class="filter-field"><label for="area">Área</label><select id="area" name="area" toolparamdescription="Área do projeto. Vazio significa todas."><option value="">Todas</option><option value="Automação">Automação</option><option value="Comunidade">Comunidade</option><option value="Conhecimento">Conhecimento</option><option value="Finanças">Finanças</option><option value="Gestão">Gestão</option><option value="Informação">Informação</option><option value="Mobilidade">Mobilidade</option><option value="Multimédia">Multimédia</option><option value="Quotidiano">Quotidiano</option><option value="Território">Território</option></select></div>
+          <div class="filter-field"><label for="area">Área</label><select id="area" name="area" toolparamdescription="Área do projeto. Vazio significa todas."><option value="">Todas</option><option value="Automação">Automação</option><option value="Comunidade">Comunidade</option><option value="Conhecimento">Conhecimento</option><option value="Educação">Educação</option><option value="Finanças">Finanças</option><option value="Gestão">Gestão</option><option value="Informação">Informação</option><option value="Mobilidade">Mobilidade</option><option value="Multimédia">Multimédia</option><option value="Quotidiano">Quotidiano</option><option value="Território">Território</option></select></div>
           <div class="filter-field"><label for="availability">Acesso</label><select id="availability" name="access" toolparamdescription="Modalidade de acesso. Vazio significa todas."><option value="">Todos</option><option value="public">Aplicação pública</option><option value="site">Site informativo</option><option value="source">Código público</option><option value="local">Aplicação local</option><option value="private">Acesso privado</option></select></div>
           <div class="filter-field"><label for="project-status">Estado</label><select id="project-status" name="status" toolparamdescription="Estado de desenvolvimento. Vazio significa todos."><option value="">Todos</option><option value="development">Em desenvolvimento</option><option value="paused">Em pausa</option><option value="functional">Funcional</option><option value="completed">Concluído</option><option value="concept">Conceptual</option><option value="unconfirmed">Por confirmar</option></select></div>
           <button type="reset">Limpar filtros</button>
         </form>
         <p class="filter-status" id="results" role="status" hidden></p>
         <div class="project-groups">
-          <section class="project-group" data-project-group><h3>Conhecimento e quotidiano <small>4</small></h3><p class="group-description">Ferramentas para organizar informação e decisões pessoais.</p><ul class="list"><li data-project data-area="Conhecimento" data-access="public" data-status="development">
+          <section class="project-group" data-project-group><h3>Conhecimento e quotidiano <small>5</small></h3><p class="group-description">Ferramentas para organizar informação, aprendizagem e decisões pessoais.</p><ul class="list"><li data-project data-area="Conhecimento" data-access="public" data-status="development">
           <a class="entry" href="/essencia">
             <span class="entry-title"><img class="entry-visual" src="/assets/projects/essencia/logo.png" alt="" width="192" height="192" loading="lazy" decoding="async"><span class="entry-text"><strong>Essência</strong><small>Uma biblioteca pessoal para ligar recursos, ideias e reflexões.</small></span></span>
             <span class="entry-area">Conhecimento</span>
             <span class="entry-state"><span class="project-status" data-stage="development">Em desenvolvimento</span><small>Aplicação pública</small></span>
+            <span class="entry-more" aria-hidden="true">›</span>
+          </a>
+        </li><li data-project data-area="Educação" data-access="private" data-status="development">
+          <a class="entry" href="/masterclass">
+            <span class="entry-title"><span class="entry-text"><strong>Masterclass</strong><small>Uma experiência de aprendizagem digital interativa.</small></span></span>
+            <span class="entry-area">Educação</span>
+            <span class="entry-state"><span class="project-status" data-stage="development">Em desenvolvimento</span><small>Acesso privado</small></span>
             <span class="entry-more" aria-hidden="true">›</span>
           </a>
         </li><li data-project data-area="Quotidiano" data-access="local" data-status="paused">

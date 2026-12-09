@@ -2,7 +2,7 @@ export const caseNotes = {
   "essencia": {
     "question": "Como transformar informação dispersa em conhecimento que conseguimos reencontrar?",
     "approach": "Organizar fontes, ideias e reflexões em torno de relações entre conceitos. O mapa mental complementa a pesquisa e torna essas relações visíveis.",
-    "decision": "Privilegiar o armazenamento local e a portabilidade da biblioteca. A pesquisa e as relações devem ajudar a reencontrar informação sem obrigar a expor a biblioteca pessoal.",
+    "decision": "Preservar a utilização local e a portabilidade da biblioteca, oferecendo sincronização opcional com conta. A pesquisa e as relações devem ajudar a reencontrar informação sem obrigar à publicação da biblioteca pessoal.",
     "ai": "A exploração de pesquisa semântica é um exemplo de utilização de IA para recuperar conhecimento. A relevância dos resultados deve ser avaliada, não presumida. A demonstração abaixo ilustra relações entre conceitos, não executa o motor semântico original."
   },
   "cabaz-certeiro": {

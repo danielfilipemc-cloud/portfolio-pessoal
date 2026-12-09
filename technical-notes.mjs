@@ -1,17 +1,17 @@
 export const technicalNotes = {
   "essencia": {
     "challenge": "Pesquisa por significado sem depender de uma biblioteca alojada num serviço externo.",
-    "proof": "A versão 1.9 foi executada com um corpus de demonstração: pesquisa híbrida local, mapa mental e exploração por conceito. As cinco capturas mostram estas experiências e a versão móvel.",
-    "limit": "A demonstração interativa do portefólio não executa o motor semântico original."
+    "proof": "A versão 1.9 integrada foi validada com pesquisa híbrida local, mapa mental, captura rápida e importação seletiva. O desenvolvimento posterior inclui sincronização opcional e ensaios de um Bridge MCP para transferência de conhecimento com revisão.",
+    "limit": "A demonstração interativa do portefólio não executa o motor semântico original. O Bridge MCP continua experimental; não é apresentado como integração pública disponível. As capturas são de versões anteriores."
   },
   "desconhecida": {
     "challenge": "Separar escrita privada, revisão e divulgação pública, mantendo mecanismos de recuperação e segurança.",
-    "proof": "O projeto privado inclui migrações, testes e rotinas de cópia e restauro. As capturas mostram o site público, o editor e o catálogo de leitura local com conteúdo fictício.",
+    "proof": "O projeto privado inclui migrações, testes, rotinas de cópia e restauro e uma integração experimental com base de dados. As capturas mostram o site público, o editor e o catálogo de leitura local com conteúdo fictício.",
     "limit": "A página institucional está disponível; a comunidade privada não é apresentada como serviço público lançado."
   },
   "sentinel": {
     "challenge": "Organizar informação geográfica e contribuições com proveniência e controlos de acesso.",
-    "proof": "O repositório documenta uma interface React com TypeScript, testes de navegador e verificações de contas e leituras em Supabase. A galeria demonstra mapa, fontes e consulta nacional.",
+    "proof": "O repositório documenta uma interface React com TypeScript, testes de navegador e verificações de contas e leituras em Supabase. O domínio oficial tem DNSSEC validado e recebeu representação Markdown e pesquisa institucional. A galeria demonstra mapa, fontes e consulta nacional.",
     "limit": "As ocorrências das capturas são fictícias; não constituem prova de cobertura nacional ou de dados em tempo real."
   },
   "gps-dashboard": {
@@ -21,8 +21,8 @@ export const technicalNotes = {
   },
   "aura": {
     "challenge": "Integrar acompanhamento, avaliações, agenda e personalização sem dispersar a experiência de gestão.",
-    "proof": "Seis capturas da aplicação demonstram o painel, alunos, avaliações, agenda, personalização White Label e experiência móvel.",
-    "limit": "As imagens demonstram interfaces funcionais de demonstração, não uma certificação de segurança ou operação comercial."
+    "proof": "As seis capturas documentam o painel, alunos, avaliações, agenda, personalização White Label e experiência móvel de uma versão anterior. A fase atual integra Training e Recovery em ambiente de ensaio.",
+    "limit": "As imagens demonstram interfaces de demonstração, não uma certificação de segurança ou operação comercial. Os novos fluxos continuam sujeitos a integração, validação de permissões e publicação próprias."
   },
   "cryptoshield": {
     "challenge": "Preservar histórico e evidência de observações, separando monitorização e avaliação de risco.",
